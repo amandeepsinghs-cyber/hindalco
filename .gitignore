@@ -1,0 +1,4 @@
+# Keep draft archives and internal verbatim notes local only
+archive/
+USER_BRIEF_VERBATIM.md
+.DS_Store
