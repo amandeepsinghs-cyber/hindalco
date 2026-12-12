@@ -232,6 +232,101 @@
   table.t tr:last-child td{border-bottom:0}
   table.t td b{color:var(--text);font-weight:600}
 
+  /* Creative Director Live Stage + Bespoke SVG Visuals (Slide 06B) */
+  const cdData={
+    d1:{col:'#0284C7',lbg:'rgba(2,132,199,.05)',k:'01 · PURCHASING & TIMING · EBITDA LEVER',src:'FY26 IAR Note 19, pp. 266–267 · 10-K p. 11',hero:'30.7%',lbl:'India coal on volatile e-auction',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">INDIA COAL SOURCING MIX (Q4 FY26)</text>
+        <rect x="0" y="24" width="232" height="22" rx="3" fill="#CBD5E1"/><rect x="235" y="24" width="117" height="22" rx="3" fill="#0284C7"/><rect x="355" y="24" width="25" height="22" rx="3" fill="#00897B"/>
+        <text x="8" y="39" fill="#0F172A" font-family="JetBrains Mono" font-size="10" font-weight="700">61% LINKAGE</text>
+        <text x="242" y="39" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">30.7% E-AUC</text>
+        <text x="0" y="76" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">NOVELIS RECYCLED CONTENT (61% → 75% TARGET)</text>
+        <rect x="0" y="86" width="380" height="18" rx="3" fill="rgba(148,163,184,.18)"/><rect x="0" y="86" width="232" height="18" rx="3" fill="#00897B"/>
+        <line x1="285" y1="81" x2="285" y2="109" stroke="#0F172A" stroke-width="2" stroke-dasharray="3 2"/>
+        <text x="292" y="99" fill="#0F172A" font-family="JetBrains Mono" font-size="10" font-weight="700">75% TARGET</text>
+      </svg>`,
+      prob:'Deciding <b>when</b> to bid coal e-auctions (up to ₹1,500/MKCal), how to blend <b>2,155 kt scrap vs. primary metal</b>, and which copper ore parcels maximize gold/silver/acid yield at <b>0 ¢/lb</b> smelting fees.',
+      agent:'<b>Coal Desk, Scrap-Mix &amp; Ore-Blend Agents</b> combine live auction notices, alloy specs, freight &amp; smelter limits to prepare exact landed-cost bid ceilings for Business Heads to approve.',
+      meta:'CP COKE ₹2,308 CR (+21%) · CAUSTIC ₹1,257 CR · COPPER ORE ₹54,214 CR'},
+    d2:{col:'#D97706',lbg:'rgba(217,119,6,.06)',k:'02 · HEDGING & BASIS RISK · VOLATILITY LEVER',src:'FY26 IAR Note 24/34 · Novelis 10-K pp. 9, 38–39',hero:'+144%',lbl:'Novelis Local Market Premium surge ($895/t)',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">UNHEDGEABLE LOCAL MARKET PREMIUM ($/T)</text>
+        <rect x="0" y="26" width="135" height="22" rx="3" fill="#CBD5E1"/><text x="144" y="41" fill="#64748B" font-family="JetBrains Mono" font-size="11" font-weight="700">FY25: $367/t</text>
+        <rect x="0" y="54" width="330" height="22" rx="3" fill="#D97706"/><text x="10" y="69" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="11" font-weight="700">FY26: $895/t (+144% YoY)</text>
+        <text x="0" y="102" fill="#DC2626" font-family="JetBrains Mono" font-size="10.5" font-weight="700">METAL PRICE LAG SWING: $585M · US SEC. 232: 50%</text>
+      </svg>`,
+      prob:'Novelis’s 10-K warns LMP markets are <b>not robust enough to hedge</b>; Metal Price Lag swung <b>$585M</b>, US tariffs hit <b>50%</b>, and vessel delays break physical-to-hedge pricing windows.',
+      agent:'<b>Hedge-Gap &amp; Tariff Pass-Through Agents</b> link live shipment ETAs to Treasury derivative books — catching pricing-window breaks in real time and simulating tariff-aware rerouting.',
+      meta:'DERIVATIVE FV LOSS ₹2,088 CR · 10% AL OCI ₹3,629 CR · US TARIFFS 50%'},
+    d3:{col:'#DC2626',lbg:'rgba(220,38,38,.05)',k:'03 · SUPPLIER RISK & CBAM · CONTINUITY LEVER',src:'FY26 IAR pp. 266–275 · BRSR · Q1 FY27 Call',hero:'44%',lbl:'of audited supplier sites scored High ESG Risk',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">INDIA TRADER CONCENTRATION (TOP 10 OF 27 = 91.2%)</text>
+        <rect x="0" y="24" width="346" height="20" rx="3" fill="#DC2626"/><rect x="349" y="24" width="31" height="20" rx="3" fill="#CBD5E1"/>
+        <text x="10" y="38" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">TOP 10 TRADERS: 91.2% OF TRADER SPEND</text>
+        <text x="0" y="74" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">ON-SITE ESG AUDITS (20 OF 45 HIGH RISK)</text>
+        <rect x="0" y="84" width="168" height="20" rx="3" fill="#EF4444"/><rect x="171" y="84" width="209" height="20" rx="3" fill="rgba(0,137,123,.25)"/>
+        <text x="10" y="98" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">44% HIGH RISK</text>
+      </svg>`,
+      prob:'<b>26,881 Tier-1 suppliers</b>; <b>45%</b> of India spend flows through <b>27 trading houses</b>; Grasberg &amp; Oswego shocks plus <b>€80/t EU CBAM</b> across 10 EU plants threaten continuity and margins.',
+      agent:'<b>24/7 Supplier Risk-Sensing &amp; CBAM Agents</b> monitor mine/port shocks, prepare pre-vetted alternate-source playbooks, and verify supplier carbon data across 24.9 MtCO₂e Scope 3.',
+      meta:'TIER-1 SUPPLIERS 26,881 · SCOPE 3 24.90 MtCO₂e · EU CBAM €80/T'},
+    d4:{col:'#7C3AED',lbg:'rgba(124,58,237,.05)',k:'04 · SOURCING, CAPEX & MRO · CAPEX FCF LEVER',src:'FY26 IAR Note 8A/19, p. 266 · Novelis 10-K',hero:'+123%',lbl:'YoY jump in capital commitments (₹13,210 cr)',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">CONSOLIDATED CAPITAL COMMITMENTS (₹ CR)</text>
+        <rect x="0" y="24" width="145" height="22" rx="3" fill="#CBD5E1"/><text x="154" y="39" fill="#64748B" font-family="JetBrains Mono" font-size="11" font-weight="700">FY25: ₹5,921 cr</text>
+        <rect x="0" y="52" width="324" height="22" rx="3" fill="#7C3AED"/><text x="10" y="67" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="11" font-weight="700">FY26: ₹13,210 cr (+123% YoY)</text>
+        <text x="0" y="102" fill="#0F172A" font-family="JetBrains Mono" font-size="10.5" font-weight="700">48 PLANTS &amp; 17 MINES · ₹3,956 CR SPARES (~9.4 MO)</text>
+      </svg>`,
+      prob:'Executing a <b>US$10B capex wave</b> (~₹52k cr India + $5B Bay Minette) while <b>48 plants &amp; 17 mines</b> carry <b>₹9,477 cr</b> MRO/repairs, <b>9.4 months</b> of spares stock, and <b>₹8,200 cr</b> India tail spend.',
+      agent:'<b>Should-Cost, RFx &amp; Multi-Site MRO Agents</b> benchmark capex bids to catch variation traps, deduplicate spares across 48 plants, and run autonomous tail-spend RFQs.',
+      meta:'CAPEX WAVE ~$10B · MRO & REPAIRS ₹9,477 CR · INDIA TAIL ₹8,200 CR'},
+    d5:{col:'#0891B2',lbg:'rgba(8,145,178,.05)',k:'05 · LOGISTICS & WORKING CAPITAL · CASH / FCF LEVER',src:'FY26 IAR Note 8A/12D, p. 282 · 10-K Note 1',hero:'+54.7%',lbl:'YoY inventory surge to ₹75,517 cr',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">RAW MATERIALS IN TRANSIT (+107% YOY)</text>
+        <rect x="0" y="24" width="160" height="22" rx="3" fill="#CBD5E1"/><text x="168" y="39" fill="#64748B" font-family="JetBrains Mono" font-size="11" font-weight="700">FY25: ₹7,256 cr</text>
+        <rect x="0" y="52" width="332" height="22" rx="3" fill="#0891B2"/><text x="10" y="67" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="11" font-weight="700">FY26: ₹15,022 cr (+107% YoY)</text>
+        <text x="0" y="102" fill="#0F172A" font-family="JetBrains Mono" font-size="10.5" font-weight="700">FREIGHT ₹6,217 CR · LCS ₹4,791 CR · SCF $1.26B</text>
+      </svg>`,
+      prob:'<b>Raw materials in transit doubled to ₹15,022 cr</b> alongside <b>₹6,217 cr</b> freight, Hormuz ocean delays, rail dead-freight/demurrage, and <b>90–225 day usance LCs</b> + <b>$1.26B Novelis SCF</b>.',
+      agent:'<b>Inbound Control-Tower &amp; LC Timing Agents</b> predict port/rail demurrage 7–14 days early, optimize monsoon coal stocking, and balance SOFR-linked LC/SCF tenors.',
+      meta:'INVENTORIES ₹75,517 CR · FREIGHT ₹6,217 CR · NOVELIS SCF $1.26B'},
+    d6:{col:'#00897B',lbg:'rgba(0,137,123,.06)',k:'06 · CONTRACT & BILL EXECUTION · FAST ENTRY PROOF',src:'FY26 IAR Note 19 · BRSR · McKinsey (1–3%)',hero:'4–6 wks',lbl:'fastest auditable cash proof — funds 01–05',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">SELF-FUNDING TRANSFORMATION WEDGE</text>
+        <rect x="0" y="28" width="110" height="34" rx="4" fill="#00897B"/><text x="55" y="49" text-anchor="middle" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">06 · PROOF</text>
+        <path d="M114,45 L144,45" stroke="#00897B" stroke-width="2.5"/><polygon points="142,40 152,45 142,50" fill="#00897B"/>
+        <rect x="156" y="28" width="224" height="34" rx="4" fill="rgba(2,132,199,.14)" stroke="#0284C7" stroke-width="1.5"/><text x="268" y="49" text-anchor="middle" fill="#0284C7" font-family="JetBrains Mono" font-size="10" font-weight="700">FUNDS UPSTREAM 01–05 (&gt;85%)</text>
+        <text x="0" y="96" fill="#0F172A" font-family="JetBrains Mono" font-size="10.5" font-weight="700">₹54.2K CR COPPER · 40,765 WORKERS · 1–3% LEAK</text>
+      </svg>`,
+      prob:'<b>Only 1 of 6 levers (&lt;15% of prize)</b>, yet high-ROI: reconciling <b>₹54,214 cr</b> copper settlements (₹1,094 cr swing), <b>40,765</b> contractor bills, capex variation claims, and coal grade credits.',
+      agent:'<b>Clause-vs-Evidence Settlement Agents</b> run on Hindalco’s existing records first (zero live ERP risk) to deliver CFO-verified cash recovery in 4–6 weeks, then scale upstream.',
+      meta:'COPPER SWING ₹1,094 CR · CONTRACT WORKERS 40,765 · BENCHMARK 1–3%'}
+  };
+  function setCD(id){
+    const d=cdData[id]; if(!d) return;
+    document.querySelectorAll('#cd-list .cd-row').forEach(r=>{
+      const on=r.dataset.dom===id;
+      r.style.borderLeftColor=on?d.col:'transparent';
+      r.style.background=on?d.lbg:'transparent';
+      const val=r.lastElementChild;
+      if(val) val.style.color=on?d.col:(r.dataset.dom==='d6'?'#00897B':'var(--muted)');
+    });
+    const k=document.getElementById('cd-kicker'); k.textContent=d.k; k.style.color=d.col;
+    document.getElementById('cd-src').textContent=d.src;
+    const h=document.getElementById('cd-hero'); h.textContent=d.hero; h.style.color=d.col;
+    document.getElementById('cd-hero-lbl').textContent=d.lbl;
+    document.getElementById('cd-viz').innerHTML=d.viz;
+    document.getElementById('cd-prob').innerHTML=d.prob;
+    document.getElementById('cd-agent').innerHTML=d.agent;
+    document.getElementById('cd-meta').textContent=d.meta;
+  }
+  document.querySelectorAll('#cd-list .cd-row').forEach(r=>{
+    r.onclick=()=>setCD(r.dataset.dom);
+    r.onmouseenter=()=>setCD(r.dataset.dom);
+  });
+  const cdJump=document.getElementById('cd-jump-appf');
+  if(cdJump){ cdJump.onclick=()=>{ const idx=slides.findIndex(s=>(s.dataset.part||'').includes('Appendix F')); if(idx>=0) show(idx); }; }
+
   /* Interactive 6-Domain Procurement Value-Chain Spectrum (Slide 06B) */
   const vcData={
     d1:{col:'#0284C7',bg:'rgba(2,132,199,.12)',lbg:'rgba(2,132,199,.05)',k:'01 · PURCHASING DECISIONS & TIMING · EBITDA LEVER',src:'FY26 IAR Note 19, pp. 266–267 · Novelis 10-K p. 11',hero:'30.7%',sub:'India coal on e-auction + 2,155 kt Novelis scrap mix',prob:'Deciding <b>when</b> to buy coal e-auction lots (spiking to ₹1,500/MKCal), how to blend <b>2,155 kt scrap vs. primary metal</b>, and which copper ore parcels maximize gold/silver/acid yield at <b>0 ¢/lb</b> smelting fees.',agent:'<b>Coal Desk, Scrap-Mix &amp; Ore-Blend Agents</b> combine live auction notices, alloy chemistry, freight &amp; smelter limits to prepare exact landed-cost bid ceilings for Business Heads to approve.',facts:'CP COKE: <b style="color:var(--text)">₹2,308 cr (+21%)</b> · CAUSTIC: <b style="color:var(--text)">₹1,257 cr</b> · COPPER ORE: <b style="color:var(--text)">₹54,214 cr</b>'},
@@ -819,129 +914,140 @@
   <div class="why"><b>Why this slide + Copper 101 Speaker Note</b>Clean, pure overview of Hindalco's 3 business &amp; buying models — setting up Slide 06's full-spectrum 6-domain procurement problem map. <b>Copper smelting fee context:</b> Hindalco owns zero copper mines; normally foreign miners pay a processing fee ("smelting fees" / TC/RCs), which dropped to 0 ¢/lb in 2026 as global smelters compete for scarce ore.</div>
 </section>
 
-<!-- ═════════════ 06 · INTERACTIVE HTML VALUE-CHAIN SPECTRUM (NYT / APPLE WEB CRAFT) ═════════════ -->
+<!-- ═════════════ 06 · CREATIVE DIRECTOR EDITION: EDITORIAL TYPOGRAPHIC STAGE + LIVE BESPOKE SVG VISUALS ═════════════ -->
 <section class="slide" data-part="06 · Full-Spectrum Procurement">
   <div class="top-row">
-    <div class="kick"><i></i><span class="act">03</span> // FULL-SPECTRUM STRATEGIC PROCUREMENT (BEYOND INVOICE CHECKING)</div>
-    <span class="chip hin">INTERACTIVE · CLICK ANY DOMAIN 01–06</span>
+    <div class="kick"><i></i><span class="act">03</span> // FULL-SPECTRUM STRATEGIC PROCUREMENT</div>
+    <span class="chip hin">INTERACTIVE · HOVER OR CLICK 01–06</span>
   </div>
-  <h1>Procurement is not invoice checking — <em>&gt;85% of the prize sits across five upstream decisions</em></h1>
-  <p class="lede">Explore the full <b>₹2.35L cr</b> procurement value chain below — click any stage to inspect Hindalco's audited reality and the exact Agentic AI lever.</p>
+  <h1>Across ₹2.35L cr of spend, <em>&gt;85% of the value sits in five upstream decisions</em></h1>
+  <p class="lede">Click any stage on the left to inspect Hindalco's audited exposure, live visual data, and the targeted <b>Google Cloud Agentic AI</b> play.</p>
 
-  <div class="body" style="padding-top:8px;gap:22px">
+  <div class="body" style="padding-top:10px;gap:16px">
 
-    <!-- ══ INTERACTIVE PROPORTIONAL VALUE-CHAIN SPECTRUM (85% UPSTREAM vs 15% POST-INVOICE) ══ -->
+    <!-- Ultra-Minimal Proportional 85% / 15% Visual Spine (8px Hairline Ribbon — Zero Duplicate Buttons!) -->
     <div>
-      <!-- Bracket Labels Above -->
-      <div style="display:grid;grid-template-columns:85fr 15fr;gap:12px;margin-bottom:8px;font:700 10.5px var(--fm);letter-spacing:1.2px">
-        <div style="display:flex;justify-content:space-between;align-items:center;color:var(--text);border-bottom:2px solid var(--text);padding-bottom:5px">
-          <span>BEFORE THE INVOICE ARRIVES · FIVE UPSTREAM STRATEGIC DECISIONS</span>
-          <span class="c-az">&gt;85% OF ECONOMIC PRIZE</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;color:var(--turq);border-bottom:2px solid var(--turq);padding-bottom:5px">
-          <span>POST-INVOICE</span>
-          <span>&lt;15%</span>
-        </div>
+      <div style="display:flex;justify-content:space-between;font:700 10.5px var(--fm);letter-spacing:1.2px;margin-bottom:6px">
+        <span style="color:var(--text)">01–05 · UPSTREAM STRATEGIC DECISIONS <span class="c-az" style="margin-left:8px">&gt;85% OF ECONOMIC PRIZE</span></span>
+        <span class="c-turq">06 · POST-INVOICE (&lt;15%)</span>
       </div>
-
-      <!-- Proportional Interactive Segment Bar -->
-      <div id="vc-bar" style="display:grid;grid-template-columns:20fr 17fr 16fr 17fr 15fr 15fr;gap:6px;height:66px">
-        <button class="vc-seg active" data-dom="d1" style="border:none;border-top:4px solid #0284C7;background:rgba(2,132,199,.12);padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:all .18s ease">
-          <span style="font:700 10px var(--fm);color:#0284C7;letter-spacing:.8px">01 · TIMING &amp; MIX</span>
-          <span style="font:800 16px var(--fd);color:var(--text)">₹1.90L cr</span>
-        </button>
-        <button class="vc-seg" data-dom="d2" style="border:none;border-top:4px solid #D97706;background:rgba(148,163,184,.08);padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:all .18s ease">
-          <span style="font:700 10px var(--fm);color:#D97706;letter-spacing:.8px">02 · HEDGING</span>
-          <span style="font:800 16px var(--fd);color:var(--text)">+144% LMP</span>
-        </button>
-        <button class="vc-seg" data-dom="d3" style="border:none;border-top:4px solid #DC2626;background:rgba(148,163,184,.08);padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:all .18s ease">
-          <span style="font:700 10px var(--fm);color:#DC2626;letter-spacing:.8px">03 · SUPPLIERS</span>
-          <span style="font:800 16px var(--fd);color:var(--text)">26,881</span>
-        </button>
-        <button class="vc-seg" data-dom="d4" style="border:none;border-top:4px solid #7C3AED;background:rgba(148,163,184,.08);padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:all .18s ease">
-          <span style="font:700 10px var(--fm);color:#7C3AED;letter-spacing:.8px">04 · CAPEX &amp; MRO</span>
-          <span style="font:800 16px var(--fd);color:var(--text)">$10B + ₹9.5k</span>
-        </button>
-        <button class="vc-seg" data-dom="d5" style="border:none;border-top:4px solid #0891B2;background:rgba(148,163,184,.08);padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:all .18s ease">
-          <span style="font:700 10px var(--fm);color:#0891B2;letter-spacing:.8px">05 · LOGISTICS</span>
-          <span style="font:800 16px var(--fd);color:var(--text)">₹75.5k cr</span>
-        </button>
-        <button class="vc-seg" data-dom="d6" style="border:none;border-top:4px solid #00897B;background:rgba(0,137,123,.09);padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:all .18s ease">
-          <span style="font:700 10px var(--fm);color:#00897B;letter-spacing:.8px">06 · BILLS</span>
-          <span style="font:800 16px var(--fd);color:#00897B">4–6 wk proof</span>
-        </button>
+      <div style="display:grid;grid-template-columns:85fr 15fr;gap:4px;height:7px">
+        <div style="background:linear-gradient(90deg,#0284C7 0%,#0891B2 100%);border-radius:4px"></div>
+        <div style="background:#00897B;opacity:.45;border-radius:4px"></div>
       </div>
     </div>
 
-    <!-- ══ INTERACTIVE 2-COLUMN EDITORIAL STAGE (LEFT INDEX · RIGHT LIVE SPOTLIGHT) ══ -->
-    <div style="display:grid;grid-template-columns:0.88fr 1.32fr;gap:0;flex:1;border-top:1px solid var(--border-sub)">
+    <!-- Main 2-Column Magazine Stage: Oversized Left Typographic Index + Right Live Visual Stage -->
+    <div style="display:grid;grid-template-columns:0.95fr 1.25fr;gap:0;flex:1;border-top:2px solid var(--text)">
 
-      <!-- LEFT: Crisp Borderless Domain Selector List -->
-      <div id="vc-list" style="display:flex;flex-direction:column;justify-content:space-between;padding-right:28px;border-right:1px solid var(--border-sub)">
-        <div class="vc-item active" data-dom="d1" style="padding:12px 14px;border-left:3px solid #0284C7;background:rgba(2,132,199,.05);cursor:pointer;display:flex;justify-content:space-between;align-items:center">
-          <div><span style="font:700 11px var(--fm);color:#0284C7;margin-right:10px">01</span><span style="font:700 15.5px var(--fd);color:var(--text)">Purchasing Decisions &amp; Timing</span></div>
-          <span style="font:700 10px var(--fm);color:var(--muted)">EBITDA →</span>
+      <!-- LEFT: Oversized, Confident Editorial Index (20px Bold Titles + Inline Metric — Zero Boxes!) -->
+      <div id="cd-list" style="display:grid;grid-template-rows:repeat(6,1fr);padding-right:32px;border-right:1px solid var(--border-sub)">
+        <div class="cd-row active" data-dom="d1" style="display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-left:4px solid #0284C7;background:rgba(2,132,199,.05);cursor:pointer;transition:all .18s ease">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font:800 15px var(--fm);color:#0284C7">01</span>
+            <span style="font:800 20px var(--fd);color:var(--text)">Purchasing &amp; Timing</span>
+          </div>
+          <span style="font:700 13px var(--fm);color:#0284C7">₹1.90L cr</span>
         </div>
-        <div class="vc-item" data-dom="d2" style="padding:12px 14px;border-left:3px solid transparent;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-sub)">
-          <div><span style="font:700 11px var(--fm);color:#D97706;margin-right:10px">02</span><span style="font:700 15.5px var(--fd);color:var(--text)">Hedging &amp; Unhedgeable Basis Risk</span></div>
-          <span style="font:700 10px var(--fm);color:var(--muted)">VOLATILITY</span>
+
+        <div class="cd-row" data-dom="d2" style="display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-left:4px solid transparent;border-top:1px solid var(--border-sub);cursor:pointer;transition:all .18s ease">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font:800 15px var(--fm);color:#D97706">02</span>
+            <span style="font:800 20px var(--fd);color:var(--text)">Hedging &amp; Basis Risk</span>
+          </div>
+          <span style="font:700 13px var(--fm);color:var(--muted)">+144% LMP</span>
         </div>
-        <div class="vc-item" data-dom="d3" style="padding:12px 14px;border-left:3px solid transparent;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-sub)">
-          <div><span style="font:700 11px var(--fm);color:#DC2626;margin-right:10px">03</span><span style="font:700 15.5px var(--fd);color:var(--text)">Supplier Risk, Concentration &amp; CBAM</span></div>
-          <span style="font:700 10px var(--fm);color:var(--muted)">CONTINUITY</span>
+
+        <div class="cd-row" data-dom="d3" style="display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-left:4px solid transparent;border-top:1px solid var(--border-sub);cursor:pointer;transition:all .18s ease">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font:800 15px var(--fm);color:#DC2626">03</span>
+            <span style="font:800 20px var(--fd);color:var(--text)">Supplier Risk &amp; CBAM</span>
+          </div>
+          <span style="font:700 13px var(--fm);color:var(--muted)">44% high-risk</span>
         </div>
-        <div class="vc-item" data-dom="d4" style="padding:12px 14px;border-left:3px solid transparent;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-sub)">
-          <div><span style="font:700 11px var(--fm);color:#7C3AED;margin-right:10px">04</span><span style="font:700 15.5px var(--fd);color:var(--text)">Strategic Sourcing, Capex &amp; MRO</span></div>
-          <span style="font:700 10px var(--fm);color:var(--muted)">CAPEX FCF</span>
+
+        <div class="cd-row" data-dom="d4" style="display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-left:4px solid transparent;border-top:1px solid var(--border-sub);cursor:pointer;transition:all .18s ease">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font:800 15px var(--fm);color:#7C3AED">04</span>
+            <span style="font:800 20px var(--fd);color:var(--text)">Sourcing, Capex &amp; MRO</span>
+          </div>
+          <span style="font:700 13px var(--fm);color:var(--muted)">$10B capex</span>
         </div>
-        <div class="vc-item" data-dom="d5" style="padding:12px 14px;border-left:3px solid transparent;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-sub)">
-          <div><span style="font:700 11px var(--fm);color:#0891B2;margin-right:10px">05</span><span style="font:700 15.5px var(--fd);color:var(--text)">Inbound Logistics &amp; Working Capital</span></div>
-          <span style="font:700 10px var(--fm);color:var(--muted)">CASH / FCF</span>
+
+        <div class="cd-row" data-dom="d5" style="display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-left:4px solid transparent;border-top:1px solid var(--border-sub);cursor:pointer;transition:all .18s ease">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font:800 15px var(--fm);color:#0891B2">05</span>
+            <span style="font:800 20px var(--fd);color:var(--text)">Logistics &amp; Working Capital</span>
+          </div>
+          <span style="font:700 13px var(--fm);color:var(--muted)">₹75.5k cr inv.</span>
         </div>
-        <div class="vc-item" data-dom="d6" style="padding:12px 14px;border-left:3px solid transparent;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-sub)">
-          <div><span style="font:700 11px var(--fm);color:#00897B;margin-right:10px">06</span><span style="font:700 15.5px var(--fd);color:var(--text)">Post-Signature Contract &amp; Bill Execution</span></div>
-          <span style="font:700 10px var(--fm);color:#00897B">ENTRY PROOF</span>
+
+        <div class="cd-row" data-dom="d6" style="display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-left:4px solid transparent;border-top:1px solid var(--border-sub);cursor:pointer;transition:all .18s ease">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font:800 15px var(--fm);color:#00897B">06</span>
+            <span style="font:800 20px var(--fd);color:var(--text)">Contract &amp; Bill Execution</span>
+          </div>
+          <span style="font:700 13px var(--fm);color:#00897B">4–6 wk proof</span>
         </div>
       </div>
 
-      <!-- RIGHT: High-Drama Live Editorial Spotlight -->
-      <div style="padding:20px 0 12px 36px;display:flex;flex-direction:column;justify-content:space-between">
+      <!-- RIGHT: High-Drama Live Visual & Editorial Stage -->
+      <div style="padding:26px 0 18px 40px;display:flex;flex-direction:column;justify-content:space-between">
+
+        <!-- Top: Kicker + Monumental Stat + Bespoke Live SVG Data Graphic -->
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <span id="vc-kicker" style="font:700 11px var(--fm);color:#0284C7;letter-spacing:1.3px">01 · PURCHASING DECISIONS &amp; TIMING · EBITDA LEVER</span>
-            <span id="vc-src" style="font:600 10.5px var(--fm);color:var(--muted)">FY26 IAR Note 19, pp. 266–267 · Novelis 10-K p. 11</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <span id="cd-kicker" style="font:700 11px var(--fm);color:#0284C7;letter-spacing:1.4px">01 · PURCHASING &amp; TIMING · EBITDA LEVER</span>
+            <span id="cd-src" style="font:600 10.5px var(--fm);color:var(--muted)">FY26 IAR Note 19, pp. 266–267 · 10-K p. 11</span>
           </div>
 
-          <!-- Giant Sculptural Stat Row -->
-          <div style="display:flex;align-items:baseline;gap:18px;margin-bottom:14px">
-            <span id="vc-hero" style="font:800 54px/1 var(--fd);color:#0284C7;letter-spacing:-2px">30.7%</span>
-            <span id="vc-hero-sub" style="font:700 20px/1.25 var(--fd);color:var(--text)">India coal on e-auction + 2,155 kt Novelis scrap mix</span>
-          </div>
-
-          <!-- 2 Crisp Hairline Blocks: The Real Problem + The Agentic Play -->
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:16px;border-top:1px solid var(--border-sub)">
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-bottom:22px">
             <div>
-              <div style="font:700 10.5px var(--fm);color:var(--crimson);letter-spacing:1.1px;margin-bottom:6px">THE REAL STRATEGIC PROBLEM</div>
-              <p id="vc-prob" style="margin:0;font:400 14.8px/1.55 var(--fb);color:var(--body)">Deciding <b>when</b> to buy coal e-auction lots (spiking to ₹1,500/MKCal), how to blend <b>2,155 kt scrap vs. primary metal</b>, and which copper ore parcels maximize gold/silver/acid yield at <b>0 ¢/lb</b> smelting fees.</p>
+              <div id="cd-hero" style="font:800 76px/0.95 var(--fd);color:#0284C7;letter-spacing:-3px">30.7%</div>
+              <div id="cd-hero-lbl" style="font:700 15px/1.3 var(--fd);color:var(--text);margin-top:8px;max-width:220px">India coal on volatile e-auction</div>
             </div>
-            <div style="padding-left:24px;border-left:1px solid var(--border-sub)">
-              <div style="font:700 10.5px var(--fm);color:var(--turq);letter-spacing:1.1px;margin-bottom:6px">GOOGLE CLOUD AGENTIC AI LEVER</div>
-              <p id="vc-agent" style="margin:0;font:400 14.8px/1.55 var(--fb);color:var(--body)"><b>Coal Desk, Scrap-Mix &amp; Ore-Blend Agents</b> combine live auction notices, alloy chemistry, freight &amp; smelter limits to prepare exact landed-cost bid ceilings for Business Heads to approve.</p>
+            <!-- Live Bespoke SVG Data Graphic (Updates per Domain!) -->
+            <div id="cd-viz" style="border-left:1px solid var(--border-sub);padding-left:28px">
+              <svg viewBox="0 0 380 118" style="width:100%;height:auto">
+                <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">INDIA COAL SOURCING MIX (Q4 FY26)</text>
+                <rect x="0" y="24" width="232" height="22" rx="3" fill="#CBD5E1"/>
+                <rect x="235" y="24" width="117" height="22" rx="3" fill="#0284C7"/>
+                <rect x="355" y="24" width="25" height="22" rx="3" fill="#00897B"/>
+                <text x="8" y="39" fill="#0F172A" font-family="JetBrains Mono" font-size="10" font-weight="700">61% LINKAGE</text>
+                <text x="242" y="39" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">30.7% E-AUC</text>
+                <text x="0" y="76" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">NOVELIS RECYCLED CONTENT (61% → 75% TARGET)</text>
+                <rect x="0" y="86" width="380" height="18" rx="3" fill="rgba(148,163,184,.18)"/>
+                <rect x="0" y="86" width="232" height="18" rx="3" fill="#00897B"/>
+                <line x1="285" y1="81" x2="285" y2="109" stroke="#0F172A" stroke-width="2" stroke-dasharray="3 2"/>
+                <text x="292" y="99" fill="#0F172A" font-family="JetBrains Mono" font-size="10" font-weight="700">75% TARGET</text>
+              </svg>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Action Strip -->
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-sub)">
-          <div id="vc-facts" style="font:600 11.5px var(--fm);color:var(--muted)">CP COKE: <b style="color:var(--text)">₹2,308 cr (+21%)</b> · CAUSTIC: <b style="color:var(--text)">₹1,257 cr</b> · COPPER ORE: <b style="color:var(--text)">₹54,214 cr</b></div>
-          <button id="vc-jump-appf" style="font:700 11px var(--fm);color:var(--azure);background:transparent;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px">OPEN FULL 6-DOMAIN AUDIT TABLE (APPENDIX F) ↗</button>
+        <!-- Middle: Ultra-Clean Stacked Problem → Agent Flow (No Cramped Boxes!) -->
+        <div style="border-top:1px solid var(--border-sub);padding-top:18px;display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="font:700 10.5px var(--fm);color:var(--crimson);letter-spacing:1.2px;margin-bottom:4px">THE STRATEGIC CHALLENGE</div>
+            <div id="cd-prob" style="font:500 16px/1.5 var(--fb);color:var(--text)">Deciding <b>when</b> to bid coal e-auctions (up to ₹1,500/MKCal), how to blend <b>2,155 kt scrap vs. primary metal</b>, and which copper ore parcels maximize gold/silver/acid yield at <b>0 ¢/lb</b> smelting fees.</div>
+          </div>
+          <div style="padding-top:14px;border-top:1px solid var(--border-sub)">
+            <div style="font:700 10.5px var(--fm);color:var(--turq);letter-spacing:1.2px;margin-bottom:4px">GOOGLE CLOUD AGENTIC AI LEVER</div>
+            <div id="cd-agent" style="font:500 16px/1.5 var(--fb);color:var(--body)"><b>Coal Desk, Scrap-Mix &amp; Ore-Blend Agents</b> combine live auction notices, alloy specs, freight &amp; smelter limits to prepare exact landed-cost bid ceilings for Business Heads to approve.</div>
+          </div>
         </div>
-      </div>
 
+        <!-- Bottom: Clean Link to Appendix F -->
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-sub)">
+          <span id="cd-meta" style="font:600 11.5px var(--fm);color:var(--muted)">CP COKE ₹2,308 CR (+21%) · CAUSTIC ₹1,257 CR · COPPER ORE ₹54,214 CR</span>
+          <button id="cd-jump-appf" style="font:700 11px var(--fm);color:var(--azure);background:transparent;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px">FULL 6-DOMAIN AUDIT TABLE (APPENDIX F) ↗</button>
+        </div>
+
+      </div>
     </div>
   </div>
-  <div class="foot"><span class="src">Primary filings: <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 IAR</a> · <a href="https://www.sec.gov/Archives/edgar/data/1304280/000130428026000019/nvl-20260331.htm" target="_blank" rel="noopener">Novelis FY26 10-K</a> · <a href="data_tables.html" target="_blank" rel="noopener"><b>Audit Tables ↗</b></a>. Click any segment above or row on the left.</span><span class="pg">06 / 12</span></div>
-  <div class="why"><b>Why this slide</b>True HTML web storytelling (impossible in Google Slides): proportional 85%/15% value-chain spectrum on top + click-to-explore executive spotlight below, keeping zero clutter while letting the CEO drill into any of the 6 domains live.</div>
+  <div class="foot"><span class="src">Primary filings: <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 IAR</a> · <a href="https://www.sec.gov/Archives/edgar/data/1304280/000130428026000019/nvl-20260331.htm" target="_blank" rel="noopener">Novelis FY26 10-K</a> · <a href="data_tables.html" target="_blank" rel="noopener"><b>Audit Tables ↗</b></a>. Click or hover 01–06 on the left.</span><span class="pg">06 / 12</span></div>
+  <div class="why"><b>Why this slide</b>Creative-director editorial showcase: kills duplicate navigation, enlarges the left index to confident 20px typography, and pairs a monumental 76px stat with a live-switching bespoke SVG data visual for every single one of the 6 domains.</div>
 </section>
 
 <!-- ═════════════ 07 · BEAT 4: WHY TRADITIONAL SYSTEMS MISS ALL 6 DOMAINS ═════════════ -->
@@ -1666,6 +1772,101 @@
   /* Co-branded Google Cloud × Hindalco footer lockup on slides 02–14 */
   const fbHTML='<span class="foot-brand"><svg viewBox="0 0 36 28" fill="none"><path d="M22.6 8.2h1.2l3.4-3.4.2-1.4A12.9 12.9 0 0 0 5.6 9.8l1.1-.1 6.8-1.1.5-.5a7.3 7.3 0 0 1 8.6.1Z" fill="#EA4335"/><path d="M30.2 9.8a13 13 0 0 0-3.9-6.4l-4.8 4.8a7.3 7.3 0 0 1 2.7 5.8v.7a3.6 3.6 0 1 1 0 7.2h-7.2l-.7.7v4.3l.7.7h7.2a9.3 9.3 0 0 0 6-17.8Z" fill="#4285F4"/><path d="M10.1 27.6h7.2v-5.7h-7.2a3.6 3.6 0 0 1-1.5-.3l-1 .3-3.4 3.4-.3 1a9.3 9.3 0 0 0 6.2 1.3Z" fill="#34A853"/><path d="M10.1 9a9.3 9.3 0 0 0-6.2 16.3l4.1-4.1a3.6 3.6 0 1 1 4.8-4.8l4.1-4.1A9.3 9.3 0 0 0 10.1 9Z" fill="#FBBC05"/></svg><b>Google Cloud</b><span class="sep">×</span><span class="dot-abg"></span><span class="hb">HINDALCO</span></span>';
   slides.forEach((s,idx)=>{ if(idx>0){ const f=s.querySelector('.foot'); if(f) f.insertAdjacentHTML('afterbegin',fbHTML); } });
+
+  /* Creative Director Live Stage + Bespoke SVG Visuals (Slide 06B) */
+  const cdData={
+    d1:{col:'#0284C7',lbg:'rgba(2,132,199,.05)',k:'01 · PURCHASING & TIMING · EBITDA LEVER',src:'FY26 IAR Note 19, pp. 266–267 · 10-K p. 11',hero:'30.7%',lbl:'India coal on volatile e-auction',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">INDIA COAL SOURCING MIX (Q4 FY26)</text>
+        <rect x="0" y="24" width="232" height="22" rx="3" fill="#CBD5E1"/><rect x="235" y="24" width="117" height="22" rx="3" fill="#0284C7"/><rect x="355" y="24" width="25" height="22" rx="3" fill="#00897B"/>
+        <text x="8" y="39" fill="#0F172A" font-family="JetBrains Mono" font-size="10" font-weight="700">61% LINKAGE</text>
+        <text x="242" y="39" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">30.7% E-AUC</text>
+        <text x="0" y="76" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">NOVELIS RECYCLED CONTENT (61% → 75% TARGET)</text>
+        <rect x="0" y="86" width="380" height="18" rx="3" fill="rgba(148,163,184,.18)"/><rect x="0" y="86" width="232" height="18" rx="3" fill="#00897B"/>
+        <line x1="285" y1="81" x2="285" y2="109" stroke="#0F172A" stroke-width="2" stroke-dasharray="3 2"/>
+        <text x="292" y="99" fill="#0F172A" font-family="JetBrains Mono" font-size="10" font-weight="700">75% TARGET</text>
+      </svg>`,
+      prob:'Deciding <b>when</b> to bid coal e-auctions (up to ₹1,500/MKCal), how to blend <b>2,155 kt scrap vs. primary metal</b>, and which copper ore parcels maximize gold/silver/acid yield at <b>0 ¢/lb</b> smelting fees.',
+      agent:'<b>Coal Desk, Scrap-Mix &amp; Ore-Blend Agents</b> combine live auction notices, alloy specs, freight &amp; smelter limits to prepare exact landed-cost bid ceilings for Business Heads to approve.',
+      meta:'CP COKE ₹2,308 CR (+21%) · CAUSTIC ₹1,257 CR · COPPER ORE ₹54,214 CR'},
+    d2:{col:'#D97706',lbg:'rgba(217,119,6,.06)',k:'02 · HEDGING & BASIS RISK · VOLATILITY LEVER',src:'FY26 IAR Note 24/34 · Novelis 10-K pp. 9, 38–39',hero:'+144%',lbl:'Novelis Local Market Premium surge ($895/t)',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">UNHEDGEABLE LOCAL MARKET PREMIUM ($/T)</text>
+        <rect x="0" y="26" width="135" height="22" rx="3" fill="#CBD5E1"/><text x="144" y="41" fill="#64748B" font-family="JetBrains Mono" font-size="11" font-weight="700">FY25: $367/t</text>
+        <rect x="0" y="54" width="330" height="22" rx="3" fill="#D97706"/><text x="10" y="69" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="11" font-weight="700">FY26: $895/t (+144% YoY)</text>
+        <text x="0" y="102" fill="#DC2626" font-family="JetBrains Mono" font-size="10.5" font-weight="700">METAL PRICE LAG SWING: $585M · US SEC. 232: 50%</text>
+      </svg>`,
+      prob:'Novelis’s 10-K warns LMP markets are <b>not robust enough to hedge</b>; Metal Price Lag swung <b>$585M</b>, US tariffs hit <b>50%</b>, and vessel delays break physical-to-hedge pricing windows.',
+      agent:'<b>Hedge-Gap &amp; Tariff Pass-Through Agents</b> link live shipment ETAs to Treasury derivative books — catching pricing-window breaks in real time and simulating tariff-aware rerouting.',
+      meta:'DERIVATIVE FV LOSS ₹2,088 CR · 10% AL OCI ₹3,629 CR · US TARIFFS 50%'},
+    d3:{col:'#DC2626',lbg:'rgba(220,38,38,.05)',k:'03 · SUPPLIER RISK & CBAM · CONTINUITY LEVER',src:'FY26 IAR pp. 266–275 · BRSR · Q1 FY27 Call',hero:'44%',lbl:'of audited supplier sites scored High ESG Risk',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">INDIA TRADER CONCENTRATION (TOP 10 OF 27 = 91.2%)</text>
+        <rect x="0" y="24" width="346" height="20" rx="3" fill="#DC2626"/><rect x="349" y="24" width="31" height="20" rx="3" fill="#CBD5E1"/>
+        <text x="10" y="38" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">TOP 10 TRADERS: 91.2% OF TRADER SPEND</text>
+        <text x="0" y="74" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">ON-SITE ESG AUDITS (20 OF 45 HIGH RISK)</text>
+        <rect x="0" y="84" width="168" height="20" rx="3" fill="#EF4444"/><rect x="171" y="84" width="209" height="20" rx="3" fill="rgba(0,137,123,.25)"/>
+        <text x="10" y="98" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">44% HIGH RISK</text>
+      </svg>`,
+      prob:'<b>26,881 Tier-1 suppliers</b>; <b>45%</b> of India spend flows through <b>27 trading houses</b>; Grasberg &amp; Oswego shocks plus <b>€80/t EU CBAM</b> across 10 EU plants threaten continuity and margins.',
+      agent:'<b>24/7 Supplier Risk-Sensing &amp; CBAM Agents</b> monitor mine/port shocks, prepare pre-vetted alternate-source playbooks, and verify supplier carbon data across 24.9 MtCO₂e Scope 3.',
+      meta:'TIER-1 SUPPLIERS 26,881 · SCOPE 3 24.90 MtCO₂e · EU CBAM €80/T'},
+    d4:{col:'#7C3AED',lbg:'rgba(124,58,237,.05)',k:'04 · SOURCING, CAPEX & MRO · CAPEX FCF LEVER',src:'FY26 IAR Note 8A/19, p. 266 · Novelis 10-K',hero:'+123%',lbl:'YoY jump in capital commitments (₹13,210 cr)',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">CONSOLIDATED CAPITAL COMMITMENTS (₹ CR)</text>
+        <rect x="0" y="24" width="145" height="22" rx="3" fill="#CBD5E1"/><text x="154" y="39" fill="#64748B" font-family="JetBrains Mono" font-size="11" font-weight="700">FY25: ₹5,921 cr</text>
+        <rect x="0" y="52" width="324" height="22" rx="3" fill="#7C3AED"/><text x="10" y="67" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="11" font-weight="700">FY26: ₹13,210 cr (+123% YoY)</text>
+        <text x="0" y="102" fill="#0F172A" font-family="JetBrains Mono" font-size="10.5" font-weight="700">48 PLANTS &amp; 17 MINES · ₹3,956 CR SPARES (~9.4 MO)</text>
+      </svg>`,
+      prob:'Executing a <b>US$10B capex wave</b> (~₹52k cr India + $5B Bay Minette) while <b>48 plants &amp; 17 mines</b> carry <b>₹9,477 cr</b> MRO/repairs, <b>9.4 months</b> of spares stock, and <b>₹8,200 cr</b> India tail spend.',
+      agent:'<b>Should-Cost, RFx &amp; Multi-Site MRO Agents</b> benchmark capex bids to catch variation traps, deduplicate spares across 48 plants, and run autonomous tail-spend RFQs.',
+      meta:'CAPEX WAVE ~$10B · MRO & REPAIRS ₹9,477 CR · INDIA TAIL ₹8,200 CR'},
+    d5:{col:'#0891B2',lbg:'rgba(8,145,178,.05)',k:'05 · LOGISTICS & WORKING CAPITAL · CASH / FCF LEVER',src:'FY26 IAR Note 8A/12D, p. 282 · 10-K Note 1',hero:'+54.7%',lbl:'YoY inventory surge to ₹75,517 cr',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">RAW MATERIALS IN TRANSIT (+107% YOY)</text>
+        <rect x="0" y="24" width="160" height="22" rx="3" fill="#CBD5E1"/><text x="168" y="39" fill="#64748B" font-family="JetBrains Mono" font-size="11" font-weight="700">FY25: ₹7,256 cr</text>
+        <rect x="0" y="52" width="332" height="22" rx="3" fill="#0891B2"/><text x="10" y="67" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="11" font-weight="700">FY26: ₹15,022 cr (+107% YoY)</text>
+        <text x="0" y="102" fill="#0F172A" font-family="JetBrains Mono" font-size="10.5" font-weight="700">FREIGHT ₹6,217 CR · LCS ₹4,791 CR · SCF $1.26B</text>
+      </svg>`,
+      prob:'<b>Raw materials in transit doubled to ₹15,022 cr</b> alongside <b>₹6,217 cr</b> freight, Hormuz ocean delays, rail dead-freight/demurrage, and <b>90–225 day usance LCs</b> + <b>$1.26B Novelis SCF</b>.',
+      agent:'<b>Inbound Control-Tower &amp; LC Timing Agents</b> predict port/rail demurrage 7–14 days early, optimize monsoon coal stocking, and balance SOFR-linked LC/SCF tenors.',
+      meta:'INVENTORIES ₹75,517 CR · FREIGHT ₹6,217 CR · NOVELIS SCF $1.26B'},
+    d6:{col:'#00897B',lbg:'rgba(0,137,123,.06)',k:'06 · CONTRACT & BILL EXECUTION · FAST ENTRY PROOF',src:'FY26 IAR Note 19 · BRSR · McKinsey (1–3%)',hero:'4–6 wks',lbl:'fastest auditable cash proof — funds 01–05',
+      viz:`<svg viewBox="0 0 380 118" style="width:100%;height:auto">
+        <text x="0" y="14" fill="#64748B" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1">SELF-FUNDING TRANSFORMATION WEDGE</text>
+        <rect x="0" y="28" width="110" height="34" rx="4" fill="#00897B"/><text x="55" y="49" text-anchor="middle" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" font-weight="700">06 · PROOF</text>
+        <path d="M114,45 L144,45" stroke="#00897B" stroke-width="2.5"/><polygon points="142,40 152,45 142,50" fill="#00897B"/>
+        <rect x="156" y="28" width="224" height="34" rx="4" fill="rgba(2,132,199,.14)" stroke="#0284C7" stroke-width="1.5"/><text x="268" y="49" text-anchor="middle" fill="#0284C7" font-family="JetBrains Mono" font-size="10" font-weight="700">FUNDS UPSTREAM 01–05 (&gt;85%)</text>
+        <text x="0" y="96" fill="#0F172A" font-family="JetBrains Mono" font-size="10.5" font-weight="700">₹54.2K CR COPPER · 40,765 WORKERS · 1–3% LEAK</text>
+      </svg>`,
+      prob:'<b>Only 1 of 6 levers (&lt;15% of prize)</b>, yet high-ROI: reconciling <b>₹54,214 cr</b> copper settlements (₹1,094 cr swing), <b>40,765</b> contractor bills, capex variation claims, and coal grade credits.',
+      agent:'<b>Clause-vs-Evidence Settlement Agents</b> run on Hindalco’s existing records first (zero live ERP risk) to deliver CFO-verified cash recovery in 4–6 weeks, then scale upstream.',
+      meta:'COPPER SWING ₹1,094 CR · CONTRACT WORKERS 40,765 · BENCHMARK 1–3%'}
+  };
+  function setCD(id){
+    const d=cdData[id]; if(!d) return;
+    document.querySelectorAll('#cd-list .cd-row').forEach(r=>{
+      const on=r.dataset.dom===id;
+      r.style.borderLeftColor=on?d.col:'transparent';
+      r.style.background=on?d.lbg:'transparent';
+      const val=r.lastElementChild;
+      if(val) val.style.color=on?d.col:(r.dataset.dom==='d6'?'#00897B':'var(--muted)');
+    });
+    const k=document.getElementById('cd-kicker'); k.textContent=d.k; k.style.color=d.col;
+    document.getElementById('cd-src').textContent=d.src;
+    const h=document.getElementById('cd-hero'); h.textContent=d.hero; h.style.color=d.col;
+    document.getElementById('cd-hero-lbl').textContent=d.lbl;
+    document.getElementById('cd-viz').innerHTML=d.viz;
+    document.getElementById('cd-prob').innerHTML=d.prob;
+    document.getElementById('cd-agent').innerHTML=d.agent;
+    document.getElementById('cd-meta').textContent=d.meta;
+  }
+  document.querySelectorAll('#cd-list .cd-row').forEach(r=>{
+    r.onclick=()=>setCD(r.dataset.dom);
+    r.onmouseenter=()=>setCD(r.dataset.dom);
+  });
+  const cdJump=document.getElementById('cd-jump-appf');
+  if(cdJump){ cdJump.onclick=()=>{ const idx=slides.findIndex(s=>(s.dataset.part||'').includes('Appendix F')); if(idx>=0) show(idx); }; }
 
   /* Interactive 6-Domain Procurement Value-Chain Spectrum (Slide 06B) */
   const vcData={
