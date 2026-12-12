@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Cloud × HINDALCO · Audited Data Tables &amp; Source Derivations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;600;700;800&family=Google+Sans+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#FFFFFF; --surf:#F8FAFC; --border:#E2E8F0; --border-hi:#CBD5E1;
+    --text:#0F172A; --body:#334155; --muted:#475569; --dim:#64748B;
+    --turq:#00897B; --azure:#0284C7; --amber:#B45309; --crimson:#DC2626; --lav:#7C3AED;
+    --fd:'Google Sans',-apple-system,sans-serif; --fb:'Google Sans Text',-apple-system,sans-serif; --fm:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fb);-webkit-font-smoothing:antialiased;line-height:1.5}
+  .wrap{max-width:1280px;margin:0 auto;padding:36px 40px 80px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:28px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:18px}
+  .gc{display:inline-flex;align-items:center;gap:10px;font:600 20px var(--fd)}
+  .gc svg{width:30px;height:24px}
+  .hin{display:inline-flex;align-items:center;gap:10px}
+  .sun{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#C8102E 0%,#E85D04 55%,#F59E0B 100%);display:grid;place-items:center}
+  .sun svg{width:18px;height:18px}
+  .hin b{font:800 19px var(--fd);letter-spacing:1.4px;display:block;line-height:1}
+  .hin span{font:700 8.5px var(--fm);letter-spacing:1.6px;color:var(--amber);display:block;margin-top:3px}
+  .back{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--surf);border:1px solid var(--border-hi);color:var(--text);text-decoration:none;font:600 13px var(--fd)}
+  .back:hover{border-color:var(--turq);color:var(--turq)}
+
+  h1{font:800 34px/1.15 var(--fd);letter-spacing:-.8px;margin:0 0 8px}
+  .lede{font-size:16px;color:var(--muted);margin:0 0 24px;max-width:920px}
+  .toc{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+  .toc a{padding:7px 14px;border-radius:8px;background:var(--surf);border:1px solid var(--border);color:var(--body);text-decoration:none;font:600 12.5px var(--fm)}
+  .toc a:hover{border-color:var(--azure);color:var(--azure)}
+
+  section{margin-bottom:48px;scroll-margin-top:24px}
+  .kick{font:700 11px var(--fm);letter-spacing:1.4px;text-transform:uppercase;color:var(--turq);margin-bottom:4px}
+  h2{font:800 24px/1.2 var(--fd);margin:0 0 8px}
+  .note{font-size:14px;color:var(--muted);margin:0 0 14px}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font:700 10.5px var(--fm);letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--surf);padding:11px 12px;border-bottom:1px solid var(--border-hi);white-space:nowrap}
+  td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--body);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  tr.hi td{background:rgba(0,137,123,.05);color:var(--text);font-weight:600}
+  tr.cr td{background:rgba(220,38,38,.04);color:var(--text);font-weight:600}
+  .c-cr{color:var(--crimson);font-weight:700}
+  .c-tq{color:var(--turq);font-weight:700}
+  .c-az{color:var(--azure);font-weight:700}
+  a{color:var(--azure);text-decoration:underline;text-underline-offset:2px}
+  .formula{margin-top:12px;padding:12px 16px;border-left:3px solid var(--turq);background:var(--surf);border-radius:0 8px 8px 0;font:500 13px var(--fm);color:var(--body)}
+  .links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}
+  .pdf-link{display:block;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surf);text-decoration:none;color:var(--text);font:600 13px var(--fd)}
+  .pdf-link span{display:block;font:500 11px var(--fm);color:var(--muted);margin-top:2px}
+  .pdf-link:hover{border-color:var(--azure);color:var(--azure)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="gc">
+        <svg viewBox="0 0 36 28" fill="none"><path d="M22.6 8.2h1.2l3.4-3.4.2-1.4A12.9 12.9 0 0 0 5.6 9.8l1.1-.1 6.8-1.1.5-.5a7.3 7.3 0 0 1 8.6.1Z" fill="#EA4335"/><path d="M30.2 9.8a13 13 0 0 0-3.9-6.4l-4.8 4.8a7.3 7.3 0 0 1 2.7 5.8v.7a3.6 3.6 0 1 1 0 7.2h-7.2l-.7.7v4.3l.7.7h7.2a9.3 9.3 0 0 0 6-17.8Z" fill="#4285F4"/><path d="M10.1 27.6h7.2v-5.7h-7.2a3.6 3.6 0 0 1-1.5-.3l-1 .3-3.4 3.4-.3 1a9.3 9.3 0 0 0 6.2 1.3Z" fill="#34A853"/><path d="M10.1 9a9.3 9.3 0 0 0-6.2 16.3l4.1-4.1a3.6 3.6 0 1 1 4.8-4.8l4.1-4.1A9.3 9.3 0 0 0 10.1 9Z" fill="#FBBC05"/></svg>
+        Google Cloud
+      </div>
+      <span style="color:var(--dim);font:500 16px var(--fm)">×</span>
+      <div class="hin">
+        <div class="sun"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14" r="5" fill="#FFF"/><path d="M12 3v4M5.5 7l2.5 2.5M18.5 7L16 9.5M3 14h3M18 14h3" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><b>HINDALCO</b><span>ADITYA BIRLA GROUP</span></div>
+      </div>
+    </div>
+    <a class="back" href="index.html">← Back to Executive Deck</a>
+  </div>
+
+  <h1>Audited Data Tables &amp; Primary Source Derivations</h1>
+  <p class="lede">Every chart, ratio, and valuation figure in the Hindalco Procurement Transformation deck traces line-by-line to the primary audited filings below. All ratios are exact arithmetic derivations from published rupee and dollar figures.</p>
+
+  <div class="toc">
+    <a href="#fy26-sankey">01 · FY26 P&amp;L &amp; Sankey (Slide 03)</a>
+    <a href="#ten-year-materials">02 · 10-Year Materials &amp; P&amp;L (Slide 04)</a>
+    <a href="#lme-prices">03 · 10-Year LME Prices &amp; TC/RC (Slide 04)</a>
+    <a href="#icsg-copper">04 · 20-Year Global Copper Balance (App. E)</a>
+    <a href="#dcf-valuation">05 · CFO DCF Equity Value (App. B)</a>
+    <a href="#pdf-sources">06 · Direct Primary PDFs</a>
+  </div>
+
+  <!-- TABLE 1: FY26 SANKEY -->
+  <section id="fy26-sankey">
+    <div class="kick">TABLE 01 // SLIDE 03 MONEY-FLOW SANKEY DERIVATION</div>
+    <h2>FY26 Consolidated P&amp;L &amp; Bought-In Base Breakdown</h2>
+    <p class="note">Source: <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 Integrated Annual Report (Consolidated P&amp;L &amp; Note 19, pp. 664–667) ↗</a> &amp; <a href="https://www.hindalco.com/Upload/PDF/earnings-presentation-q4fy26.pdf" target="_blank" rel="noopener">Q4 FY26 Earnings Presentation ↗</a>.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Consolidated P&amp;L Line Item (FY26)</th><th class="r">Audited FY26 (₹ Cr)</th><th class="r">% of Revenue</th><th>Exact Filing Reference &amp; Notes</th></tr>
+        <tr class="hi"><td><b>Consolidated Revenue from Operations</b></td><td class="r"><b>2,74,944</b></td><td class="r"><b>100.0%</b></td><td>Novelis ₹1,59,671 cr (58.1%) · India Copper ₹69,838 cr (25.4%) · India Al ~₹45,435 cr net (16.5%)</td></tr>
+        <tr class="cr"><td><b>Cost of Materials Consumed (Note 19)</b></td><td class="r c-cr"><b>1,89,642</b></td><td class="r c-cr"><b>69.0%</b></td><td>Al Metal &amp; Scrap ₹1,15,990 cr (42.2%) · Copper Conc. &amp; Metal ₹65,525 cr (23.8%) · Carbon/Caustic/Other ₹8,127 cr (3.0%)</td></tr>
+        <tr><td>Services, MRO, Repairs, Freight &amp; Other</td><td class="r">31,934</td><td class="r">11.6%</td><td>Consolidated Other Expenses (incl. Stores ₹5,059 cr · Repairs ₹4,418 cr · Freight ₹6,217 cr)</td></tr>
+        <tr><td>Power &amp; Fuel</td><td class="r">13,622</td><td class="r">5.0%</td><td>Captive coal, e-auction coal (30.7% in Q4 FY26), gas &amp; grid power</td></tr>
+        <tr class="hi"><td><b>Total Bought-In / External Spend Base</b></td><td class="r c-tq"><b>2,35,198</b></td><td class="r c-tq"><b>85.5%</b></td><td>Sum of Materials (₹1,89,642) + Services/MRO/Other (₹31,934) + Power &amp; Fuel (₹13,622)</td></tr>
+        <tr><td>Employee Benefits Expense (Permanent Payroll)</td><td class="r">17,148</td><td class="r">6.2%</td><td>Bought-in spend (₹2,35,198 cr) is <b>13.7× (~14×)</b> permanent payroll</td></tr>
+        <tr class="hi"><td><b>Consolidated EBITDA (Reported)</b></td><td class="r c-tq"><b>38,097</b></td><td class="r c-tq"><b>13.9%</b></td><td>India Al Upstream ₹18,884 cr (51% seg.) · Novelis ₹14,546 cr (39%) · Copper ₹2,809 cr (8%)</td></tr>
+      </table>
+    </div>
+    <div class="formula">DERIVATION CHECKS: Materials % of Revenue = 1,89,642 ÷ 2,74,944 = 68.97% (69.0%) &nbsp;|&nbsp; Bought-In % = 2,35,198 ÷ 2,74,944 = 85.54% (85.5%) &nbsp;|&nbsp; 1% Execution Gain = ₹2,352 cr ÷ ₹38,097 cr EBITDA = +6.17% (+6.2% EBITDA)</div>
+  </section>
+
+  <!-- TABLE 2: 10-YEAR MATERIALS -->
+  <section id="ten-year-materials">
+    <div class="kick">TABLE 02 // SLIDE 04 — 10-YEAR AUDITED HINDALCO TIME SERIES</div>
+    <h2>10-Year Consolidated Revenue, Materials Consumed &amp; Key Inputs (FY17–FY26)</h2>
+    <p class="note">Extracted directly from 8 official Hindalco Integrated Annual Reports (FY18, FY19, FY20, FY22, FY23, FY24, FY25, FY26). All values in ₹ Crore unless noted.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Metric (₹ Crore)</th><th class="r">FY17</th><th class="r">FY18</th><th class="r">FY19</th><th class="r">FY20</th><th class="r">FY21*</th><th class="r">FY22</th><th class="r">FY23</th><th class="r">FY24</th><th class="r">FY25</th><th class="r">FY26</th><th class="r">9-Yr Trend</th></tr>
+        <tr><td><b>Revenue from Operations</b></td><td class="r">1,02,631</td><td class="r">1,15,809</td><td class="r">1,30,542</td><td class="r">1,18,144</td><td class="r">1,32,008</td><td class="r">1,95,059</td><td class="r">2,23,202</td><td class="r">2,15,962</td><td class="r">2,38,496</td><td class="r"><b>2,74,944</b></td><td class="r">+11.6% CAGR</td></tr>
+        <tr class="cr"><td><b>Cost of Materials Consumed</b></td><td class="r">58,401</td><td class="r">70,866</td><td class="r">78,068</td><td class="r">68,032</td><td class="r">77,484</td><td class="r">1,25,335</td><td class="r">1,35,976</td><td class="r">1,30,768</td><td class="r">1,48,244</td><td class="r c-cr"><b>1,89,642</b></td><td class="r c-cr">+14.0% CAGR</td></tr>
+        <tr class="cr"><td><b>Materials % of Revenue</b></td><td class="r"><b>56.9%</b></td><td class="r">61.2%</td><td class="r">59.8%</td><td class="r">57.6%</td><td class="r">58.7%</td><td class="r">64.3%</td><td class="r">60.9%</td><td class="r">60.6%</td><td class="r">62.2%</td><td class="r c-cr"><b>69.0%</b></td><td class="r c-cr"><b>+1,210 bps</b></td></tr>
+        <tr><td>Aluminium (Metal &amp; Scrap)¹</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">86,363</td><td class="r">93,756</td><td class="r">79,684</td><td class="r">93,082</td><td class="r"><b>1,15,990</b></td><td class="r">+34% (4-yr)</td></tr>
+        <tr><td>Copper Concentrate²</td><td class="r">15,196</td><td class="r">18,105</td><td class="r">17,692</td><td class="r">14,243</td><td class="r">15,451</td><td class="r">26,677</td><td class="r">30,184</td><td class="r">33,014</td><td class="r">37,738</td><td class="r"><b>54,214</b></td><td class="r c-cr">3.57×</td></tr>
+        <tr><td>Calcined Petroleum Coke²</td><td class="r">1,020</td><td class="r">1,399</td><td class="r">1,758</td><td class="r">1,469</td><td class="r">1,112</td><td class="r">2,081</td><td class="r">3,624</td><td class="r">2,909</td><td class="r">1,906</td><td class="r"><b>2,308</b></td><td class="r">2.26×</td></tr>
+        <tr><td>Power &amp; Fuel</td><td class="r">8,523</td><td class="r">8,584</td><td class="r">9,618</td><td class="r">9,695</td><td class="r">8,667</td><td class="r">11,146</td><td class="r">17,346</td><td class="r">14,476</td><td class="r">14,396</td><td class="r"><b>13,622</b></td><td class="r">+5.4% CAGR</td></tr>
+        <tr class="hi"><td><b>Consolidated EBITDA</b></td><td class="r">13,558</td><td class="r">15,025</td><td class="r">16,627</td><td class="r">15,536</td><td class="r">18,896</td><td class="r">30,056</td><td class="r">24,131</td><td class="r">25,728</td><td class="r">35,496</td><td class="r c-tq"><b>38,097</b></td><td class="r c-tq">+12.2% CAGR</td></tr>
+        <tr><td>EBITDA Margin %</td><td class="r">13.2%</td><td class="r">13.0%</td><td class="r">12.7%</td><td class="r">13.2%</td><td class="r">14.3%</td><td class="r">15.4%</td><td class="r">10.8%</td><td class="r">11.9%</td><td class="r">14.9%</td><td class="r"><b>13.9%</b></td><td class="r">+70 bps</td></tr>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">*FY21 reflects Novelis's acquisition of Aleris (Apr 2020). ¹Consolidated Aluminium item-level disclosure began in FY23 IAR (covering FY22–FY23). ²FY17–FY21 Copper Concentrate &amp; CP Coke from Standalone Notes (verified 100% identical to Consolidated in FY23–FY26).</p>
+  </section>
+
+  <!-- TABLE 3: 10-YEAR LME & TC/RC -->
+  <section id="lme-prices">
+    <div class="kick">TABLE 03 // SLIDE 04 — 10-YEAR UNIT METAL INPUT PRICES &amp; SMELTER TC/RC</div>
+    <h2>10-Year Unit Metal Prices (FY17–FY26) &amp; Copper Benchmark TC/RC (CY17–CY26)</h2>
+    <p class="note">Source: <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 IAR 10-Year Statistics Table (p. 524) ↗</a> and MD&amp;A sections across FY18–FY26 Annual Reports.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Unit Price / Fee Metric</th><th class="r">FY17</th><th class="r">FY18</th><th class="r">FY19</th><th class="r">FY20</th><th class="r">FY21</th><th class="r">FY22</th><th class="r">FY23</th><th class="r">FY24</th><th class="r">FY25</th><th class="r">FY26</th><th class="r">10-Yr Change</th></tr>
+        <tr class="hi"><td><b>Avg. Cash LME Aluminium ($/t)</b></td><td class="r">1,688</td><td class="r">2,046</td><td class="r">2,035</td><td class="r">1,749</td><td class="r">1,802</td><td class="r">2,769</td><td class="r">2,490</td><td class="r">2,202</td><td class="r">2,525</td><td class="r c-az"><b>2,775</b></td><td class="r c-az"><b>+64.4%</b></td></tr>
+        <tr><td><i>LME Aluminium Index (FY17 = 100)</i></td><td class="r">100</td><td class="r">121</td><td class="r">121</td><td class="r">104</td><td class="r">107</td><td class="r">164</td><td class="r">148</td><td class="r">130</td><td class="r">150</td><td class="r"><b>164</b></td><td class="r">+64 pts</td></tr>
+        <tr class="cr"><td><b>Avg. Cash LME Copper ($/t)</b></td><td class="r">5,152</td><td class="r">6,451</td><td class="r">6,337</td><td class="r">5,855</td><td class="r">6,879</td><td class="r">9,691</td><td class="r">8,551</td><td class="r">8,353</td><td class="r">9,371</td><td class="r c-cr"><b>10,818</b></td><td class="r c-cr"><b>+110.0%</b></td></tr>
+        <tr><td><i>LME Copper Index (FY17 = 100)</i></td><td class="r">100</td><td class="r">125</td><td class="r">123</td><td class="r">114</td><td class="r">134</td><td class="r">188</td><td class="r">166</td><td class="r">162</td><td class="r">182</td><td class="r"><b>210</b></td><td class="r">+110 pts</td></tr>
+        <tr><td><b>Copper Benchmark TC/RC (¢/lb, CY)</b></td><td class="r">23.7 (CY17)</td><td class="r">21.1</td><td class="r">20.7</td><td class="r">15.9</td><td class="r">15.3</td><td class="r">16.7</td><td class="r">22.6</td><td class="r">20.5</td><td class="r">5.45</td><td class="r c-cr"><b>0.0 (CY26)</b></td><td class="r c-cr"><b>−100%</b></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- TABLE 4: 20-YEAR ICSG COPPER -->
+  <section id="icsg-copper">
+    <div class="kick">TABLE 04 // APPENDIX E — 20-YEAR GLOBAL COPPER SUPPLY-DEMAND BALANCE</div>
+    <h2>20-Year World Refined Copper Usage vs. Mined Copper Production (2005–2025p)</h2>
+    <p class="note">Source: <a href="https://icsg.org/copper-factbook/" target="_blank" rel="noopener">International Copper Study Group (ICSG), <i>World Copper Factbook 2026</i> (p. 63) ↗</a>. Units: Million metric tonnes (Mt).</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Global Copper Metric (Mt)</th><th class="r">2005</th><th class="r">2010</th><th class="r">2015</th><th class="r">2020</th><th class="r">2021</th><th class="r">2022</th><th class="r">2023</th><th class="r">2024</th><th class="r">2025p</th><th class="r">20-Yr Change</th></tr>
+        <tr class="hi"><td><b>World Refined Copper Usage (Demand)</b></td><td class="r">16.55</td><td class="r">19.14</td><td class="r">23.05</td><td class="r">24.95</td><td class="r">25.26</td><td class="r">25.86</td><td class="r">26.64</td><td class="r">27.42</td><td class="r c-tq"><b>28.20</b></td><td class="r c-tq"><b>+70.4%</b></td></tr>
+        <tr><td><b>World Copper Mine Production</b></td><td class="r">14.93</td><td class="r">15.99</td><td class="r">19.16</td><td class="r">20.75</td><td class="r">21.25</td><td class="r">21.90</td><td class="r">22.35</td><td class="r">22.96</td><td class="r"><b>23.20</b></td><td class="r">+55.4%</td></tr>
+        <tr class="cr"><td><b>Primary Concentrate Shortfall (Demand − Mine)</b></td><td class="r">1.63</td><td class="r">3.15</td><td class="r">3.89</td><td class="r">4.20</td><td class="r">4.01</td><td class="r">3.95</td><td class="r">4.30</td><td class="r">4.47</td><td class="r c-cr"><b>5.00</b></td><td class="r c-cr"><b>3.07× (+207%)</b></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- TABLE 5: CFO DCF VALUATION -->
+  <section id="dcf-valuation">
+    <div class="kick">TABLE 05 // APPENDIX B &amp; SLIDE 03 PRESENTER NOTE — CFO VALUATION SENSITIVITY</div>
+    <h2>Illustrative Equity Value Impact of Recurring Procurement Gains (DCF &amp; EV/EBITDA)</h2>
+    <p class="note">Audited base: Bought-in base ₹2,35,198 cr · FY26 EBITDA ₹38,097 cr · Q2 FY27 Net Debt ₹80,435 cr · Effective Tax Rate 25% · Zero incremental capex or working capital. Market reference (unverified Dec 2026 snapshot): Market Cap ~₹2,05,000 cr · ~222 cr shares (~₹923/share) · Implied EV ~₹2,85,435 cr (~7.5× FY26 EBITDA).</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Scenario / Method</th><th>Assumptions</th><th class="r">Δ EBITDA / yr</th><th class="r">Δ Post-Tax FCF / yr</th><th class="r">Δ Equity Value</th><th class="r">Est. Stock Lift</th></tr>
+        <tr><td><b>EV/EBITDA Cross-Check (1.0% gain)</b></td><td>7.5× trailing multiple, fixed net debt</td><td class="r">₹2,352 cr</td><td class="r">₹1,764 cr</td><td class="r"><b>₹17,640 cr</b></td><td class="r c-tq"><b>+8.6% (+₹79/sh)</b></td></tr>
+        <tr><td><b>Conservative DCF (1.0% gain)</b></td><td>11.0% WACC, 2.0% terminal growth (÷ 9%)</td><td class="r">₹2,352 cr</td><td class="r">₹1,764 cr</td><td class="r"><b>₹19,600 cr</b></td><td class="r c-tq"><b>+9.6% (+₹88/sh)</b></td></tr>
+        <tr class="hi"><td><b>Base Case DCF (1.0% gain)</b></td><td>10.0% WACC, 3.0% terminal growth (÷ 7%)</td><td class="r">₹2,352 cr</td><td class="r">₹1,764 cr</td><td class="r c-tq"><b>₹25,200 cr</b></td><td class="r c-tq"><b>+12.3% (+₹114/sh)</b></td></tr>
+        <tr><td><b>Conservative Realised Range (0.3% gain)</b></td><td>Base DCF (10% WACC, 3% g)</td><td class="r">₹706 cr</td><td class="r">₹529 cr</td><td class="r"><b>₹7,560 cr</b></td><td class="r">+3.7% (+₹34/sh)</td></tr>
+        <tr><td><b>Mid Realised Range (0.5% gain)</b></td><td>Base DCF (10% WACC, 3% g)</td><td class="r">₹1,176 cr</td><td class="r">₹882 cr</td><td class="r"><b>₹12,600 cr</b></td><td class="r">+6.1% (+₹57/sh)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: DIRECT PRIMARY PDFs -->
+  <section id="pdf-sources">
+    <div class="kick">SECTION 06 // DIRECT PRIMARY FILING REPOSITORY</div>
+    <h2>Official Hindalco Annual Reports &amp; Regulatory Filings (FY18–FY26)</h2>
+    <div class="links-grid">
+      <a class="pdf-link" href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 Annual Report ↗<span>Covers FY25–FY26 · Note 19 p.664 · 10-Yr LME p.524</span></a>
+      <a class="pdf-link" href="https://www.hindalco.com/Upload/PDF/hindalco-annualreport-2024-25.pdf" target="_blank" rel="noopener">Hindalco FY25 Annual Report ↗<span>Covers FY24–FY25 · Audited Consolidated P&amp;L</span></a>
+      <a class="pdf-link" href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2023-24.pdf" target="_blank" rel="noopener">Hindalco FY24 Annual Report ↗<span>Covers FY23–FY24 · Audited Consolidated P&amp;L</span></a>
+      <a class="pdf-link" href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2022-23.pdf" target="_blank" rel="noopener">Hindalco FY23 Annual Report ↗<span>Covers FY22–FY23 · First Consol. Al Breakdown</span></a>
+      <a class="pdf-link" href="https://www.hindalco.com/Upload/PDF/hindalco-integrated-annual-report-2021-22.pdf" target="_blank" rel="noopener">Hindalco FY22 Annual Report ↗<span>Covers FY21–FY22 · Post-Aleris Consolidation</span></a>
+      <a class="pdf-link" href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2019-20.pdf" target="_blank" rel="noopener">Hindalco FY20 Annual Report ↗<span>Covers FY19–FY20 · Pre-Aleris Baseline</span></a>
+      <a class="pdf-link" href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2019.pdf" target="_blank" rel="noopener">Hindalco FY19 Annual Report ↗<span>Covers FY18–FY19 · Standalone &amp; Consol.</span></a>
+      <a class="pdf-link" href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2018.pdf" target="_blank" rel="noopener">Hindalco FY18 Annual Report ↗<span>Covers FY17–FY18 · 10-Yr Starting Baseline</span></a>
+      <a class="pdf-link" href="https://www.sec.gov/Archives/edgar/data/1304280/000130428026000019/nvl-20260331.htm" target="_blank" rel="noopener">Novelis FY26 Form 10-K (SEC) ↗<span>Note 21 End-Markets · 2,155 kt Scrap</span></a>
+      <a class="pdf-link" href="https://icsg.org/copper-factbook/" target="_blank" rel="noopener">ICSG World Copper Factbook 2026 ↗<span>p.63 · 20-Yr Global Copper Usage &amp; Mine Output</span></a>
+      <a class="pdf-link" href="https://www.niti.gov.in/sites/default/files/2026-01/Roadmap_for_Aluminium_Sector_Decarbonisation.pdf" target="_blank" rel="noopener">NITI Aayog Al Roadmap (Jan 2026) ↗<span>Secondary Al 14→38 Mt · 70% India Infra · CO₂</span></a>
+      <a class="pdf-link" href="https://mckinseytalksoperations.com/storage/page-images/Closing_the_gap_between_negotiated_and_realized_value_with_agentic_AI.pdf" target="_blank" rel="noopener">McKinsey Agentic Procurement PDF ↗<span>1–3% Post-Signature Leakage · 5–9% Renewal</span></a>
+    </div>
+  </section>
+</div>
+</body>
+</html>

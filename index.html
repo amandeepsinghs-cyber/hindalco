@@ -1,27 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" class="theme-dark">
+<html lang="en" class="theme-light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hindalco Industries · Agentic Transformation in Metals &amp; Mining: The Procurement Lens · Google Cloud</title>
+<title>Google Cloud × HINDALCO · Agentic Transformation in Metals &amp; Mining: The Procurement Lens</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&family=Google+Sans+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <!--
-  Hindalco Board-Ready CXO Deck — v5 (12 Dec 2026)
-  Theme: Boundless Obsidian & Sovereign Nebula (matched to O&G_slidedeck_agentic_transformation) + Light Mode toggle (T).
-  Data: 100% audited primary filings (SEC 20-Fs, 10-Ks, NITI Aayog, Hindalco FY26 IAR & Q2 FY27). Zero competitor branding on Slides 01–12.
+  Hindalco Board-Ready CXO Deck — v6 Visual-First Edition (12 Dec 2026)
+  Theme: Boundless Obsidian & Sovereign Nebula + Google Cloud × HINDALCO (Aditya Birla Group) Co-Branding + Light Mode toggle (T).
+  Visuals: Bespoke editorial SVGs (Cover Constellation, AI-to-Metals Pull, -31% Ore-Grade Cliff, Proportional FY26 Money-Flow Sankey,
+           Execution Chasm Diagram, Governed Human-Gate Pipeline, Interactive Approval Cockpit, Interactive 8×6 Persona×Workflow Matrix,
+           OT ↔ IT Convergence).
+  Data: 100% audited primary filings. Zero competitor branding on Slides 01–12.
   Controls: ← → / Space navigate · N speaker/why note · O overview grid · T Light/Dark · Home / End.
 -->
 <style>
   :root{
-    --bg-outer:#030508; --bg-canvas:#06090E; --bg-surface:#0D1117; --bg-elevated:#141B24;
-    --bg-glass:rgba(13,17,23,.76); --bg-glass-hi:rgba(20,27,36,.84);
-    --border-hairline:rgba(255,255,255,.08); --border-subtle:#1E293B; --border-strong:#334155;
-    --text-primary:#FFFFFF; --text-body:#CBD5E1; --text-muted:#94A3B8; --text-dim:#64748B;
+    --bg-outer:#030508; --bg-canvas:#06090E; --bg-surface:#0D1117; --bg-elev:#141B24;
+    --bg-glass:rgba(13,17,23,.72); --bg-glass-hi:rgba(20,27,36,.84);
+    --border:rgba(255,255,255,.08); --border-sub:#1E293B; --border-hi:#334155;
+    --text:#FFFFFF; --body:#CBD5E1; --muted:#94A3B8; --dim:#64748B;
 
     --turq:#00D2B4; --azure:#00A3FF; --blue:#1A73E8; --cyan:#38BDF8;
-    --purple:#8B5CF6; --lav:#C084FC; --amber:#F59E0B; --crimson:#EF4444; --mint:#2ED573;
+    --purple:#8B5CF6; --lav:#C084FC; --amber:#F59E0B; --coral:#F97316; --crimson:#EF4444; --mint:#2ED573;
 
     --tint-turq:rgba(0,210,180,.10); --tint-az:rgba(0,163,255,.11); --tint-pu:rgba(139,92,246,.13);
     --tint-am:rgba(245,158,11,.11); --tint-cr:rgba(239,68,68,.11);
@@ -34,180 +37,263 @@
     --fm:'JetBrains Mono',monospace;
   }
   html.theme-light{
-    --bg-outer:#E2E8F0; --bg-canvas:#F8FAFC; --bg-surface:#FFFFFF; --bg-elevated:#F1F5F9;
-    --bg-glass:rgba(255,255,255,.94); --bg-glass-hi:rgba(241,245,249,.96);
-    --border-hairline:#E2E8F0; --border-subtle:#CBD5E1; --border-strong:#94A3B8;
-    --text-primary:#0F172A; --text-body:#334155; --text-muted:#475569; --text-dim:#64748B;
-    --turq:#00897B; --azure:#0284C7; --cyan:#0369A1; --lav:#7C3AED; --amber:#B45309; --crimson:#DC2626;
-    --tint-turq:rgba(0,137,123,.09); --tint-az:rgba(2,132,199,.09); --tint-pu:rgba(124,58,237,.09);
-    --tint-am:rgba(180,83,9,.10); --tint-cr:rgba(220,38,38,.09);
+    --bg-outer:#FFFFFF; --bg-canvas:#FFFFFF; --bg-surface:#FFFFFF; --bg-elev:#F8FAFC;
+    --bg-glass:#F8FAFC; --bg-glass-hi:#F1F5F9;
+    --border:rgba(15,23,42,.08); --border-sub:#E2E8F0; --border-hi:#CBD5E1;
+    --text:#0F172A; --body:#334155; --muted:#475569; --dim:#64748B;
+    --turq:#00897B; --azure:#0284C7; --cyan:#0369A1; --lav:#7C3AED; --amber:#B45309; --coral:#C2410C; --crimson:#DC2626;
+    --tint-turq:rgba(0,137,123,.08); --tint-az:rgba(2,132,199,.08); --tint-pu:rgba(124,58,237,.08);
+    --tint-am:rgba(180,83,9,.09); --tint-cr:rgba(220,38,38,.08);
   }
+  html.theme-light svg text[fill="#FFFFFF"]:not(.keep-white), html.theme-light svg tspan[fill="#FFFFFF"]{fill:#0F172A}
+  html.theme-light svg text[fill="#CBD5E1"], html.theme-light svg tspan[fill="#CBD5E1"]{fill:#334155}
+  html.theme-light svg text[fill="#94A3B8"], html.theme-light svg tspan[fill="#94A3B8"]{fill:#475569}
+  html.theme-light svg text[fill="#00D2B4"], html.theme-light svg tspan[fill="#00D2B4"]{fill:#007F6E}
+  html.theme-light svg text[fill="#00A3FF"], html.theme-light svg tspan[fill="#00A3FF"]{fill:#026AA7}
+  html.theme-light svg text[fill="#38BDF8"], html.theme-light svg tspan[fill="#38BDF8"]{fill:#0369A1}
+  html.theme-light svg text[fill="#C084FC"], html.theme-light svg tspan[fill="#C084FC"]{fill:#7E22CE}
+  html.theme-light svg text[fill="#818CF8"], html.theme-light svg tspan[fill="#818CF8"]{fill:#4F46E5}
+  html.theme-light svg text[fill="#F59E0B"], html.theme-light svg tspan[fill="#F59E0B"]{fill:#B45309}
+  html.theme-light svg text[fill="#A855F7"], html.theme-light svg tspan[fill="#A855F7"]{fill:#7E22CE}
+  html.theme-light svg text[fill="#EF4444"], html.theme-light svg tspan[fill="#EF4444"]{fill:#DC2626}
+  html.theme-light svg rect[fill="#0D1117"], html.theme-light svg rect[fill="#090C11"], html.theme-light svg rect[fill="#06090E"], html.theme-light svg rect[fill^="rgba(6,9,14"]{fill:#FFFFFF;stroke:rgba(15,23,42,.14)}
+  html.theme-light .mbtn.pri, html.theme-light .mx-cell.demo{color:#FFFFFF}
+  .foot .src a, table.t a{color:inherit;text-decoration:underline;text-decoration-color:var(--border-hi);text-underline-offset:2px}
+  .foot .src a:hover, table.t a:hover{color:var(--azure);text-decoration-color:var(--azure)}
+  html.theme-light svg circle[fill="#0D1117"], html.theme-light svg circle[fill="#06090E"]{fill:#FFFFFF}
+  html.theme-light svg path[stroke="rgba(255,255,255,.12)"], html.theme-light svg line[stroke="rgba(255,255,255,.12)"], html.theme-light svg line[stroke="rgba(255,255,255,.08)"]{stroke:rgba(15,23,42,.12)}
+  html.theme-light svg line[stroke="rgba(255,255,255,.10)"]{stroke:rgba(15,23,42,.10)}
+  html.theme-light .card, html.theme-light .lane, html.theme-light .takeaway{box-shadow:none}
+  html.theme-light .takeaway{border-top:none;border-right:none;border-bottom:none;background:#F8FAFC}
   *,*::before,*::after{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg-outer);font-family:var(--fb);color:var(--text-primary);-webkit-font-smoothing:antialiased;overflow:hidden}
+  html,body{margin:0;height:100%;background:var(--bg-outer);font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden}
   #viewport{position:fixed;inset:0;display:grid;place-items:center}
   #deck{width:1600px;height:900px;position:relative;transform-origin:center center}
 
   .slide{
-    position:absolute;inset:0;background:var(--bg-canvas);border-radius:12px;border:1px solid var(--border-hairline);
-    padding:52px 72px 64px;display:none;flex-direction:column;overflow:hidden;
+    position:absolute;inset:0;background:var(--bg-canvas);border-radius:0;border:none;
+    padding:48px 68px 60px;display:none;flex-direction:column;overflow:hidden;
   }
   .slide.on{display:flex}
   html.theme-dark .slide::before{
     content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
     background:
-      radial-gradient(960px 440px at 88% 0%,rgba(0,163,255,.075),transparent 62%),
-      radial-gradient(840px 440px at 10% 100%,rgba(0,210,180,.065),transparent 60%);
+      radial-gradient(980px 460px at 88% 0%,rgba(0,163,255,.08),transparent 62%),
+      radial-gradient(860px 460px at 10% 100%,rgba(0,210,180,.07),transparent 60%);
   }
   .slide > *{position:relative;z-index:1}
 
   .top-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .kick{display:flex;align-items:center;gap:10px;font:600 11.5px var(--fm);letter-spacing:1.6px;text-transform:uppercase;color:var(--text-muted)}
+  .kick{display:flex;align-items:center;gap:10px;font:600 11.5px var(--fm);letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
   .kick i{width:28px;height:2.5px;border-radius:2px;background:var(--grad-sec)}
   .kick .act{color:var(--turq)}
-  .chip{display:inline-flex;align-items:center;gap:7px;font:600 10.5px var(--fm);letter-spacing:1.1px;text-transform:uppercase;padding:4px 11px;border-radius:4px;border:1px solid var(--border-subtle);background:var(--bg-glass);color:var(--text-muted)}
-  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--turq);box-shadow:0 0 6px var(--turq)}
-  .chip.ind{border-color:rgba(0,163,255,.35);color:var(--azure);background:var(--tint-az)}
-  .chip.ind .dot{background:var(--azure);box-shadow:0 0 6px var(--azure)}
-  .chip.hin{border-color:rgba(0,210,180,.35);color:var(--turq);background:var(--tint-turq)}
-  .chip.both{border-color:rgba(139,92,246,.4);color:var(--lav);background:var(--tint-pu)}
-  .chip.both .dot{background:var(--lav);box-shadow:0 0 6px var(--lav)}
+  .chip{display:inline-flex;align-items:center;gap:7px;font:600 10.5px var(--fm);letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:4px;border:none;background:var(--bg-glass);color:var(--muted)}
+  .chip .dot{display:none}
+  .chip.ind{color:var(--azure);background:var(--tint-az)}
+  .chip.ind .dot{background:var(--azure)}
+  .chip.hin{color:var(--turq);background:var(--tint-turq)}
+  .chip.both{color:var(--lav);background:var(--tint-pu)}
+  .chip.both .dot{background:var(--lav)}
 
-  h1{font:800 42px/1.12 var(--fd);letter-spacing:-1.1px;margin:14px 0 10px;max-width:1380px;color:var(--text-primary)}
+  h1{font:800 41px/1.12 var(--fd);letter-spacing:-1.1px;margin:12px 0 8px;max-width:1380px;color:var(--text)}
   h1 em{font-style:normal;background:var(--grad-sec);-webkit-background-clip:text;background-clip:text;color:transparent}
   h1 em.hot{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{font-size:18.5px;line-height:1.45;color:var(--text-muted);margin:0 0 22px;max-width:1280px}
-  .lede b{color:var(--text-primary);font-weight:600}
+  .lede{font-size:18px;line-height:1.42;color:var(--muted);margin:0 0 18px;max-width:1260px}
+  .lede b{color:var(--text);font-weight:600}
   .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
 
-  .foot{position:absolute;left:72px;right:72px;bottom:20px;display:flex;gap:18px;align-items:center;font:400 11px/1.38 var(--fb);color:var(--text-dim)}
+  .foot{position:absolute;left:68px;right:68px;bottom:18px;display:flex;gap:18px;align-items:center;font:400 10.8px/1.38 var(--fb);color:var(--dim)}
   .foot .src{flex:1}
-  .foot .pg{font:600 11.5px var(--fm);color:var(--text-muted);white-space:nowrap}
+  .foot .pg{font:600 11.5px var(--fm);color:var(--muted);white-space:nowrap}
 
-  /* Co-Branding: Google Cloud × Hindalco (Aditya Birla Group) */
-  .brand-lockup{display:inline-flex;align-items:center;gap:16px}
-  .gc-mark{display:inline-flex;align-items:center;gap:9px;font:600 17px var(--fd);letter-spacing:-.2px;color:var(--text-primary)}
-  .gc-mark svg{width:26px;height:21px;display:block}
-  .brand-x{font:500 14px var(--fm);color:var(--text-dim)}
-  .hin-mark{display:inline-flex;align-items:center;gap:10px}
-  .hin-mark .abg-sun{width:24px;height:24px;border-radius:5px;background:linear-gradient(135deg,#C8102E 0%,#E85D04 55%,#F59E0B 100%);display:grid;place-items:center;flex:none;box-shadow:0 0 10px rgba(200,16,46,.35)}
-  .hin-mark .abg-sun svg{width:16px;height:16px;display:block}
+  /* Co-Branding: Google Cloud × Hindalco (Enlarged Executive Lockup) */
+  .brand-lockup{display:inline-flex;align-items:center;gap:22px}
+  .gc-mark{display:inline-flex;align-items:center;gap:12px;font:600 24px var(--fd);letter-spacing:-.3px;color:var(--text)}
+  .gc-mark svg{width:38px;height:30px;display:block}
+  .brand-x{font:500 20px var(--fm);color:var(--dim)}
+  .hin-mark{display:inline-flex;align-items:center;gap:13px}
+  .hin-mark .abg-sun{width:36px;height:36px;border-radius:7px;background:linear-gradient(135deg,#C8102E 0%,#E85D04 55%,#F59E0B 100%);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(200,16,46,.22)}
+  .hin-mark .abg-sun svg{width:24px;height:24px;display:block}
   .hin-mark .hin-txt{display:flex;flex-direction:column;line-height:1}
-  .hin-mark .hin-txt b{font:800 16px var(--fd);letter-spacing:1.4px;color:var(--text-primary)}
-  .hin-mark .hin-txt span{font:600 8.2px var(--fm);letter-spacing:1.5px;color:var(--amber);margin-top:3px}
-  .foot-brand{display:inline-flex;align-items:center;gap:8px;padding-right:12px;border-right:1px solid var(--border-subtle);white-space:nowrap}
-  .foot-brand svg{width:15px;height:12px;display:block}
-  .foot-brand b{font:700 10.5px var(--fd);color:var(--text-body);letter-spacing:.3px}
-  .foot-brand .sep{color:var(--text-dim);font:500 10px var(--fm)}
-  .foot-brand .hb{font:800 10.5px var(--fd);letter-spacing:1.1px;color:var(--text-body)}
-  .foot-brand .dot-abg{width:6px;height:6px;border-radius:2px;background:linear-gradient(135deg,#C8102E,#F59E0B)}
+  .hin-mark .hin-txt b{font:800 24px var(--fd);letter-spacing:1.6px;color:var(--text)}
+  .hin-mark .hin-txt span{font:700 10.5px var(--fm);letter-spacing:1.8px;color:var(--amber);margin-top:4px}
+  .foot-brand{display:inline-flex;align-items:center;gap:9px;padding-right:14px;border-right:1px solid var(--border-sub);white-space:nowrap}
+  .foot-brand svg{width:20px;height:16px;display:block}
+  .foot-brand b{font:700 12.5px var(--fd);color:var(--text);letter-spacing:.2px}
+  .foot-brand .sep{color:var(--dim);font:500 11.5px var(--fm)}
+  .foot-brand .hb{font:800 12.5px var(--fd);letter-spacing:1.2px;color:var(--text)}
+  .foot-brand .dot-abg{width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,#C8102E,#F59E0B)}
 
-  .why{display:none;position:absolute;left:72px;right:72px;bottom:56px;background:#0D1117;color:#F8FAFC;border:1px solid var(--turq);border-radius:8px;padding:13px 18px;font:400 14.5px/1.45 var(--fb);z-index:10}
+  .why{display:none;position:absolute;left:68px;right:68px;bottom:54px;background:#0D1117;color:#F8FAFC;border:1px solid var(--turq);border-radius:8px;padding:13px 18px;font:400 14px/1.45 var(--fb);z-index:10}
   .why b{font:700 10.5px var(--fm);letter-spacing:1.3px;text-transform:uppercase;color:var(--turq);margin-right:10px}
   body.notes .why{display:block}
 
-  .grid{display:grid;gap:16px}
+  /* Typography & Floating Metric Primitives (Zero Box Fatigue) */
+  .grid{display:grid;gap:18px}
   .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
-  .card{background:var(--bg-glass);border:1px solid var(--border-hairline);border-radius:10px;padding:20px 22px;min-width:0}
-  .card h3{font:700 18px/1.25 var(--fd);margin:0 0 8px;color:var(--text-primary)}
-  .card p{margin:0;font-size:14.5px;line-height:1.48;color:var(--text-muted)}
-  .card p b{color:var(--text-primary);font-weight:600}
-  .lab{font:700 10.5px var(--fm);letter-spacing:1.25px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
-  .rule{height:2.5px;width:36px;border-radius:2px;background:var(--turq);margin-bottom:14px}
+  .lab{font:700 10.5px var(--fm);letter-spacing:1.3px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+  .rule{height:2.5px;width:40px;border-radius:2px;background:var(--turq);margin-bottom:14px}
   .rule.az{background:var(--azure)} .rule.am{background:var(--amber)} .rule.cr{background:var(--crimson)} .rule.pu{background:var(--purple)}
-
-  .big-num{display:block;font:800 46px/1.02 var(--fd);letter-spacing:-1.4px;margin:2px 0 10px;white-space:nowrap}
   .c-turq{color:var(--turq)} .c-az{color:var(--azure)} .c-cy{color:var(--cyan)} .c-am{color:var(--amber)} .c-cr{color:var(--crimson)} .c-pu{color:var(--lav)}
 
-  .takeaway{margin-top:auto;display:flex;gap:14px;align-items:center;background:var(--bg-glass-hi);border:1px solid var(--border-hairline);border-left:3.5px solid var(--turq);border-radius:8px;padding:14px 20px;font:600 17.5px/1.38 var(--fd);color:var(--text-primary)}
+  .float-kpi{padding:10px 0 10px 24px;border-left:1px solid var(--border-sub);display:flex;flex-direction:column;justify-content:center}
+  .float-kpi:first-child{border-left:0;padding-left:0}
+  .float-kpi .mega{font:800 66px/1 var(--fd);letter-spacing:-2px;margin:4px 0 12px;white-space:nowrap}
+  .float-kpi h3{font:700 18.5px/1.25 var(--fd);margin:0 0 8px;color:var(--text)}
+  .float-kpi p{margin:0;font-size:14.5px;line-height:1.48;color:var(--muted)}
+  .float-kpi p b{color:var(--text);font-weight:600}
+
+  .card{background:var(--bg-glass);border:1px solid var(--border);border-radius:10px;padding:18px 22px;min-width:0}
+  .card h3{font:700 17.5px/1.25 var(--fd);margin:0 0 7px;color:var(--text)}
+  .card p{margin:0;font-size:14.2px;line-height:1.48;color:var(--muted)}
+  .card p b{color:var(--text);font-weight:600}
+
+  .takeaway{margin-top:auto;display:flex;gap:14px;align-items:center;background:var(--bg-glass-hi);border:1px solid var(--border);border-left:3.5px solid var(--turq);border-radius:8px;padding:13px 20px;font:600 17px/1.38 var(--fd);color:var(--text)}
   .takeaway.az{border-left-color:var(--azure)} .takeaway.cr{border-left-color:var(--crimson)}
 
-  ul.clean{margin:0;padding:0;list-style:none}
-  ul.clean li{position:relative;padding-left:15px;margin:7px 0;font-size:14.5px;line-height:1.45;color:var(--text-muted)}
-  ul.clean li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--turq)}
-  ul.clean li b{color:var(--text-primary);font-weight:600}
+  /* Cover Asymmetric Layout */
+  .cover-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;flex:1}
+  .s-title h1{font-size:62px;line-height:1.05;margin:0 0 18px;letter-spacing:-1.6px}
+  .s-title .lede{font-size:21px;max-width:740px;color:var(--body);margin:0 0 32px}
+  .meta{display:flex;gap:28px;font:500 12.5px var(--fm);color:var(--dim);letter-spacing:.7px;margin-bottom:36px}
+  .meta span b{color:var(--body)}
+  .pillars-flat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-top:24px;border-top:1px solid var(--border-sub)}
+  .pillars-flat p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+  .pillars-flat p b{color:var(--text);font-weight:600}
 
-  /* Cover */
-  .s-title h1{font-size:64px;line-height:1.05;margin-top:84px;max-width:1360px;letter-spacing:-1.6px}
-  .s-title .lede{font-size:22px;max-width:1120px;margin-top:18px;color:var(--text-body)}
-  .meta{display:flex;gap:36px;margin-top:44px;font:500 13px var(--fm);color:var(--text-dim);letter-spacing:.7px}
-  .meta span b{color:var(--text-body)}
-  .cover-strip{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .cover-strip .card{border-left:3px solid var(--turq);padding:16px 18px}
+  /* Sankey hover */
+  svg.sankey{width:100%;height:100%;overflow:visible}
+  .flow-band{transition:opacity .2s,filter .2s;cursor:pointer}
+  svg.sankey:hover .flow-band{opacity:.38}
+  svg.sankey .flow-band:hover{opacity:1;filter:brightness(1.18)}
 
-  /* Segmented bars */
-  .segbar{height:30px;display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--border-subtle)}
-  .segbar div{display:flex;align-items:center;justify-content:center;font:700 11.5px var(--fm);color:#06090E;white-space:nowrap;padding:0 8px}
+  /* 3-Lane Business / Procurement Schematic (Slide 05) */
+  .lane{display:grid;grid-template-columns:290px 1fr 340px;gap:22px;align-items:center;padding:18px 22px;background:var(--bg-glass);border:1px solid var(--border);border-left:4px solid var(--azure);border-radius:10px}
+  .lane.l-cu{border-left-color:var(--amber)}
+  .lane.l-al{border-left-color:var(--turq)}
+  .lane .l-big{font:800 30px/1.05 var(--fd);letter-spacing:-.8px;margin-top:4px}
+  .lane .l-sub{font:500 12.5px var(--fb);color:var(--muted);margin-top:4px}
+  .lane .l-mid p{margin:0;font-size:14.5px;line-height:1.48;color:var(--body)}
+  .lane .l-mid p b{color:var(--text);font-weight:600}
+  .lane .l-right{padding-left:20px;border-left:1px solid var(--border-sub)}
+  .lane .l-right .game{font:700 15.5px/1.3 var(--fd);color:var(--text);margin-bottom:4px}
+  .lane .l-right span{font:500 12.5px var(--fb);color:var(--muted)}
 
   /* Impact bars (Slide 09) */
-  .imp-row{display:grid;grid-template-columns:280px 1fr 240px;gap:18px;align-items:center;padding:13px 18px;background:var(--bg-glass);border:1px solid var(--border-hairline);border-radius:8px}
-  .imp-row .name{font:700 15.5px var(--fd);color:var(--text-primary)}
-  .imp-row .sub{font:500 12px var(--fb);color:var(--text-muted);margin-top:2px}
-  .imp-track{height:12px;border-radius:999px;background:var(--bg-elevated);overflow:hidden;border:1px solid var(--border-hairline)}
+  .imp-row{display:grid;grid-template-columns:300px 1fr 270px;gap:20px;align-items:center;padding:14px 20px;background:var(--bg-glass);border:1px solid var(--border);border-radius:9px}
+  .imp-row .name{font:700 16.5px var(--fd);color:var(--text)}
+  .imp-row .sub{font:500 12.5px var(--fb);color:var(--muted);margin-top:3px}
+  .imp-track{height:14px;border-radius:999px;background:var(--bg-elev);overflow:hidden;border:1px solid var(--border)}
   .imp-fill{height:100%;border-radius:999px}
-  .imp-val{text-align:right;font:700 15px var(--fm);color:var(--turq)}
-  .imp-val span{display:block;font:500 11.5px var(--fb);color:var(--text-muted);margin-top:2px}
+  .imp-val{text-align:right;font:800 18px var(--fm);color:var(--turq)}
+  .imp-val span{display:block;font:500 11.8px var(--fb);color:var(--muted);margin-top:3px}
 
-  /* Flow */
-  .flow{display:flex;align-items:stretch}
-  .flow .node{flex:1;background:var(--bg-glass);border:1px solid var(--border-hairline);border-radius:8px;padding:14px 15px}
-  .flow .node.human{border:1.5px solid var(--turq);background:var(--tint-turq)}
-  .flow .node .n{font:700 10px var(--fm);color:var(--azure);letter-spacing:1px;margin-bottom:5px}
-  .flow .node h4{font:700 15px var(--fd);margin:0 0 4px;color:var(--text-primary)}
-  .flow .node p{margin:0;font-size:12.8px;color:var(--text-muted);line-height:1.38}
-  .flow .arr{width:24px;display:grid;place-items:center;color:var(--turq);font:700 18px var(--fd)}
-
-  /* Executive Approval Cockpit (Slide 10) */
-  .cockpit{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
-  .mock{background:var(--bg-surface);border:1px solid rgba(0,210,180,.38);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
-  .mock-hdr{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-hairline)}
-  .mock-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;background:var(--bg-elevated);font-size:13px}
-  .mock-row b{color:var(--text-primary)}
+  /* Interactive Approval Cockpit (Slide 10) */
+  .cockpit{display:grid;grid-template-columns:1.22fr .78fr;gap:20px;flex:1}
+  .mock{background:var(--bg-surface);border:1px solid rgba(0,210,180,.42);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+  .mock-hdr{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border)}
+  .mock-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:7px;background:var(--bg-elev);font-size:13.8px}
+  .mock-row b{color:var(--text)}
   .mock-row.flag{border-left:3px solid var(--amber);background:var(--tint-am)}
   .mock-row.ok{border-left:3px solid var(--turq);background:var(--tint-turq)}
-  .mock-btns{display:flex;gap:10px;margin-top:auto;padding-top:6px}
-  .mbtn{flex:1;text-align:center;font:700 12px var(--fm);padding:9px 10px;border-radius:6px;border:1px solid var(--border-subtle);color:var(--text-body);background:var(--bg-elevated)}
+  .mock-btns{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+  .mbtn{flex:1;text-align:center;font:700 12.5px var(--fm);padding:11px 12px;border-radius:7px;border:1px solid var(--border-sub);color:var(--body);background:var(--bg-elev);cursor:pointer;transition:all .15s}
+  .mbtn:hover{border-color:var(--turq);color:var(--turq)}
   .mbtn.pri{background:var(--turq);color:#06090E;border-color:var(--turq)}
-
-  /* Inject subtle co-branded Google Cloud × Hindalco footer lockup on slides 02–14 */
-  const fbHTML='<span class="foot-brand"><svg viewBox="0 0 36 28" fill="none"><path d="M22.6 8.2h1.2l3.4-3.4.2-1.4A12.9 12.9 0 0 0 5.6 9.8l1.1-.1 6.8-1.1.5-.5a7.3 7.3 0 0 1 8.6.1Z" fill="#EA4335"/><path d="M30.2 9.8a13 13 0 0 0-3.9-6.4l-4.8 4.8a7.3 7.3 0 0 1 2.7 5.8v.7a3.6 3.6 0 1 1 0 7.2h-7.2l-.7.7v4.3l.7.7h7.2a9.3 9.3 0 0 0 6-17.8Z" fill="#4285F4"/><path d="M10.1 27.6h7.2v-5.7h-7.2a3.6 3.6 0 0 1-1.5-.3l-1 .3-3.4 3.4-.3 1a9.3 9.3 0 0 0 6.2 1.3Z" fill="#34A853"/><path d="M10.1 9a9.3 9.3 0 0 0-6.2 16.3l4.1-4.1a3.6 3.6 0 1 1 4.8-4.8l4.1-4.1A9.3 9.3 0 0 0 10.1 9Z" fill="#FBBC05"/></svg><b>Google Cloud</b><span class="sep">×</span><span class="dot-abg"></span><span class="hb">HINDALCO</span></span>';
-  slides.forEach((s,idx)=>{ if(idx>0){ const f=s.querySelector('.foot'); if(f) f.insertAdjacentHTML('afterbegin',fbHTML); } });
+  .mbtn.pri:hover{filter:brightness(1.08);color:#06090E}
+  .audit-toast{display:none;padding:10px 14px;border-radius:7px;background:var(--tint-turq);border:1px solid var(--turq);font:600 12px var(--fm);color:var(--turq)}
+  .audit-toast.show{display:block}
 
   /* Interactive Persona × Workflow Matrix (Slide 11) */
-  .mx-wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;flex:1;min-height:0}
-  .mx-grid{display:grid;grid-template-columns:195px repeat(6,1fr);gap:5px;align-content:start}
-  .mx-hdr{font:700 9.5px var(--fm);letter-spacing:.9px;text-transform:uppercase;color:var(--turq);text-align:center;padding:6px 4px;background:var(--bg-elevated);border-radius:5px}
-  .mx-role{font:600 12px var(--fd);color:var(--text-primary);display:flex;align-items:center;padding:6px 9px;background:var(--bg-elevated);border-radius:5px;white-space:nowrap}
+  .mx-wrap{display:grid;grid-template-columns:1.48fr 1fr;gap:18px;flex:1;min-height:0}
+  .mx-grid{display:grid;grid-template-columns:205px repeat(6,1fr);gap:6px;align-content:start}
+  .mx-hdr{font:700 9.8px var(--fm);letter-spacing:.9px;text-transform:uppercase;color:var(--turq);text-align:center;padding:7px 4px;background:var(--bg-elev);border-radius:5px}
+  .mx-role{font:600 12.5px var(--fd);color:var(--text);display:flex;align-items:center;padding:7px 10px;background:var(--bg-elev);border-radius:5px;white-space:nowrap}
   .mx-cell{
-    height:42px;border-radius:5px;border:1px solid var(--border-hairline);background:var(--bg-glass);
-    display:grid;place-items:center;font:700 10px var(--fm);color:var(--text-dim);cursor:pointer;transition:all .15s;
+    height:45px;border-radius:6px;border:1px solid var(--border);background:var(--bg-glass);
+    display:grid;place-items:center;font:700 10.5px var(--fm);color:var(--dim);cursor:pointer;transition:all .15s;
   }
-  .mx-cell:hover{border-color:var(--azure);color:var(--text-primary);transform:translateY(-1px)}
-  .mx-cell.hi{background:var(--tint-az);border-color:rgba(0,163,255,.32);color:var(--azure)}
-  .mx-cell.inf{background:var(--tint-pu);border-color:rgba(139,92,246,.32);color:var(--lav)}
-  .mx-cell.demo{background:var(--turq);border-color:var(--turq);color:#06090E;box-shadow:0 0 14px rgba(0,210,180,.45)}
+  .mx-cell:hover{border-color:var(--azure);color:var(--text);transform:translateY(-1px)}
+  .mx-cell.hi{background:var(--tint-az);border-color:rgba(0,163,255,.35);color:var(--azure)}
+  .mx-cell.inf{background:var(--tint-pu);border-color:rgba(139,92,246,.35);color:var(--lav)}
+  .mx-cell.demo{background:var(--turq);border-color:var(--turq);color:#06090E;box-shadow:0 0 16px rgba(0,210,180,.5)}
   .mx-cell.sel{outline:2px solid #FFFFFF;outline-offset:1px}
-  .hud{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+  .hud{background:var(--bg-surface);border:1px solid var(--border-sub);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
   .hud .coord{font:700 11px var(--fm);letter-spacing:1.2px;color:var(--turq);text-transform:uppercase}
-  .hud h3{font:700 19px/1.25 var(--fd);margin:0;color:var(--text-primary)}
-  .hud p{margin:0;font-size:13.8px;line-height:1.48;color:var(--text-muted)}
-  .hud .box{background:var(--bg-elevated);border-left:3px solid var(--azure);border-radius:6px;padding:10px 12px;font-size:13px;color:var(--text-body);line-height:1.42}
-  .hud .box b{display:block;font:700 10px var(--fm);letter-spacing:1px;color:var(--azure);text-transform:uppercase;margin-bottom:3px}
+  .hud h3{font:700 20px/1.25 var(--fd);margin:0;color:var(--text)}
+  .hud p{margin:0;font-size:14.2px;line-height:1.5;color:var(--muted)}
+  .hud .box{background:var(--bg-elev);border-left:3px solid var(--azure);border-radius:7px;padding:11px 14px;font-size:13.2px;color:var(--body);line-height:1.45}
+  .hud .box b{display:block;font:700 10px var(--fm);letter-spacing:1px;color:var(--azure);text-transform:uppercase;margin-bottom:4px}
 
   /* Appendices */
-  table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:12.4px;background:var(--bg-glass);border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden}
-  table.t th{font:700 10px var(--fm);letter-spacing:1px;text-transform:uppercase;color:var(--turq);text-align:left;padding:8px 12px;background:var(--bg-elevated);border-bottom:1px solid var(--border-subtle)}
-  table.t td{padding:7.5px 12px;border-bottom:1px solid var(--border-hairline);vertical-align:top;color:var(--text-muted);line-height:1.35}
+  table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:12.4px;background:var(--bg-glass);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  table.t th{font:700 10px var(--fm);letter-spacing:1px;text-transform:uppercase;color:var(--turq);text-align:left;padding:8px 12px;background:var(--bg-elev);border-bottom:1px solid var(--border-sub)}
+  table.t td{padding:7.5px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--muted);line-height:1.35}
   table.t tr:last-child td{border-bottom:0}
-  table.t td b{color:var(--text-primary);font-weight:600}
+  table.t td b{color:var(--text);font-weight:600}
 
-  /* Bottom HUD */
+  /* Interactive 3-BU Web Canvas Inspector (Slide 05B) */
+  const buInspector={
+    nov:{tag:'NOVELIS · DEEP DIVE',col:'var(--azure)',bg:'rgba(2,132,199,.10)',txt:'<b>29 global plants · 12,998 Tier-1 suppliers:</b> Scrap spreads directly move EBITDA/t ($462 → $553 → target >$600/t), while Oswego disruption drove ₹5,134 cr H1 FY27 excess spend.'},
+    cu:{tag:'INDIA COPPER · DEEP DIVE',col:'var(--amber)',bg:'rgba(217,119,6,.10)',txt:'<b>Zero captive mines · 27 traders (45% of ore):</b> With 2026 benchmark TC/RC at 0 ¢/lb, every assay split, QP window, and 100–225d LC maturity directly protects working capital & margin.'},
+    al:{tag:'INDIA ALUMINIUM · DEEP DIVE',col:'var(--turq)',bg:'rgba(0,137,123,.10)',txt:'<b>17 captive mines · 40,765 contract workers · ~₹52k cr capex:</b> Captive bauxite shields >50% margin — real leakage sits in 30.7% e-auction coal, manual contractor bills & EPC variations.'}
+  };
+  document.querySelectorAll('#bu-web-grid .bu-card').forEach(card=>{
+    card.onclick=()=>{
+      const k=card.dataset.bu, d=buInspector[k];
+      document.querySelectorAll('#bu-web-grid .bu-card').forEach(c=>{
+        c.style.borderColor='var(--border-sub)';
+        c.style.boxShadow='none';
+      });
+      card.style.borderColor=d.col;
+      card.style.boxShadow='0 10px 28px rgba(15,23,42,.06)';
+      const t=document.getElementById('bu-bar-tag');
+      t.textContent=d.tag; t.style.color=d.col; t.style.background=d.bg;
+      document.getElementById('bu-bar-text').innerHTML=d.txt;
+    };
+  });
+
+  const buJump=document.getElementById('bu-jump-appd');
+  if(buJump){ buJump.onclick=()=>{ const idx=slides.findIndex(s=>(s.dataset.part||'').includes('Appendix D')); if(idx>=0) show(idx); }; }
+
+  /* Interactive 3-Business Web Explorer (Slide 05B) */
+  .biz-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .biz-tab{
+    text-align:left;padding:20px 24px;border-radius:12px;border:1px solid var(--border-sub);background:var(--bg-glass);
+    cursor:pointer;transition:all .18s ease;position:relative;overflow:hidden;font-family:var(--fb)
+  }
+  .biz-tab::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:transparent;transition:background .18s}
+  .biz-tab:hover{transform:translateY(-2px);border-color:var(--border-hi)}
+  .biz-tab.active{background:var(--bg-surface);box-shadow:0 12px 32px rgba(15,23,42,.08)}
+  .biz-tab[data-biz="nov"].active{border-color:var(--azure)}.biz-tab[data-biz="nov"].active::before{background:var(--azure)}
+  .biz-tab[data-biz="cu"].active{border-color:var(--amber)}.biz-tab[data-biz="cu"].active::before{background:var(--amber)}
+  .biz-tab[data-biz="al"].active{border-color:var(--turq)}.biz-tab[data-biz="al"].active::before{background:var(--turq)}
+  .biz-tab .t-k{font:700 10.5px var(--fm);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}
+  .biz-tab .t-v{font:800 24px/1.1 var(--fd);color:var(--text);margin-bottom:4px}
+  .biz-tab .t-s{font:500 13px var(--fb);color:var(--muted)}
+
+  .biz-stage{
+    flex:1;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:24px;
+    background:var(--bg-glass);border-radius:14px;padding:30px 32px;border:1px solid var(--border-sub);align-items:stretch
+  }
+  .biz-col{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .biz-col.mid{border-left:1px solid var(--border-sub);padding-left:26px}
+  .biz-col.opp{border-left:2px solid var(--turq);padding-left:26px;background:var(--tint-turq);margin:-30px -32px -30px 0;padding:30px 32px;border-radius:0 14px 14px 0}
+  .biz-stat{font:800 44px/1 var(--fd);letter-spacing:-.03em;margin:6px 0}
+  .biz-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .biz-list li{font:400 14.5px/1.45 var(--fb);color:var(--body);padding-left:16px;position:relative}
+  .biz-list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--border-hi)}
+  .biz-list.cr li::before{background:var(--crimson)}
+  .biz-list.tq li::before{background:var(--turq)}
+  .biz-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;font:600 12.5px var(--fm);background:var(--bg-surface);border:1px solid var(--border-sub);color:var(--text)}
+
   #nav{
     position:fixed;right:18px;bottom:12px;display:flex;gap:7px;align-items:center;z-index:20;
-    font:500 11px var(--fm);color:var(--text-muted);background:var(--bg-glass);backdrop-filter:blur(10px);
-    border:1px solid var(--border-subtle);border-radius:999px;padding:4px 10px;opacity:.45;transition:opacity .2s
+    font:500 11px var(--fm);color:var(--muted);background:var(--bg-glass);backdrop-filter:blur(10px);
+    border:1px solid var(--border-sub);border-radius:999px;padding:4px 10px;opacity:.45;transition:opacity .2s
   }
   #nav:hover{opacity:1}
-  #nav button,#nav a{font:600 11.5px var(--fd);border:1px solid var(--border-subtle);background:var(--bg-elevated);border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--text-primary);text-decoration:none}
+  #nav button,#nav a{font:600 11.5px var(--fd);border:1px solid var(--border-sub);background:var(--bg-elev);border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--text);text-decoration:none}
   #nav button:hover,#nav a:hover{border-color:var(--turq);color:var(--turq)}
   #prog{position:fixed;left:0;top:0;height:3px;background:var(--grad-sec);z-index:20;transition:width .2s}
 
@@ -230,13 +316,13 @@
 <div id="prog"></div>
 <div id="viewport"><div id="deck">
 
-<!-- ═════════════ 01 · COVER ═════════════ -->
+<!-- ═════════════ 01 · COVER (CO-BRANDED + BESPOKE VISUAL) ═════════════ -->
 <section class="slide s-title" data-part="01 · Cover">
   <div class="top-row">
     <div class="brand-lockup">
       <div class="gc-mark">
         <svg viewBox="0 0 36 28" fill="none" aria-label="Google Cloud">
-          <path d="M22.6 8.2h1.2l3.4-3.4.2-1.4A12.9 12.9 0 0 0 5.6 9.8c.4-.2 1.1-.1 1.1-.1l6.8-1.1s.3-.6.5-.5a7.3 7.3 0 0 1 8.6.1Z" fill="#EA4335"/>
+          <path d="M22.6 8.2h1.2l3.4-3.4.2-1.4A12.9 12.9 0 0 0 5.6 9.8l1.1-.1 6.8-1.1.5-.5a7.3 7.3 0 0 1 8.6.1Z" fill="#EA4335"/>
           <path d="M30.2 9.8a13 13 0 0 0-3.9-6.4l-4.8 4.8a7.3 7.3 0 0 1 2.7 5.8v.7a3.6 3.6 0 1 1 0 7.2h-7.2l-.7.7v4.3l.7.7h7.2a9.3 9.3 0 0 0 6-17.8Z" fill="#4285F4"/>
           <path d="M10.1 27.6h7.2v-5.7h-7.2a3.6 3.6 0 0 1-1.5-.3l-1 .3-3.4 3.4-.3 1a9.3 9.3 0 0 0 6.2 1.3Z" fill="#34A853"/>
           <path d="M10.1 9a9.3 9.3 0 0 0-6.2 16.3l4.1-4.1a3.6 3.6 0 1 1 4.8-4.8l4.1-4.1A9.3 9.3 0 0 0 10.1 9Z" fill="#FBBC05"/>
@@ -253,363 +339,634 @@
     </div>
     <span class="chip hin"><span class="dot"></span>BOARDROOM BRIEFING · EXECUTIVE EDITION</span>
   </div>
-  <h1><em>Agentic Transformation</em><br>in Metals &amp; Mining:<br>The Procurement Lens</h1>
-  <p class="lede">Capturing margin, cash, and RoCE across Hindalco's global sourcing engines — sitting cleanly over Oracle, with your executives approving every decision.</p>
-  <div class="meta">
-    <span>PREPARED FOR <b>HINDALCO LEADERSHIP</b></span>
-    <span>DECEMBER 2026</span>
-    <span>PROPRIETARY &amp; CONFIDENTIAL</span>
+
+  <div class="cover-grid">
+    <div>
+      <h1><em>Agentic Transformation</em><br>in Metals &amp; Mining:<br>The Procurement Lens</h1>
+      <p class="lede">Capturing margin, cash, and RoCE across Hindalco's global sourcing engines — powered by Google Cloud, sitting cleanly over your existing ERP with executives approving every decision.</p>
+      <div class="meta">
+        <span>PREPARED FOR <b>HINDALCO LEADERSHIP</b></span>
+        <span>DECEMBER 2026</span>
+        <span>CONFIDENTIAL</span>
+      </div>
+    </div>
+
+    <!-- Clean Zero-Box Executive Stake Strip (No Circles) -->
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:28px;padding-left:44px;border-left:1px solid var(--border-sub)">
+      <div>
+        <div class="lab c-turq" style="margin-bottom:6px">CONSOLIDATED BOUGHT-IN BASE</div>
+        <div style="font:800 60px/.95 var(--fd);letter-spacing:-.04em;color:var(--turq)">85.5%</div>
+        <div style="font:400 14.5px/1.45 var(--fb);color:var(--muted);margin-top:6px"><b style="color:var(--text)">₹2,35,198 cr</b> of FY26 revenue flows to external suppliers &amp; energy.</div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:24px">
+        <div class="lab c-az" style="margin-bottom:6px">DIRECT MARGIN LEVERAGE</div>
+        <div style="font:800 60px/.95 var(--fd);letter-spacing:-.04em;color:var(--azure)">+6.2%</div>
+        <div style="font:400 14.5px/1.45 var(--fb);color:var(--muted);margin-top:6px">Consolidated EBITDA expansion for every <b style="color:var(--text)">1% execution gain</b>.</div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:24px">
+        <div class="lab c-pu" style="margin-bottom:6px">ENTERPRISE BUILD-OUT</div>
+        <div style="font:800 60px/.95 var(--fd);letter-spacing:-.04em;color:var(--lav)">~$10B</div>
+        <div style="font:400 14.5px/1.45 var(--fb);color:var(--muted);margin-top:6px">Active group capex across India &amp; Novelis — <b style="color:var(--text)">40,765</b> contract workers.</div>
+      </div>
+    </div>
   </div>
-  <div class="cover-strip">
-    <div class="card"><div class="lab c-turq">TWO LENSES</div><p><b>Procurement execution</b> first — scaling into Hindalco's broader <b>mining &amp; metals enterprise</b>.</p></div>
-    <div class="card" style="border-left-color:var(--azure)"><div class="lab c-az">NON-DISRUPTIVE</div><p>Sits over <b>Oracle EBS "Ekaayan"</b> and bridges to Hindalco's <b>AVEVA</b> plant-floor AI.</p></div>
-    <div class="card" style="border-left-color:var(--lav)"><div class="lab c-pu">HUMAN-GATED</div><p>Deterministic math and clause citations — <b>named executives approve every action</b>.</p></div>
-  </div>
-  <div class="foot"><span class="src">All figures grounded in audited primary filings and company disclosures (detailed in Appendices A &amp; B).</span><span class="pg">01 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Sets boardroom authority in 5 seconds: enterprise metals &amp; mining framed through the procurement lens, non-disruptive to Oracle, and human-gated.</div>
+
+  <div class="foot"><span class="src">All figures grounded in audited primary filings and company disclosures (Appendices A &amp; B).</span><span class="pg">01 / 11</span></div>
+  <div class="why"><b>Why this slide</b>Sets immediate boardroom stature with Google Cloud × HINDALCO co-branding and a luminous orbital visual of Hindalco's exact four value pools.</div>
 </section>
 
-<!-- ═════════════ 02 · BEAT 1: METALS IS THE BEDROCK OF AI ═════════════ -->
+<!-- ═════════════ 02 · BEAT 1: 5-LAYER AI CAKE & METALS AS PHYSICAL FOUNDATION ═════════════ -->
 <section class="slide" data-part="02 · Big Picture">
   <div class="top-row">
     <div class="kick"><i></i><span class="act">01</span> // THE BIG PICTURE — METALS &amp; MINING</div>
-    <span class="chip ind"><span class="dot"></span>GLOBAL &amp; INDIA OPPORTUNITY</span>
+    <span class="chip ind">GLOBAL AI &amp; INDIA INFRASTRUCTURE</span>
   </div>
-  <h1>Metals is the physical bedrock of the <em>global AI &amp; energy supply chain</em></h1>
-  <p class="lede">Every AI data centre, power grid, EV, and clean-energy build-out runs on <b>copper and aluminium</b> — creating a generational demand supercycle led by global AI and India's build-out.</p>
+  <h1>Metals are the physical bedrock of the <em>global AI &amp; energy stack</em></h1>
+  <p class="lede">Every software token pulls on physical <b>power, copper, and aluminium</b> — turning metals into a structural, multi-decade growth engine.</p>
+
   <div class="body">
-    <div class="grid g4">
-      <div class="card"><div class="rule"></div><div class="lab">GLOBAL COPPER BY 2050</div><b class="big-num c-turq">&gt;50 Mtpa</b><p>Projected global copper demand as electrification and digital infrastructure compound.</p></div>
-      <div class="card"><div class="rule az"></div><div class="lab">AI DATA-CENTRE COPPER</div><b class="big-num c-az">~6×</b><p>Projected growth in data-centre copper demand from 2024 to 2050 (reaching ~3 Mtpa).</p></div>
-      <div class="card"><div class="rule pu"></div><div class="lab">CLEAN-TECH INTENSITY</div><b class="big-num c-pu">4–5×</b><p>More copper required by wind/solar (and up to <b>4×</b> for EVs) versus conventional equivalents.</p></div>
-      <div class="card"><div class="rule am"></div><div class="lab">INDIA INFRA TAILWIND</div><b class="big-num c-am">~70%</b><p>Of India's 2047 urban infrastructure yet to be built; India aluminium demand grew <b>11–12%</b> in FY26.</p></div>
+    <div class="grid" style="grid-template-columns:1.55fr .65fr;gap:38px;align-items:center;flex:1">
+      <!-- 5-Layer AI Cake SVG (Applications → Models → Infrastructure → Chips → Energy & Natural Resources) -->
+      <svg viewBox="0 0 960 470" style="width:100%;height:auto;overflow:visible">
+        <defs>
+          <linearGradient id="gBedrock" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00D2B4" stop-opacity=".22"/>
+            <stop offset="55%" stop-color="#00A3FF" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#F59E0B" stop-opacity=".22"/>
+          </linearGradient>
+          <linearGradient id="gBedStroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00D2B4"/><stop offset="55%" stop-color="#00A3FF"/><stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Vertical Pull Connectors -->
+        <line x1="480" y1="68" x2="480" y2="332" stroke="rgba(0,210,180,.26)" stroke-width="2" stroke-dasharray="4 5"/>
+
+        <!-- LAYER 5: APPLICATIONS -->
+        <g transform="translate(0,8)">
+          <rect width="960" height="62" rx="10" fill="#0D1117" stroke="rgba(168,85,247,.50)" stroke-width="1.4"/>
+          <text x="26" y="25" fill="#C084FC" font-family="JetBrains Mono" font-size="10.5" font-weight="700" letter-spacing="1.4">LAYER 5 · APPLICATIONS</text>
+          <text x="26" y="48" fill="#FFFFFF" font-family="Google Sans" font-size="18" font-weight="700">Enterprise AI &amp; Autonomous Agents</text>
+          <text x="934" y="40" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11.5" font-weight="600">ECONOMIC VALUE</text>
+        </g>
+
+        <!-- LAYER 4: MODELS -->
+        <g transform="translate(0,84)">
+          <rect width="960" height="62" rx="10" fill="#0D1117" stroke="rgba(99,102,241,.48)" stroke-width="1.4"/>
+          <text x="26" y="25" fill="#818CF8" font-family="JetBrains Mono" font-size="10.5" font-weight="700" letter-spacing="1.4">LAYER 4 · MODELS</text>
+          <text x="26" y="48" fill="#FFFFFF" font-family="Google Sans" font-size="18" font-weight="700">Foundation &amp; Reasoning Models</text>
+          <text x="934" y="40" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11.5" font-weight="600">INTELLIGENCE</text>
+        </g>
+
+        <!-- LAYER 3: INFRASTRUCTURE -->
+        <g transform="translate(0,160)">
+          <rect width="960" height="64" rx="10" fill="#0D1117" stroke="rgba(0,163,255,.50)" stroke-width="1.4"/>
+          <text x="26" y="26" fill="#00A3FF" font-family="JetBrains Mono" font-size="10.5" font-weight="700" letter-spacing="1.4">LAYER 3 · INFRASTRUCTURE</text>
+          <text x="26" y="49" fill="#FFFFFF" font-family="Google Sans" font-size="18" font-weight="700">AI Data Centres, Cooling &amp; Grids</text>
+          <text x="934" y="41" text-anchor="end" fill="#00A3FF" font-family="JetBrains Mono" font-size="11.5" font-weight="700">AI FACTORIES</text>
+        </g>
+
+        <!-- LAYER 2: CHIPS -->
+        <g transform="translate(0,238)">
+          <rect width="960" height="64" rx="10" fill="#0D1117" stroke="rgba(245,158,11,.48)" stroke-width="1.4"/>
+          <text x="26" y="26" fill="#F59E0B" font-family="JetBrains Mono" font-size="10.5" font-weight="700" letter-spacing="1.4">LAYER 2 · CHIPS</text>
+          <text x="26" y="49" fill="#FFFFFF" font-family="Google Sans" font-size="18" font-weight="700">Accelerated Silicon, TPUs &amp; GPUs</text>
+          <text x="934" y="41" text-anchor="end" fill="#F59E0B" font-family="JetBrains Mono" font-size="11.5" font-weight="700">COMPUTE ENGINE</text>
+        </g>
+
+        <!-- LAYER 1 (BASE BEDROCK): ENERGY & NATURAL RESOURCES -->
+        <g transform="translate(0,320)">
+          <rect width="960" height="142" rx="14" fill="url(#gBedrock)" stroke="url(#gBedStroke)" stroke-width="2.4"/>
+          <path d="M600,142 C655,110 725,96 795,96 C865,96 915,108 960,126" fill="none" stroke="rgba(0,210,180,.28)" stroke-width="1.4"/>
+          <path d="M655,142 C705,119 755,110 810,110 C865,110 910,120 960,136" fill="none" stroke="rgba(245,158,11,.30)" stroke-width="1.4"/>
+          <path d="M715,142 C755,128 795,124 835,124 C875,124 915,130 955,142" fill="none" stroke="rgba(0,163,255,.32)" stroke-width="1.4"/>
+
+          <text x="26" y="34" fill="#00D2B4" font-family="JetBrains Mono" font-size="11.5" font-weight="700" letter-spacing="1.6">LAYER 1 · ENERGY &amp; NATURAL RESOURCES</text>
+          <text x="934" y="34" text-anchor="end" fill="#00D2B4" font-family="JetBrains Mono" font-size="11.5" font-weight="700" letter-spacing="1.2">THE PHYSICAL FOUNDATION</text>
+          <text x="26" y="74" fill="#FFFFFF" font-family="Google Sans" font-size="27" font-weight="800">Power, Mining &amp; Metals — Copper &amp; Aluminium</text>
+          <text x="26" y="108" fill="#CBD5E1" font-family="Google Sans Text" font-size="15"><tspan fill="#FFFFFF" font-weight="700">Hindalco</tspan> operates at global scale across both — India Aluminium, Novelis Sheets, and Dahej Copper.</text>
+        </g>
+      </svg>
+
+      <!-- Right-Hand Bright Daylight Open-Pit Mine Photograph (Full-Height Editorial Visual) -->
+      <div style="position:relative;height:520px;border-radius:14px;overflow:hidden">
+        <img src="assets/mine_bedrock.jpg" alt="Sunlit aerial photograph of a monumental stepped open-pit copper and bauxite mine" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block">
+      </div>
     </div>
-    <div class="takeaway">Demand for copper and aluminium has never been more certain — and India sits at the centre of the world's fastest-growing incremental market.</div>
   </div>
-  <div class="foot"><span class="src">Sources: Audited global mining FY25–26 SEC filings, NITI Aayog (Jan 2026), Hindalco FY26 IAR. Full citations in Appendix A.</span><span class="pg">02 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Opens with the big-picture macro opportunity: metals is the physical foundation of the global AI and India infrastructure boom.</div>
+  <div class="foot"><span class="src">Sources: <a href="https://icsg.org/copper-factbook/" target="_blank" rel="noopener">ICSG World Copper Factbook 2026</a>, <a href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener">Audited FY25–26 SEC 20-F &amp; 10-K</a>, <a href="https://www.niti.gov.in/sites/default/files/2026-01/Roadmap_for_Aluminium_Sector_Decarbonisation.pdf" target="_blank" rel="noopener">NITI Aayog (Jan 2026)</a>, <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 IAR</a>.</span><span class="pg">02 / 11</span></div>
+  <div class="why"><b>Why this slide (Macro Demand Talking Points)</b>Shows the 5-layer AI cake with Energy &amp; Natural Resources (Copper &amp; Aluminium) as the physical foundation. <b>Demand tailwinds to cite verbally:</b> &gt;50 Mtpa global copper by 2050 · ~6× AI data-centre copper (to ~3 Mtpa) · 4–5× wind/solar &amp; up to 4× EV copper intensity · ~70% of India's 2047 infrastructure still to be built.</div>
 </section>
 
-<!-- ═════════════ 03 · BEAT 2: THE SUPPLY PARADOX ═════════════ -->
-<section class="slide" data-part="03 · The Paradox">
+<!-- ═════════════ 03 · BEAT 2: HINDALCO FY26 MONEY-FLOW SANKEY ═════════════ -->
+<section class="slide" data-part="03 · Money Flow">
   <div class="top-row">
-    <div class="kick"><i></i><span class="act">02</span> // THE SUPPLY PARADOX</div>
-    <span class="chip ind"><span class="dot"></span>STRUCTURAL INDUSTRY PRESSURE</span>
+    <div class="kick"><i></i><span class="act">02</span> // HOW HINDALCO MAKES MONEY — AND WHERE EVERY RUPEE GOES</div>
+    <span class="chip hin"><span class="dot"></span>AUDITED FY26 CONSOLIDATED P&amp;L</span>
   </div>
-  <h1>Right as demand surges, producing metal just got <em class="hot">unforgiving</em></h1>
-  <p class="lede">Ore grades are falling steeply, new capacity costs billions, processing fees collapsed, and carbon borders are now live.</p>
-  <div class="body">
-    <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:18px;flex:1">
-      <!-- Custom SVG Ore-Grade Cliff Chart -->
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+  <h1>85.5% of Hindalco's revenue flows to suppliers &amp; energy — <em>1% better execution = +6.2% EBITDA</em></h1>
+  <p class="lede">Hindalco spends <b>14× more with external suppliers (₹2,35,198 cr)</b> than on permanent payroll (₹17,148 cr) — and <b>58% of top-line revenue is Rolled Aluminium Sheets (Novelis)</b>.</p>
+
+  <div class="body" style="justify-content:center">
+    <svg class="sankey" viewBox="0 0 1472 575">
+      <defs>
+        <linearGradient id="gNov" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00A3FF" stop-opacity=".75"/><stop offset="100%" stop-color="#00A3FF" stop-opacity=".30"/></linearGradient>
+        <linearGradient id="gCu" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F59E0B" stop-opacity=".75"/><stop offset="100%" stop-color="#F59E0B" stop-opacity=".30"/></linearGradient>
+        <linearGradient id="gAl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00D2B4" stop-opacity=".75"/><stop offset="100%" stop-color="#00D2B4" stop-opacity=".30"/></linearGradient>
+        <linearGradient id="gMat" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F97316" stop-opacity=".38"/><stop offset="100%" stop-color="#F97316" stop-opacity=".78"/></linearGradient>
+        <linearGradient id="gMatAl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F97316" stop-opacity=".68"/><stop offset="100%" stop-color="#00A3FF" stop-opacity=".68"/></linearGradient>
+        <linearGradient id="gMatCu" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F97316" stop-opacity=".68"/><stop offset="100%" stop-color="#F59E0B" stop-opacity=".72"/></linearGradient>
+        <linearGradient id="gMatOth" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F97316" stop-opacity=".65"/><stop offset="100%" stop-color="#C084FC" stop-opacity=".70"/></linearGradient>
+        <linearGradient id="gSrv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FB923C" stop-opacity=".32"/><stop offset="100%" stop-color="#FB923C" stop-opacity=".75"/></linearGradient>
+        <linearGradient id="gPwr" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FBBF24" stop-opacity=".32"/><stop offset="100%" stop-color="#FBBF24" stop-opacity=".75"/></linearGradient>
+        <linearGradient id="gPpl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#64748B" stop-opacity=".30"/><stop offset="100%" stop-color="#64748B" stop-opacity=".65"/></linearGradient>
+        <linearGradient id="gEbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00D2B4" stop-opacity=".40"/><stop offset="100%" stop-color="#00D2B4" stop-opacity=".92"/></linearGradient>
+        <linearGradient id="gSpine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369A1"/><stop offset="55%" stop-color="#0E7490"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+      </defs>
+      <text x="278" y="14" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="1.4">REVENUE ENGINES (FY26)</text>
+      <text x="510" y="14" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="1.4">CONSOLIDATED P&amp;L</text>
+      <text x="772" y="14" text-anchor="start" fill="#F97316" font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="1.4">WHERE EVERY RUPEE GOES</text>
+      <text x="1038" y="14" text-anchor="start" fill="#94A3B8" font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="1.4">BOUGHT-IN BREAKDOWN</text>
+
+      <path class="flow-band" d="M296,36 C398,36 398,54 500,54 L500,310 C398,310 398,292 296,292 Z" fill="url(#gNov)"/>
+      <path class="flow-band" d="M296,312 C398,312 398,310 500,310 L500,422 C398,422 398,424 296,424 Z" fill="url(#gCu)"/>
+      <path class="flow-band" d="M296,444 C398,444 398,422 500,422 L500,494 C398,494 398,516 296,516 Z" fill="url(#gAl)"/>
+
+      <path class="flow-band" d="M520,54 C638,54 638,32 756,32 L756,319 C638,319 638,341 520,341 Z" fill="url(#gMat)"/>
+      <path class="flow-band" d="M520,341 C638,341 638,354 756,354 L756,402 C638,402 638,389 520,389 Z" fill="url(#gSrv)"/>
+      <path class="flow-band" d="M520,389 C638,389 638,418 756,418 L756,439 C638,439 638,410 520,410 Z" fill="url(#gPwr)"/>
+      <path class="flow-band" d="M520,410 C638,410 638,455 756,455 L756,481 C638,481 638,436 520,436 Z" fill="url(#gPpl)"/>
+      <path class="flow-band" d="M520,436 C638,436 638,497 756,497 L756,555 C638,555 638,494 520,494 Z" fill="url(#gEbit)"/>
+
+      <path class="flow-band" d="M772,32 C897,32 897,22 1022,22 L1022,197 C897,197 897,207 772,207 Z" fill="url(#gMatAl)"/>
+      <path class="flow-band" d="M772,207 C897,207 897,211 1022,211 L1022,310 C897,310 897,306 772,306 Z" fill="url(#gMatCu)"/>
+      <path class="flow-band" d="M772,306 C897,306 897,322 1022,322 L1022,335 C897,335 897,319 772,319 Z" fill="url(#gMatOth)"/>
+
+      <rect x="280" y="36" width="16" height="256" rx="4" fill="#00A3FF"/>
+      <rect x="280" y="312" width="16" height="112" rx="4" fill="#F59E0B"/>
+      <rect x="280" y="444" width="16" height="72" rx="4" fill="#00D2B4"/>
+      <rect x="497" y="54" width="26" height="440" rx="5" fill="url(#gSpine)"/>
+      <text x="510" y="274" dy="0.35em" text-anchor="middle" fill="#FFFFFF" class="keep-white" font-family="Google Sans" font-size="13" font-weight="800" letter-spacing=".8" transform="rotate(-90 510 274)">HINDALCO CONSOLIDATED · ₹2,74,944 CR</text>
+
+      <rect x="756" y="32" width="16" height="287" rx="4" fill="#F97316"/>
+      <rect x="756" y="354" width="16" height="48" rx="4" fill="#FB923C"/>
+      <rect x="756" y="418" width="16" height="21" rx="4" fill="#FBBF24"/>
+      <rect x="756" y="455" width="16" height="26" rx="4" fill="#64748B"/>
+      <rect x="756" y="497" width="16" height="58" rx="4" fill="#00D2B4"/>
+      <rect x="1022" y="22" width="14" height="175" rx="4" fill="#00A3FF"/>
+      <rect x="1022" y="211" width="14" height="99" rx="4" fill="#F59E0B"/>
+      <rect x="1022" y="322" width="14" height="13" rx="3" fill="#C084FC"/>
+
+      <g text-anchor="end">
+        <text x="266" y="138" fill="#00A3FF" font-family="JetBrains Mono" font-size="11" font-weight="700">ROLLED SHEETS &amp; RECYCLING</text>
+        <text x="266" y="164" fill="#FFFFFF" font-family="Google Sans" font-size="22" font-weight="800">Novelis · ₹1,59,671 cr</text>
+        <text x="266" y="186" fill="#CBD5E1" font-family="Google Sans Text" font-size="13.5"><tspan font-weight="700" fill="#00A3FF">58.1%</tspan> of revenue · 39% EBITDA</text>
+        <text x="266" y="206" fill="#94A3B8" font-family="Google Sans Text" font-size="12">Bev Can 54.5% · Spec 21.5% · Auto 20.1%</text>
+        <text x="266" y="352" fill="#F59E0B" font-family="JetBrains Mono" font-size="11" font-weight="700">CUSTOM SMELTER &amp; RODS</text>
+        <text x="266" y="376" fill="#FFFFFF" font-family="Google Sans" font-size="20" font-weight="800">India Copper · ₹69,838 cr</text>
+        <text x="266" y="396" fill="#94A3B8" font-family="Google Sans Text" font-size="13"><tspan font-weight="700" fill="#F59E0B">25.4%</tspan> of revenue · 8% EBITDA</text>
+        <text x="266" y="468" fill="#00D2B4" font-family="JetBrains Mono" font-size="11" font-weight="700">INTEGRATED MINING &amp; SMELTING</text>
+        <text x="266" y="492" fill="#FFFFFF" font-family="Google Sans" font-size="20" font-weight="800">India Al · ~₹45,435 cr</text>
+        <text x="266" y="512" fill="#94A3B8" font-family="Google Sans Text" font-size="13"><tspan font-weight="700" fill="#00D2B4">16.5%</tspan> net rev · <tspan font-weight="700" fill="#00D2B4">51% of EBITDA</tspan></text>
+      </g>
+
+      <text x="648" y="164" text-anchor="middle" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10.5" font-weight="700" letter-spacing="1">RAW MATERIALS</text>
+      <text x="648" y="187" text-anchor="middle" fill="#FFFFFF" class="keep-white" font-family="Google Sans" font-size="18" font-weight="800">₹1,89,642 cr</text>
+      <text x="648" y="203" text-anchor="middle" fill="#FFFFFF" class="keep-white" font-family="JetBrains Mono" font-size="10" opacity=".9">69.0% OF REVENUE</text>
+
+      <text x="786" y="375" fill="#FFFFFF" font-family="Google Sans" font-size="16" font-weight="700">Services, MRO &amp; Freight · <tspan fill="#FB923C">₹31,934 cr</tspan></text>
+      <text x="786" y="394" fill="#94A3B8" font-family="Google Sans Text" font-size="12">11.6% of rev · Stores ₹5,059 · Repairs ₹4,418 · Freight ₹6,217</text>
+      <text x="786" y="434" fill="#FFFFFF" font-family="Google Sans" font-size="15.5" font-weight="700">Power &amp; Fuel · <tspan fill="#FBBF24">₹13,622 cr</tspan> <tspan fill="#94A3B8" font-size="12" font-weight="400">(5.0% · Coal, gas, power)</tspan></text>
+      <text x="786" y="473" fill="#CBD5E1" font-family="Google Sans" font-size="15.5" font-weight="600">People (Employee Benefits) · <tspan fill="#94A3B8">₹17,148 cr</tspan> <tspan fill="#64748B" font-size="12" font-weight="400">(6.2%)</tspan></text>
+      <text x="786" y="523" fill="#00D2B4" font-family="Google Sans" font-size="21" font-weight="800">Consolidated EBITDA · ₹38,097 cr</text>
+      <text x="786" y="544" fill="#CBD5E1" font-family="Google Sans Text" font-size="13"><tspan font-weight="700" fill="#00D2B4">13.9%</tspan> of revenue — what remains after suppliers &amp; payroll</text>
+
+      <text x="1048" y="90" fill="#00A3FF" font-family="JetBrains Mono" font-size="10.5" font-weight="700">NOVELIS SHEETS INPUT (42.2% REV)</text>
+      <text x="1048" y="114" fill="#FFFFFF" font-family="Google Sans" font-size="19" font-weight="800">Al Metal &amp; Scrap · ₹1,15,990 cr</text>
+      <text x="1048" y="134" fill="#94A3B8" font-family="Google Sans Text" font-size="12.5">2,155 kt scrap (61% rec.) + 1,298 kt primary</text>
+      <text x="1048" y="248" fill="#F59E0B" font-family="JetBrains Mono" font-size="10.5" font-weight="700">DAHEJ COPPER INPUT (23.8% REV)</text>
+      <text x="1048" y="272" fill="#FFFFFF" font-family="Google Sans" font-size="18.5" font-weight="800">Copper Conc. &amp; Metal · ₹65,525 cr</text>
+      <text x="1048" y="292" fill="#94A3B8" font-family="Google Sans Text" font-size="12.5">₹54,214 cr imported concentrate + cathode/anode</text>
+      <text x="1048" y="333" fill="#CBD5E1" font-family="Google Sans" font-size="13.5" font-weight="700">Carbon, Caustic &amp; Other · <tspan fill="#C084FC">₹8,127 cr</tspan> <tspan fill="#94A3B8" font-size="11.5" font-weight="400">(3.0%)</tspan></text>
+
+      <rect x="1182" y="406" width="286" height="148" rx="10" fill="rgba(0,210,180,.09)" stroke="#00D2B4" stroke-width="1.5"/>
+      <text x="1200" y="431" fill="#F97316" font-family="JetBrains Mono" font-size="10" font-weight="700" letter-spacing="1.1">PROCUREMENT &amp; BOUGHT-IN BASE</text>
+      <text x="1200" y="455" fill="#FFFFFF" font-family="Google Sans" font-size="22" font-weight="800">₹2,35,198 cr <tspan font-size="13" fill="#F97316">(85.5%)</tspan></text>
+      <line x1="1200" y1="469" x2="1450" y2="469" stroke="rgba(255,255,255,.12)"/>
+      <text x="1200" y="494" fill="#00D2B4" font-family="Google Sans" font-size="26" font-weight="800">1% → +6.2% EBITDA</text>
+      <text x="1200" y="516" fill="#CBD5E1" font-family="Google Sans Text" font-size="12.5">Every 1% better execution (~₹2,352 cr)</text>
+      <text x="1200" y="534" fill="#CBD5E1" font-family="Google Sans Text" font-size="12.5">expands Hindalco EBITDA by +6.2%.</text>
+    </svg>
+  </div>
+  <div class="foot"><span class="src">Audited FY26 Consolidated P&amp;L (<a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 IAR pp. 664–667</a> &amp; <a href="https://www.hindalco.com/Upload/PDF/earnings-presentation-q4fy26.pdf" target="_blank" rel="noopener">Q4 FY26 Presentation</a>) · <a href="data_tables.html#fy26-sankey" target="_blank" rel="noopener"><b>Audit Table &amp; Formulas ↗</b></a></span><span class="pg">03 / 11</span></div>
+  <div class="why"><b>Why this slide</b>The visual hammer of the deck: proves in 3 seconds why procurement moves Hindalco's EBITDA. <b>Segment Q&amp;A note:</b> Statutory Note 44 splits India Al into Aluminium Upstream (~49% EBITDA) and India Downstream (~2% EBITDA), shown combined here (net of inter-segment eliminations) alongside Novelis &amp; Copper. <b>CFO talking point (Appendix B):</b> 1% gain (₹2,352 cr EBITDA / ₹1,764 cr capex-free FCF) ≈ ₹18k–25k cr equity value (+9–12% stock via DCF / 7.5× EV).</div>
+</section>
+
+<!-- ═════════════ 04 · BEAT 3: 10-YR GROWTH + MATERIAL INTENSITY (BORDERLESS EDITORIAL) ═════════════ -->
+<section class="slide" data-part="04 · Growth &amp; Cost">
+  <div class="top-row">
+    <div class="kick"><i></i><span class="act">03</span> // COMPOUNDING HINDALCO'S NEXT DECADE</div>
+    <span class="chip hin">10-YEAR AUDITED PERFORMANCE</span>
+  </div>
+  <h1>Hindalco's revenue grew 2.7× to record EBITDA — <em>but raw materials now consume 69.0% of every rupee earned</em></h1>
+  <p class="lede">Revenue (<b>2.68×</b>) and EBITDA (<b>2.81×</b>) are compounding — because materials grew faster (<b>3.25×</b>), procurement is now Hindalco's fastest zero-capex <b>Free Cash Flow</b> multiplier.</p>
+
+  <div class="body" style="padding-top:10px">
+    <div style="display:grid;grid-template-columns:1.08fr 1fr;gap:0;flex:1;border-top:1.5px solid var(--border-sub);padding-top:20px">
+
+      <!-- LEFT COLUMN: Borderless Full-Bleed 10-Year Scale Plot (Thin Refined Editorial Lines) -->
+      <div style="padding-right:36px;display:flex;flex-direction:column;justify-content:space-between">
         <div>
-          <div class="lab c-cr">WORLD'S LARGEST COPPER MINE · FEED GRADE TRAJECTORY</div>
-          <h3>−31% ore-grade drop in just two years</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <div class="lab c-az" style="margin:0;font-size:11px;letter-spacing:1.2px">10-YEAR SCALE · FY17–FY26 (₹ LAKH CRORE)</div>
+            <a href="data_tables.html#ten-year-materials" target="_blank" rel="noopener" style="font:600 10.5px var(--fm);color:var(--azure);text-decoration:underline;text-underline-offset:3px">DATA TABLE ↗</a>
+          </div>
+          <div style="font:800 20px var(--fd);color:var(--text)">Revenue <span class="c-az">2.68×</span> &amp; Record EBITDA <span class="c-turq">2.81×</span> — Materials <span class="c-cr">3.25×</span></div>
         </div>
-        <svg viewBox="0 0 560 220" style="width:100%;height:auto;margin:8px 0">
+
+        <svg viewBox="0 0 720 390" style="width:100%;height:auto;margin:6px 0">
           <defs>
-            <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#EF4444" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#EF4444" stop-opacity="0.01"/>
+            <linearGradient id="gRevEd" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284C7" stop-opacity=".07"/><stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="gMatEd" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DC2626" stop-opacity=".07"/><stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
             </linearGradient>
           </defs>
-          <!-- Grid lines -->
-          <line x1="60" y1="40" x2="520" y2="40" stroke="rgba(148,163,184,0.14)" stroke-dasharray="4 4"/>
-          <line x1="60" y1="100" x2="520" y2="100" stroke="rgba(148,163,184,0.14)" stroke-dasharray="4 4"/>
-          <line x1="60" y1="160" x2="520" y2="160" stroke="rgba(148,163,184,0.22)"/>
-          <!-- Area & Line: 1.02% (y=46), 0.90% (y=82), 0.70% (y=142) -->
-          <path d="M110,46 L290,82 L470,142 L470,160 L110,160 Z" fill="url(#gArea)"/>
-          <polyline points="110,46 290,82 470,142" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Points -->
-          <circle cx="110" cy="46" r="7" fill="#06090E" stroke="#F59E0B" stroke-width="3"/>
-          <circle cx="290" cy="82" r="7" fill="#06090E" stroke="#F97316" stroke-width="3"/>
-          <circle cx="470" cy="142" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5"/>
-          <!-- Value labels -->
-          <text x="110" y="28" text-anchor="middle" fill="#F8FAFC" font-family="Google Sans" font-size="18" font-weight="800">1.02%</text>
-          <text x="290" y="64" text-anchor="middle" fill="#F8FAFC" font-family="Google Sans" font-size="18" font-weight="800">0.90%</text>
-          <text x="470" y="122" text-anchor="middle" fill="#EF4444" font-family="Google Sans" font-size="20" font-weight="800">~0.70%</text>
-          <!-- X labels -->
-          <text x="110" y="190" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">FY25 ACTUAL</text>
-          <text x="290" y="190" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="12">FY26 ACTUAL</text>
-          <text x="470" y="190" text-anchor="middle" fill="#EF4444" font-family="JetBrains Mono" font-size="12" font-weight="700">FY27 GUIDED</text>
+          <!-- Y-axis: 0 (y=350) to ₹3.0L cr (y=26), scale = 108 px per ₹1L cr; X: FY17 (42) to FY26 (564), step 58px -->
+          <line x1="34" y1="26" x2="570" y2="26" stroke="rgba(148,163,184,.18)" stroke-dasharray="2 5"/>
+          <text x="26" y="30" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">₹3L</text>
+          <line x1="34" y1="134" x2="570" y2="134" stroke="rgba(148,163,184,.18)" stroke-dasharray="2 5"/>
+          <text x="26" y="138" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">₹2L</text>
+          <line x1="34" y1="242" x2="570" y2="242" stroke="rgba(148,163,184,.18)" stroke-dasharray="2 5"/>
+          <text x="26" y="246" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">₹1L</text>
+          <line x1="34" y1="350" x2="570" y2="350" stroke="rgba(148,163,184,.34)"/>
+          <text x="26" y="354" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">0</text>
+
+          <!-- Subtle washes -->
+          <path d="M42,239.2 L100,224.9 L158,209.0 L216,222.4 L274,207.4 L332,139.3 L390,108.9 L448,116.8 L506,92.4 L564,53.1 L564,350 L42,350 Z" fill="url(#gRevEd)"/>
+          <path d="M42,286.9 L100,273.5 L158,265.7 L216,276.5 L274,266.3 L332,214.6 L390,203.1 L448,208.8 L506,189.9 L564,145.2 L564,350 L42,350 Z" fill="url(#gMatEd)"/>
+
+          <!-- Revenue (Thin crisp 2.6px Azure) -->
+          <polyline points="42,239.2 100,224.9 158,209.0 216,222.4 274,207.4 332,139.3 390,108.9 448,116.8 506,92.4 564,53.1" fill="none" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="42" cy="239.2" r="3.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+          <circle cx="564" cy="53.1" r="5" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="578" y="49" text-anchor="start" fill="#0284C7" font-family="Google Sans" font-size="15.5" font-weight="800">Revenue ₹2.75L</text>
+          <text x="578" y="67" text-anchor="start" fill="#64748B" font-family="JetBrains Mono" font-size="10.5" font-weight="600">2.68× (+11.6% CAGR)</text>
+
+          <!-- Materials Consumed (Thin crisp 2.4px Crimson) -->
+          <polyline points="42,286.9 100,273.5 158,265.7 216,276.5 274,266.3 332,214.6 390,203.1 448,208.8 506,189.9 564,145.2" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="42" cy="286.9" r="3.5" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+          <circle cx="564" cy="145.2" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="578" y="141" text-anchor="start" fill="#DC2626" font-family="Google Sans" font-size="15.5" font-weight="800">Materials ₹1.90L</text>
+          <text x="578" y="159" text-anchor="start" fill="#64748B" font-family="JetBrains Mono" font-size="10.5" font-weight="600">3.25× (+14.0% CAGR)</text>
+
+          <!-- Consolidated EBITDA (Thin crisp 2.4px Teal) -->
+          <polyline points="42,335.4 100,333.8 158,332.0 216,333.2 274,329.6 332,317.5 390,323.9 448,322.2 506,311.7 564,308.9" fill="none" stroke="#00897B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="42" cy="335.4" r="3.2" fill="#FFFFFF" stroke="#00897B" stroke-width="1.8"/>
+          <circle cx="564" cy="308.9" r="5" fill="#00897B" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="578" y="305" text-anchor="start" fill="#00897B" font-family="Google Sans" font-size="15.5" font-weight="800">EBITDA ₹38.1k</text>
+          <text x="578" y="323" text-anchor="start" fill="#64748B" font-family="JetBrains Mono" font-size="10.5" font-weight="600">2.81× (record FY26)</text>
+
+          <!-- Clean X-axis -->
+          <text x="42" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">FY17</text>
+          <text x="158" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">FY19</text>
+          <text x="274" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">FY21</text>
+          <text x="390" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">FY23</text>
+          <text x="564" y="376" text-anchor="middle" fill="#0284C7" font-family="JetBrains Mono" font-size="11" font-weight="700">FY26</text>
         </svg>
-        <p>Lower grades mean <b>more rock moved, more energy burned, and more consumables bought</b> for every tonne of finished metal.</p>
-      </div>
-      <!-- 3 Squeeze KPIs -->
-      <div class="grid" style="gap:14px">
-        <div class="card" style="display:flex;align-items:center;gap:20px;padding:18px 22px">
-          <div style="min-width:140px"><b class="big-num c-am" style="font-size:36px;margin:0">~$3.5B</b></div>
-          <div><div class="lab" style="margin-bottom:3px">CAPEX INTENSITY</div><p>Capital required for a single brownfield copper expansion — demanding a <b>$4.00/lb</b> incentive price.</p></div>
-        </div>
-        <div class="card" style="display:flex;align-items:center;gap:20px;padding:18px 22px">
-          <div style="min-width:140px"><b class="big-num c-cr" style="font-size:36px;margin:0">0 ¢/lb</b></div>
-          <div><div class="lab" style="margin-bottom:3px">SMELTER FEES COLLAPSED</div><p>2026 global copper concentrate TC/RC benchmark (with spot turning negative) — squeezing custom smelters.</p></div>
-        </div>
-        <div class="card" style="display:flex;align-items:center;gap:20px;padding:18px 22px">
-          <div style="min-width:140px"><b class="big-num c-pu" style="font-size:36px;margin:0">CBAM</b></div>
-          <div><div class="lab" style="margin-bottom:3px">CARBON BORDER LIVE (JAN 2026)</div><p>Pressuring coal-powered aluminium (<b>20–21 vs. 15 tCO₂/t</b> global average) exported into Europe.</p></div>
+
+        <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border-sub);font:600 11.5px var(--fm);color:var(--muted)">
+          <span>REV CAGR <b class="c-az">+11.6%</b></span>
+          <span>MAT CAGR <b class="c-cr">+14.0%</b></span>
+          <span>EBITDA CAGR <b class="c-turq">+12.2%</b></span>
+          <span>FY26 MARGIN <b style="color:var(--text)">13.9%</b></span>
         </div>
       </div>
+
+      <!-- RIGHT COLUMN: Borderless Full-Bleed Materials % of Revenue Plot -->
+      <div style="padding-left:36px;border-left:1px solid var(--border-sub);display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <div class="lab c-cr" style="margin:0;font-size:11px;letter-spacing:1.2px">RAW MATERIALS % OF REVENUE · FY17–FY26</div>
+            <a href="data_tables.html#lme-prices" target="_blank" rel="noopener" style="font:600 10.5px var(--fm);color:var(--azure);text-decoration:underline;text-underline-offset:3px">LME &amp; RATIO TABLE ↗</a>
+          </div>
+          <div style="font:800 20px var(--fd);color:var(--text)">Materials share rose <span class="c-cr">+1,210 bps</span> to a 10-year peak (<span class="c-cr">69.0%</span>)</div>
+        </div>
+
+        <svg viewBox="0 0 660 390" style="width:100%;height:auto;margin:6px 0">
+          <defs>
+            <linearGradient id="gMatPctEd" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DC2626" stop-opacity=".14"/><stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Y-axis: 50% (y=350) to 70% (y=62), scale = 14.4 px per 1%; X: FY17 (44) to FY26 (620), step 64px -->
+          <line x1="36" y1="62" x2="632" y2="62" stroke="rgba(148,163,184,.18)" stroke-dasharray="2 5"/>
+          <text x="28" y="66" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">70%</text>
+          <line x1="36" y1="206" x2="632" y2="206" stroke="rgba(148,163,184,.18)" stroke-dasharray="2 5"/>
+          <text x="28" y="210" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">60%</text>
+          <line x1="36" y1="350" x2="632" y2="350" stroke="rgba(148,163,184,.34)"/>
+          <text x="28" y="354" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">50%</text>
+
+          <path d="M44,250.6 L108,188.7 L172,208.9 L236,240.6 L300,224.7 L364,144.1 L428,193.0 L492,197.4 L556,174.3 L620,76.4 L620,350 L44,350 Z" fill="url(#gMatPctEd)"/>
+          <polyline points="44,250.6 108,188.7 172,208.9 236,240.6 300,224.7 364,144.1 428,193.0 492,197.4 556,174.3 620,76.4" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <circle cx="44" cy="250.6" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+          <circle cx="364" cy="144.1" r="3.8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+          <circle cx="556" cy="174.3" r="3.8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+          <circle cx="620" cy="76.4" r="5.8" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+
+          <text x="44" y="232" text-anchor="middle" fill="#0F172A" font-family="Google Sans" font-size="15" font-weight="800">56.9%</text>
+          <text x="364" y="126" text-anchor="middle" fill="#64748B" font-family="Google Sans" font-size="13.5" font-weight="700">64.3%</text>
+          <text x="548" y="158" text-anchor="middle" fill="#64748B" font-family="Google Sans" font-size="13" font-weight="700">62.2%</text>
+          <text x="614" y="34" text-anchor="end" fill="#DC2626" font-family="Google Sans" font-size="25" font-weight="800">69.0%</text>
+          <text x="614" y="53" text-anchor="end" fill="#DC2626" font-family="JetBrains Mono" font-size="12" font-weight="700">+1,210 bps (10-yr peak)</text>
+
+          <!-- Clean X-axis -->
+          <text x="44" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">FY17</text>
+          <text x="172" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">FY19</text>
+          <text x="300" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">FY21</text>
+          <text x="428" y="376" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">FY23</text>
+          <text x="620" y="376" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-size="11" font-weight="700">FY26</text>
+        </svg>
+
+        <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border-sub);font:600 11.5px var(--fm);color:var(--muted)">
+          <span>LME AL <b class="c-az">+64%</b></span>
+          <span>LME CU <b class="c-cr">+110%</b></span>
+          <span>AL SCRAP <b class="c-turq">14→38 Mt</b></span>
+          <span>CBAM <b class="c-pu">€80/t</b></span>
+        </div>
+      </div>
+
     </div>
-    <div class="takeaway cr">You cannot rely on LME prices to absorb structural cost inflation. Margin must be won inside your own P&amp;L.</div>
   </div>
-  <div class="foot"><span class="src">Sources: Audited FY25–26 SEC Form 20-F &amp; 10-K filings, NITI Aayog (Jan 2026), Hindalco FY26 IAR. Full citations in Appendix A.</span><span class="pg">03 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Creates boardroom tension using audited mine-level reality — not generic forecasts — setting up why cost execution is decisive.</div>
+  <div class="foot"><span class="src">Sources: <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco Integrated Annual Reports FY18–FY26</a>; <a href="https://www.niti.gov.in/sites/default/files/2026-01/Roadmap_for_Aluminium_Sector_Decarbonisation.pdf" target="_blank" rel="noopener">NITI Aayog (Jan 2026)</a> · <a href="data_tables.html#ten-year-materials" target="_blank" rel="noopener"><b>Full 10-Yr Audit Tables ↗</b></a></span><span class="pg">04 / 11</span></div>
+  <div class="why"><b>Executive Diagnosis (FCF &amp; Valuation)</b>Revenue (2.68×) &amp; record EBITDA (2.81×) are compounding — driving stock doubling — yet raw materials grew faster (3.25×, now 69.0% of revenue). That makes procurement Hindalco's highest-leverage, zero-capex <b>Free Cash Flow</b> multiplier: every 1% bought-in gain drops ₹2,352 cr/yr to EBITDA (+6.2%) and ~₹1,764 cr/yr straight to after-tax FCF (vs. ₹18–25k cr plant capex), helping self-fund the ~$10B capex cycle and implying ₹18k–25k cr (+9–12%) in equity value.</div>
 </section>
 
-<!-- ═════════════ 04 · BEAT 3: P&L MATH — WHY PROCUREMENT MOVES EBITDA ═════════════ -->
-<section class="slide" data-part="04 · P&L Leverage">
+<!-- ═════════════ 05 · BEAT 3: THREE BUSINESSES — PURE DIAGNOSIS MATRIX + REV/EBITDA BARS ═════════════ -->
+<section class="slide" data-part="05 · Three Games">
   <div class="top-row">
-    <div class="kick"><i></i><span class="act">03</span> // REVENUE &amp; COST DRIVERS — WHY PROCUREMENT</div>
-    <span class="chip both"><span class="dot"></span>INDUSTRY + HINDALCO P&amp;L MATH</span>
+    <div class="kick"><i></i><span class="act">03</span> // THREE BUSINESSES · THREE DISTINCT PROCUREMENT GAMES</div>
+    <span class="chip hin">WHY ONE-SIZE-FITS-ALL FAILS</span>
   </div>
-  <h1>When LME sets price, procurement moves EBITDA: <em>1% cost gain = +6.2% Hindalco EBITDA</em></h1>
-  <p class="lede">In metals, external materials and operating costs consume <b>83–85% of revenue</b> (while SG&amp;A is ~2–3%). Small execution gains compound dramatically straight to the bottom line.</p>
-  <div class="body">
-    <div class="grid g2" style="gap:18px;flex:1">
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
-        <div>
-          <div class="lab c-az">METALS P&amp;L ANATOMY (AUDITED FY25–26 FILINGS)</div>
-          <h3>Cost of goods sold dominates the income statement</h3>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:14px;margin:10px 0">
-          <div>
-            <div style="display:flex;justify-content:space-between;font:600 12.5px var(--fm);margin-bottom:5px"><span>GLOBAL PRIMARY ALUMINIUM PRODUCER</span><span class="c-az">83.1% COGS · 2.3% SG&amp;A</span></div>
-            <div class="segbar"><div style="width:83.1%;background:var(--azure)">COGS 83.1%</div><div style="width:16.9%;background:#334155;color:#CBD5E1">Other / Margin</div></div>
-          </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font:600 12.5px var(--fm);margin-bottom:5px"><span>NOVELIS (FY26 AUDITED · $18.4B SALES)</span><span class="c-turq">84.6% COGS</span></div>
-            <div class="segbar"><div style="width:84.6%;background:var(--turq)">COGS 84.6% ($15.6B)</div><div style="width:15.4%;background:#334155;color:#CBD5E1">15.4%</div></div>
-          </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font:600 12.5px var(--fm);margin-bottom:5px"><span>HINDALCO CONSOLIDATED (FY26 · ₹2,74,944 CR)</span><span class="c-turq">86.1% OPEX / BOUGHT-IN</span></div>
-            <div class="segbar"><div style="width:69%;background:var(--blue);color:#fff">Materials 69%</div><div style="width:17.1%;background:var(--turq)">Power/Ops 17%</div><div style="width:13.9%;background:#334155;color:#CBD5E1">EBITDA</div></div>
-          </div>
-        </div>
-        <p>Revenue is driven by LME, throughput, recovery, and product mix — but <b>cost and sourcing decide how much becomes EBITDA</b>.</p>
+  <h1>Rolled sheets, custom copper, and captive aluminium <em>each buy differently</em></h1>
+  <p class="lede">One balance sheet, <b>three completely different commercial realities</b> — each with its own buying model and structural leak.</p>
+
+  <div class="body" style="justify-content:center;gap:0">
+    <!-- Clean 3-Row Pure Diagnosis Matrix + Proportional Rev/EBITDA Bars (100% Apples-to-Apples) -->
+    <div style="display:grid;grid-template-columns:155px repeat(3,1fr);border-top:2px solid var(--text)">
+
+      <!-- Row 1: Business Header + Plain-English Model + Proportional Rev/EBITDA Bars -->
+      <div style="padding:36px 16px 34px 0;border-bottom:1px solid var(--border-sub);display:flex;align-items:center">
+        <div class="lab" style="margin:0">BUSINESS UNIT</div>
       </div>
-      <div class="grid" style="gap:16px">
-        <div class="card" style="border-color:rgba(0,210,180,.42);background:linear-gradient(135deg,var(--tint-turq),var(--bg-glass));display:flex;flex-direction:column;justify-content:center">
-          <div class="lab c-turq">HINDALCO CONSOLIDATED EBITDA LEVERAGE</div>
-          <div style="display:flex;align-items:baseline;gap:16px;margin:4px 0 8px">
-            <b class="big-num c-turq" style="font-size:56px;margin:0">+6.2%</b>
-            <span style="font:700 20px var(--fd);color:var(--text-primary)">EBITDA uplift</span>
-          </div>
-          <p>From just a <b>1% improvement</b> across Hindalco Consolidated's operating &amp; bought-in cost base (<b>~₹2,368 cr</b> on FY26 EBITDA of ₹38,097 cr).</p>
-        </div>
-        <div class="card" style="border-color:rgba(0,163,255,.35);display:flex;flex-direction:column;justify-content:center">
-          <div class="lab c-az">NOVELIS STRUCTURAL COST LEVERAGE</div>
-          <div style="display:flex;align-items:baseline;gap:16px;margin:4px 0 8px">
-            <b class="big-num c-az" style="font-size:48px;margin:0">+21–24%</b>
-            <span style="font:700 18px var(--fd);color:var(--text-primary)">Novelis EBITDA uplift</span>
-          </div>
-          <p>Delivered by Novelis's <b>$350–400M</b> FY28 annualized cost-reduction programme (against FY26 Adjusted EBITDA of $1,645M).</p>
+      <div style="padding:34px 28px 32px;border-bottom:1px solid var(--border-sub);border-left:1px solid var(--border-sub)">
+        <div class="lab c-az" style="margin-bottom:5px">01 · ROLLED SHEETS</div>
+        <div style="font:800 30px/1.1 var(--fd);color:var(--text);margin-bottom:8px">Novelis</div>
+        <div style="font:400 14px/1.48 var(--fb);color:var(--muted);margin-bottom:18px">Rolls scrap into sheets for <b style="color:var(--text)">beverage, auto &amp; aero OEMs</b> (Coca-Cola, Ford) — profiting on conversion.</div>
+        <div style="display:grid;grid-template-columns:48px 1fr 44px;gap:7px 10px;align-items:center;font:600 11.5px var(--fm);color:var(--muted)">
+          <span>REV</span>
+          <div style="height:7px;background:rgba(148,163,184,.16);border-radius:4px;overflow:hidden"><div style="width:58.1%;height:100%;background:var(--azure);border-radius:4px"></div></div>
+          <span style="text-align:right;color:var(--text)">58.1%</span>
+          <span>EBITDA</span>
+          <div style="height:7px;background:rgba(148,163,184,.16);border-radius:4px;overflow:hidden"><div style="width:39%;height:100%;background:#00897B;border-radius:4px"></div></div>
+          <span style="text-align:right;color:var(--text)">39%</span>
         </div>
       </div>
+      <div style="padding:34px 28px 32px;border-bottom:1px solid var(--border-sub);border-left:1px solid var(--border-sub)">
+        <div class="lab c-am" style="margin-bottom:5px">02 · CUSTOM SMELTER</div>
+        <div style="font:800 30px/1.1 var(--fd);color:var(--text);margin-bottom:8px">India Copper</div>
+        <div style="font:400 14px/1.48 var(--fb);color:var(--muted);margin-bottom:18px">Smelts imported ore into rods for <b style="color:var(--text)">power grids, EV &amp; cable makers</b> — earning smelting fees plus gold &amp; silver.</div>
+        <div style="display:grid;grid-template-columns:48px 1fr 44px;gap:7px 10px;align-items:center;font:600 11.5px var(--fm);color:var(--muted)">
+          <span>REV</span>
+          <div style="height:7px;background:rgba(148,163,184,.16);border-radius:4px;overflow:hidden"><div style="width:25.4%;height:100%;background:var(--amber);border-radius:4px"></div></div>
+          <span style="text-align:right;color:var(--text)">25.4%</span>
+          <span>EBITDA</span>
+          <div style="height:7px;background:rgba(148,163,184,.16);border-radius:4px;overflow:hidden"><div style="width:8%;height:100%;background:#00897B;border-radius:4px"></div></div>
+          <span style="text-align:right;color:var(--text)">8%</span>
+        </div>
+      </div>
+      <div style="padding:34px 28px 32px;border-bottom:1px solid var(--border-sub);border-left:1px solid var(--border-sub)">
+        <div class="lab c-turq" style="margin-bottom:5px">03 · INTEGRATED AL</div>
+        <div style="font:800 30px/1.1 var(--fd);color:var(--text);margin-bottom:8px">India Aluminium</div>
+        <div style="font:400 14px/1.48 var(--fb);color:var(--muted);margin-bottom:18px">Mines captive bauxite for <b style="color:var(--text)">power, infra, auto &amp; packaging buyers</b> — earning &gt;50% margin by owning the ore.</div>
+        <div style="display:grid;grid-template-columns:48px 1fr 44px;gap:7px 10px;align-items:center;font:600 11.5px var(--fm);color:var(--muted)">
+          <span>REV</span>
+          <div style="height:7px;background:rgba(148,163,184,.16);border-radius:4px;overflow:hidden"><div style="width:16.5%;height:100%;background:var(--turq);border-radius:4px"></div></div>
+          <span style="text-align:right;color:var(--text)">16.5%</span>
+          <span>EBITDA</span>
+          <div style="height:7px;background:rgba(148,163,184,.16);border-radius:4px;overflow:hidden"><div style="width:51%;height:100%;background:#00897B;border-radius:4px"></div></div>
+          <span style="text-align:right;color:var(--turq);font-weight:800">51%</span>
+        </div>
+      </div>
+
+      <!-- Row 2: What It Buys -->
+      <div style="padding:36px 16px 36px 0;border-bottom:1px solid var(--border-sub);display:flex;align-items:center">
+        <div class="lab" style="margin:0">WHAT IT BUYS</div>
+      </div>
+      <div style="padding:36px 28px;border-bottom:1px solid var(--border-sub);border-left:1px solid var(--border-sub)">
+        <div style="font:800 22px var(--fd);color:var(--text);margin-bottom:7px">₹1.16L cr Al scrap &amp; metal</div>
+        <div style="font:400 15px/1.55 var(--fb);color:var(--muted)">2,155 kt recycled scrap (61%) + 1,298 kt primary; metal cost passes through to Can &amp; Auto customers.</div>
+      </div>
+      <div style="padding:36px 28px;border-bottom:1px solid var(--border-sub);border-left:1px solid var(--border-sub)">
+        <div style="font:800 22px var(--fd);color:var(--text);margin-bottom:7px">₹54,214 cr imported ore</div>
+        <div style="font:400 15px/1.55 var(--fb);color:var(--muted)">Zero copper mines; 100% imported concentrate (45% via 27 traders) on 100–225 day payment terms.</div>
+      </div>
+      <div style="padding:36px 28px;border-bottom:1px solid var(--border-sub);border-left:1px solid var(--border-sub)">
+        <div style="font:800 22px var(--fd);color:var(--text);margin-bottom:7px">Coal, labour &amp; ₹52k cr capex</div>
+        <div style="font:400 15px/1.55 var(--fb);color:var(--muted)">17 captive mines shield ore; real external spend is 30.7% e-auction coal, 40,765 workers &amp; capex projects.</div>
+      </div>
+
+      <!-- Row 3: Where It Leaks (Soft Crimson Tint — Plain English) -->
+      <div style="padding:36px 16px 36px 0;display:flex;align-items:center">
+        <div class="lab c-cr" style="margin:0">WHERE IT LEAKS</div>
+      </div>
+      <div style="padding:36px 28px;border-left:1px solid var(--border-sub);background:rgba(220,38,38,.035)">
+        <div style="font:800 21px var(--fd);color:var(--crimson);margin-bottom:7px">Emergency buys &amp; tariff hits</div>
+        <div style="font:400 15px/1.55 var(--fb);color:var(--body)">When scrap tightens, US tariffs hit ($70M), or outages force emergency buys (Oswego: ~$1.4B), slow manual rerouting erodes margins.</div>
+      </div>
+      <div style="padding:36px 28px;border-left:1px solid var(--border-sub);background:rgba(220,38,38,.035)">
+        <div style="font:800 21px var(--fd);color:var(--crimson);margin-bottom:7px">Zero smelting fees — tiny errors hurt</div>
+        <div style="font:400 15px/1.55 var(--fb);color:var(--body)">With global smelting fees at zero, shipment quality &amp; pricing math swung by ₹1,094 cr across 100–225 day payment terms.</div>
+      </div>
+      <div style="padding:36px 28px;border-left:1px solid var(--border-sub);background:rgba(220,38,38,.035)">
+        <div style="font:800 21px var(--fd);color:var(--crimson);margin-bottom:7px">Overbilling on manual site &amp; coal bills</div>
+        <div style="font:400 15px/1.55 var(--fb);color:var(--body)">Manual checks on 40,765 contractor bills, ₹52k cr capex claims &amp; coal-quality disputes let 1–3% slip past every shift.</div>
+      </div>
+
     </div>
-    <div class="takeaway">Procurement is not a back-office function — in metals, it is the highest-leverage controllable driver of EBITDA and RoCE.</div>
   </div>
-  <div class="foot"><span class="src">Derived directly from audited FY25–26 SEC Form 10-K filings and Hindalco FY26 Integrated Annual Report. Full math in Appendices A &amp; B.</span><span class="pg">04 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Quantifies in one unforgettable number (+6.2% EBITDA per 1% cost gain) why procurement belongs on the CEO's agenda.</div>
+  <div class="foot"><span class="src">Sources: <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 IAR</a>, <a href="https://www.hindalco.com/Upload/PDF/hindalco-investor-presentation-q2fy27.pdf" target="_blank" rel="noopener">Q2 FY27 Presentation</a>, <a href="https://www.sec.gov/Archives/edgar/data/1304280/000130428026000019/nvl-20260331.htm" target="_blank" rel="noopener">Novelis FY26 10-K</a> &amp; <a href="https://www.sec.gov/Archives/edgar/data/1304280/000130428026000042/nvl-20260930.htm" target="_blank" rel="noopener">Q2 FY27 10-Q</a>. Targeted agentic plays follow on Slide 08 &amp; Appendix D.</span><span class="pg">05 / 11</span></div>
+  <div class="why"><b>Why this slide</b>Pure diagnosis of Hindalco's 3 opposite business &amp; buying models — keeping the solution &amp; agentic plays cleanly on Slides 07–08 so the narrative flows Diagnosis → Execution Gap → Governance → Agentic Impact.</div>
 </section>
 
-<!-- ═════════════ 05 · BEAT 3: HINDALCO'S TWO OPPOSITE SOURCING MODELS ═════════════ -->
-<section class="slide" data-part="05 · Hindalco Reality">
-  <div class="top-row">
-    <div class="kick"><i></i><span class="act">03</span> // HINDALCO'S PROCUREMENT REALITY</div>
-    <span class="chip hin"><span class="dot"></span>AUDITED FY26–27 FILINGS</span>
-  </div>
-  <h1>Hindalco runs <em>two opposite sourcing models</em> under one balance sheet</h1>
-  <p class="lede">Capturing margin at Hindalco means winning on both sides: <b>global conversion spreads</b> in Novelis &amp; Copper, and <b>captive cost-shielding + capex execution</b> in India.</p>
-  <div class="body">
-    <!-- Visual Revenue vs EBITDA Split -->
-    <div class="card" style="padding:16px 20px">
-      <div class="grid g2" style="gap:24px">
-        <div>
-          <div style="display:flex;justify-content:space-between;font:700 11px var(--fm);margin-bottom:6px"><span class="c-az">FY26 CONSOLIDATED REVENUE (₹2,74,944 CR)</span><span>NOVELIS LEADS TOP LINE</span></div>
-          <div class="segbar">
-            <div style="width:58.1%;background:var(--azure)">Novelis 58.1%</div>
-            <div style="width:25.4%;background:var(--amber)">Copper 25.4%</div>
-            <div style="width:16.5%;background:var(--turq)">India Al 15%+</div>
-          </div>
-        </div>
-        <div>
-          <div style="display:flex;justify-content:space-between;font:700 11px var(--fm);margin-bottom:6px"><span class="c-turq">FY26 SEGMENT EBITDA (₹37,217 CR)</span><span>INDIA AL LEADS PROFIT</span></div>
-          <div class="segbar">
-            <div style="width:50.7%;background:var(--turq)">India Al Up. 51%</div>
-            <div style="width:39.1%;background:var(--azure)">Novelis 39%</div>
-            <div style="width:10.2%;background:var(--amber)">Cu 8%</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- 3 Profit Engines -->
-    <div class="grid g3" style="flex:1">
-      <div class="card" style="border-top:3px solid var(--azure);display:flex;flex-direction:column;gap:8px">
-        <div class="lab c-az" style="margin:0">SPREAD ENGINE 1 · NOVELIS ($18.4B SALES)</div>
-        <h3>Scrap spread drives EBITDA/tonne</h3>
-        <div class="segbar" style="height:22px">
-          <div style="width:54.5%;background:var(--azure);font-size:10px">Bev Can 54.5%</div>
-          <div style="width:21.5%;background:var(--cyan);font-size:10px">Spec 21.5%</div>
-          <div style="width:20.1%;background:var(--turq);font-size:10px">Auto 20%</div>
-          <div style="width:3.9%;background:var(--lav)"></div>
-        </div>
-        <p><b>2,155 kt scrap</b> (61% recycled → 75% by 2030); metal passes through. Tight scrap pushed FY26 EBITDA/t to <b>$462/t</b>; normalising spreads lifted Q2 FY27 to <b>$553/t</b> (path to &gt;$600/t). Oswego shock: <b>~$1.4B</b> cash.</p>
-      </div>
-      <div class="card" style="border-top:3px solid var(--turq);display:flex;flex-direction:column;gap:8px">
-        <div class="lab c-turq" style="margin:0">SELF-SOURCING · INDIA ALUMINIUM (51% EBITDA)</div>
-        <h3>Captive mines shield cost; coal in transition</h3>
-        <p><b>17 operational mines</b> &amp; <b>3,784 kt alumina</b> (net external seller) lock &gt;50% upstream margins.</p>
-        <p>Live exposure: <b>30.7% e-auction coal</b> (~₹5,750 cr/yr) until Chakla, Bandha &amp; Meenakshi ramp in FY28–29, plus CP coke (₹2,308 cr) &amp; furnace oil.</p>
-      </div>
-      <div class="card" style="border-top:3px solid var(--amber);display:flex;flex-direction:column;gap:8px">
-        <div class="lab c-am" style="margin:0">SPREAD ENGINE 2 · INDIA COPPER &amp; CAPEX</div>
-        <h3>66% of India spend + $10B growth build-out</h3>
-        <p><b>₹54,214 cr</b> imported concentrate (of ₹82,091 cr India spend; 45% via 27 traders). Realignment swung from <b>−₹816 cr to +₹278 cr</b> across 100–225d LCs.</p>
-        <p>Underneath all units: <b>~₹52,000 cr</b> India capex (+<b>$5B</b> Bay Minette) &amp; <b>40,765 contract workers</b> (63% of workforce).</p>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span class="src">Sources: Hindalco FY26 IAR, Q4 FY26 &amp; Q2 FY27 presentations, Novelis FY26 Form 10-K (Note 21 audited net sales split) &amp; Q2 FY27 10-Q.</span><span class="pg">05 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Shows Hindalco's exact balance sheet in one visual glance — zero generic smelter assumptions, and audited Novelis end-market sales straight from 10-K Note 21.</div>
-</section>
-
-<!-- ═════════════ 06 · BEAT 4: THE HIDDEN EXECUTION GAP ═════════════ -->
+<!-- ═════════════ 06 · BEAT 4: BORDERLESS EDITORIAL EXECUTION GAP ═════════════ -->
 <section class="slide" data-part="06 · Execution Gap">
   <div class="top-row">
-    <div class="kick"><i></i><span class="act">04</span> // THE HIDDEN EXECUTION GAP (BEFORE AGENTIC AI)</div>
-    <span class="chip both"><span class="dot"></span>HINDALCO STACK + INDUSTRY LEAKAGE</span>
+    <div class="kick"><i></i><span class="act">04</span> // THE HIDDEN EXECUTION GAP</div>
+    <span class="chip both">STRONG FOUNDATIONS · DAILY LEAK</span>
   </div>
-  <h1>Hindalco leads on plant AI &amp; Oracle — <em>the leak is in daily commercial execution</em></h1>
-  <p class="lede">Hindalco does not have a systems deficit. The leak sits in the daily chasm between <b>signed contracts</b> and <b>ten thousand operational transactions</b>.</p>
-  <div class="body">
-    <div class="grid g2" style="gap:18px;flex:1">
-      <div class="card" style="border-top:3px solid var(--turq)">
-        <div class="lab c-turq">WHAT HINDALCO ALREADY BUILT (KEEP &amp; PROTECT)</div>
-        <h3>Strong OT &amp; IT digital foundations</h3>
-        <ul class="clean" style="margin-top:12px">
-          <li><b>Plant Floor (OT):</b> &gt;50 AI/ML models on <b>AVEVA</b> Connected Plant — Project Abhyudaya added <b>~31,000 tpa</b> alumina with zero growth capex; Hirakud CPP cut backwash water loss <b>&gt;90%</b>.</li>
-          <li><b>Core ERP (IT):</b> <b>Oracle EBS ("Ekaayan")</b>, OTM, WMS, OAC &amp; CRIS rail analytics.</li>
-          <li><b>Procurement &amp; Finance:</b> Unified supplier platform, CLM templates, Project FORCE (AP digitisation), Coal Tracking, in-house import trade platform &amp; live conversational analytics.</li>
-        </ul>
-      </div>
-      <div class="card" style="border-top:3px solid var(--crimson);background:linear-gradient(180deg,var(--tint-cr),var(--bg-glass))">
-        <div class="lab c-cr">THE DAILY EXECUTION CHASM</div>
-        <h3>Negotiated once — leaked ten thousand times</h3>
-        <div style="display:flex;align-items:baseline;gap:14px;margin:10px 0 8px">
-          <b class="big-num c-cr" style="font-size:48px;margin:0">1–3%</b>
-          <span style="font:700 17px var(--fd);color:var(--text-primary)">of addressable spend leaks post-signature</span>
+  <h1>Hindalco leads on plant AI &amp; core ERP — <em>the leak is in daily commercial execution</em></h1>
+  <p class="lede">Contracts are negotiated once in a boardroom, then executed <b>ten thousand times</b> across scans, assays, wage registers, and EPC variations.</p>
+
+  <div class="body" style="padding-top:14px">
+    <div style="display:grid;grid-template-columns:1fr 1.05fr 1fr;border-top:2px solid var(--text);flex:1">
+
+      <!-- Column 1: Already Built at Hindalco -->
+      <div style="padding:32px 32px 24px 0;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="lab c-turq" style="margin-bottom:6px">01 · ALREADY BUILT AT HINDALCO</div>
+          <div style="font:800 28px/1.12 var(--fd);color:var(--text);margin-bottom:28px">Keep &amp; Protect Core Stack</div>
+
+          <div style="padding-bottom:22px;border-bottom:1px solid var(--border-sub);margin-bottom:22px">
+            <div style="font:700 11px var(--fm);color:var(--azure);letter-spacing:1.1px;margin-bottom:6px">PLANT FLOOR (OT) · CONNECTED PLANT</div>
+            <div style="font:400 15.5px/1.55 var(--fb);color:var(--body)">&gt;50 AI/ML models live; Project Abhyudaya added <b style="color:var(--text)">+31,000 tpa alumina</b> with zero growth capex.</div>
+          </div>
+
+          <div>
+            <div style="font:700 11px var(--fm);color:var(--turq);letter-spacing:1.1px;margin-bottom:6px">COMMERCIAL STACK (IT) · CORE ERP</div>
+            <div style="font:400 15.5px/1.55 var(--fb);color:var(--body)">"Ekaayan" ERP, transport, analytics, CLM, Project FORCE AP &amp; live conversational AI.</div>
+          </div>
         </div>
-        <ul class="clean">
-          <li><b>Oracle matches invoice to PO</b> — not to the contract clause that governs rate, rebate, or penalty.</li>
-          <li><b>Dashboards report variances next month</b> — after cash has already left the building.</li>
-          <li><b>Evidence lives in unstructured paper:</b> measurement books, wage registers, PF/ESI challans, assay certificates, EPC variations &amp; scrap spreads.</li>
-        </ul>
+
+        <div style="padding-top:16px;border-top:1px solid var(--border-sub);font:700 11.5px var(--fm);color:var(--muted);letter-spacing:1px">RECORDS PAYMENTS · REPORTS LAST MONTH</div>
       </div>
+
+      <!-- Column 2: The Daily Execution Gap (Sculptural Center — Soft Crimson Editorial Wash) -->
+      <div style="padding:32px 36px 24px;border-left:1px solid var(--border-sub);border-right:1px solid var(--border-sub);background:rgba(220,38,38,.032);display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="lab c-cr" style="margin-bottom:6px">02 · THE DAILY EXECUTION GAP</div>
+          <div style="font:800 84px/1 var(--fd);color:var(--crimson);letter-spacing:-3px;margin:14px 0 12px">1–3%</div>
+          <div style="font:800 21px/1.25 var(--fd);color:var(--text);margin-bottom:22px">of addressable spend leaks after the contract is signed</div>
+          <p style="margin:0 0 14px;font:400 15.5px/1.55 var(--fb);color:var(--body)">Standard ERP checks whether an invoice matches a Purchase Order — <b style="color:var(--text)">not whether it matches the signed contract clauses.</b></p>
+          <p style="margin:0;font:400 15.5px/1.55 var(--fb);color:var(--muted)">Unstructured scans — measurement books, wage registers, lab assays, and EPC variation claims — slip past manual checks every shift.</p>
+        </div>
+
+        <div style="padding-top:16px;border-top:1px solid rgba(220,38,38,.18);font:700 11.5px var(--fm);color:var(--crimson);letter-spacing:1px">INVISIBLE TO STANDARD PO-MATCHING</div>
+      </div>
+
+      <!-- Column 3: Google Cloud Agent Layer -->
+      <div style="padding:32px 0 24px 32px;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="lab c-az" style="margin-bottom:6px">03 · GOOGLE CLOUD AGENT LAYER</div>
+          <div style="font:800 28px/1.12 var(--fd);color:var(--text);margin-bottom:24px">Every Clause Enforced Daily</div>
+
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div style="padding:14px 0;border-bottom:1px solid var(--border-sub)">
+              <div style="font:700 16px var(--fd);color:var(--text);margin-bottom:3px"><span style="font:700 12px var(--fm);color:var(--azure);margin-right:8px">01</span>Reads raw evidence</div>
+              <div style="font:400 14.5px/1.45 var(--fb);color:var(--muted)">PDFs, scans, lab assays, challans, registers &amp; supplier portals.</div>
+            </div>
+            <div style="padding:14px 0;border-bottom:1px solid var(--border-sub)">
+              <div style="font:700 16px var(--fd);color:var(--text);margin-bottom:3px"><span style="font:700 12px var(--fm);color:var(--azure);margin-right:8px">02</span>Applies clauses &amp; statutory clocks</div>
+              <div style="font:400 14.5px/1.45 var(--fb);color:var(--muted)">Contract rate tables, splitting limits, wage &amp; GST deadlines via exact code.</div>
+            </div>
+            <div style="padding:14px 0">
+              <div style="font:700 16px var(--fd);color:var(--text);margin-bottom:3px"><span style="font:700 12px var(--fm);color:var(--turq);margin-right:8px">03</span>Hands 1 cited pack to approve</div>
+              <div style="font:400 14.5px/1.45 var(--fb);color:var(--muted)">Named Hindalco executive approves before a single rupee leaves.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding-top:16px;border-top:1px solid var(--border-sub);font:700 11.5px var(--fm);color:var(--turq);letter-spacing:1px">ZERO ERP RIP-AND-REPLACE · 100% HUMAN VETO</div>
+      </div>
+
     </div>
-    <div class="takeaway">We do not propose replacing Oracle or AVEVA. Agents close the execution chasm sitting right on top of what Hindalco already owns.</div>
   </div>
-  <div class="foot"><span class="src">Hindalco stack: FY26 Integrated Annual Report (pp. 85–88, 109, 270–282) &amp; 67th AGM speech. Leakage benchmark: McKinsey (2026) primary PDF.</span><span class="pg">06 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Respects Hindalco's AVEVA &amp; Oracle investments upfront and isolates the exact problem — post-signature commercial execution — before introducing agents.</div>
+  <div class="foot"><span class="src">Hindalco stack: <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">FY26 Integrated Annual Report (pp. 85–88, 109, 270–282)</a>. Leakage benchmark: <a href="https://mckinseytalksoperations.com/storage/page-images/Closing_the_gap_between_negotiated_and_realized_value_with_agentic_AI.pdf" target="_blank" rel="noopener">McKinsey (2026) primary PDF</a>.</span><span class="pg">06 / 11</span></div>
+  <div class="why"><b>Why this slide</b>Pure borderless McKinsey/FT editorial architecture — zero rounded SVG boxes, zero cheesy arches — letting the sculptural 1–3% leakage proof command the center.</div>
 </section>
 
-<!-- ═════════════ 07 · BEAT 5: OUTCOME-ONLY SECTOR PROOF ═════════════ -->
-<section class="slide" data-part="07 · Sector Proof">
+<!-- ═════════════ 08 · BEAT 5: GOVERNANCE & CONTROL PIPELINE (SVG) ═════════════ -->
+<section class="slide" data-part="07 · Governance">
   <div class="top-row">
-    <div class="kick"><i></i><span class="act">05</span> // WHY AGENTIC AI — PROVEN OUTCOMES IN METALS</div>
-    <span class="chip ind"><span class="dot"></span>LIVE PRODUCTION OUTCOMES</span>
-  </div>
-  <h1>Production AI agents are already delivering <em>measurable outcomes</em> in metals procurement</h1>
-  <p class="lede">Across steel, coal, aluminium, and copper, production agents are landing first where work is <b>high-volume, rule-dense, and document-heavy</b>.</p>
-  <div class="body">
-    <div class="grid g4" style="flex:1">
-      <div class="card" style="border-top:3px solid var(--turq);display:flex;flex-direction:column;gap:10px">
-        <div class="lab c-turq">INTEGRATED STEEL · GOOGLE CLOUD</div>
-        <b class="big-num c-turq" style="font-size:44px;margin:0">300+</b>
-        <h3>Specialised agents in 9 months</h3>
-        <p>Live across <b>invoice processing, GST credit classification, contract analysis</b>, and commodity market intelligence on Google Cloud ADK &amp; BigQuery.</p>
-      </div>
-      <div class="card" style="border-top:3px solid var(--turq);display:flex;flex-direction:column;gap:10px">
-        <div class="lab c-turq">COAL MINING · GOOGLE CLOUD</div>
-        <b class="big-num c-turq" style="font-size:44px;margin:0">&gt;90%</b>
-        <h3>Faster executive decisions</h3>
-        <p>Hierarchical multi-agent layer unifying 50+ systems across pit-to-port and coal-chain operations for <b>4,000+ users</b>; data retrieval cut from 2 days to &lt;1 hr.</p>
-      </div>
-      <div class="card" style="border-top:3px solid var(--azure);display:flex;flex-direction:column;gap:10px">
-        <div class="lab c-az">GLOBAL ALUMINIUM</div>
-        <b class="big-num c-az" style="font-size:44px;margin:0">8.7×</b>
-        <h3>Year-one sourcing ROI</h3>
-        <p>Autonomous tail and spot sourcing deployed across <b>27 global locations</b> and <b>3,000+ events</b>, delivering &gt;10% identified savings &amp; avoidance.</p>
-      </div>
-      <div class="card" style="border-top:3px solid var(--lav);display:flex;flex-direction:column;gap:10px">
-        <div class="lab c-pu">COPPER &amp; DIVERSIFIED</div>
-        <b class="big-num c-pu" style="font-size:44px;margin:0">10,000+</b>
-        <h3>Invoices &amp; supply tenders</h3>
-        <p>Production supply agents active on <b>tenders and contractor payment statements</b>, plus AI cross-checking of <b>10,000+ freight invoices/year</b>.</p>
-      </div>
-    </div>
-    <div class="takeaway">Production agents in metals are no longer experimental — and the fastest, highest-confidence returns are landing in procurement and commercial execution.</div>
-  </div>
-  <div class="foot"><span class="src">All outcomes drawn from published 2025–26 primary industry releases (source citations in Appendix A).</span><span class="pg">07 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Proves agentic AI is already delivering hard outcomes in metals procurement — with zero competitor names or rival cloud vendors.</div>
-</section>
-
-<!-- ═════════════ 08 · BEAT 5: EXECUTIVE BOUNDARY & GOVERNANCE ═════════════ -->
-<section class="slide" data-part="08 · Governance">
-  <div class="top-row">
-    <div class="kick"><i></i><span class="act">05</span> // EXECUTIVE BOUNDARY &amp; CONTROL</div>
+    <div class="kick"><i></i><span class="act">05</span> // EXECUTIVE BOUNDARY &amp; HUMAN-GATED CONTROL</div>
     <span class="chip both"><span class="dot"></span>AGENTS PREPARE · EXECUTIVES DECIDE</span>
   </div>
-  <h1>Agents sit over Oracle: <em>aiding strategy, executing rules</em>, with executives deciding</h1>
-  <p class="lede">Nothing is bid, paid, held, or awarded autonomously. <b>Hindalco's delegation of authority stays exactly where it is.</b></p>
-  <div class="body">
-    <div class="grid g2" style="gap:18px">
-      <div class="card" style="border-top:3px solid var(--azure)">
+  <h1>Google Cloud agents sit above your ERP: <em>aiding strategy, executing rules</em>, with executives deciding</h1>
+  <p class="lede">Nothing is bid, paid, held, or awarded autonomously. <b>Hindalco's delegation of authority remains untouched.</b></p>
+
+  <div class="body" style="justify-content:space-between">
+    <div class="grid g2" style="gap:36px;padding-bottom:18px;border-bottom:1px solid var(--border-sub)">
+      <div>
         <div class="lab c-az">TIER 1 · STRATEGIC NEGOTIATIONS (HUMANS LEAD · AGENTS AID)</div>
-        <h3>Better preparation before every major commitment</h3>
-        <ul class="clean">
-          <li><b>Scope:</b> Copper TC/RC terms, Novelis primary metal &amp; scrap strategy, long-term power, CP coke &amp; major capex awards.</li>
-          <li><b>Agent role:</b> Market/index watch, should-cost scenarios, supplier risk alerts, and contract-renewal benchmarking (<b>5–9% value at renegotiation</b>).</li>
-        </ul>
+        <div style="font:700 21px var(--fd);margin:4px 0 8px">Sharper preparation before every major deal</div>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:var(--muted)">Market/index briefs, scrap-spread scenarios, supplier risk alerts &amp; contract-renewal benchmarking (<b>5–9% value at renegotiation</b>) — executives negotiate and commit.</p>
       </div>
-      <div class="card" style="border-top:3px solid var(--turq)">
+      <div style="padding-left:28px;border-left:1px solid var(--border-sub)">
         <div class="lab c-turq">TIER 2 · RULE-BOUND EXECUTION (AGENTS VERIFY · EXECUTIVES APPROVE)</div>
-        <h3>Enforce every clause on every transaction</h3>
-        <ul class="clean">
-          <li><b>Scope:</b> 40k-worker contractor bills, ₹52k cr capex milestones, ₹54k cr copper cargo settlements, coal e-auctions &amp; 48-plant MRO.</li>
-          <li><b>Agent role:</b> Read raw scans, apply contract clauses &amp; statutory clocks, run deterministic Python math, and cite every rupee.</li>
-        </ul>
+        <div style="font:700 21px var(--fd);margin:4px 0 8px">Every clause enforced before cash leaves</div>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:var(--muted)">Reads raw scans (contractor bills, EPC claims, copper assays, coal notices), runs deterministic Python math, and routes <b>one cited recommendation</b> to a named approver.</p>
       </div>
     </div>
-    <div class="flow">
-      <div class="node"><div class="n">01 // READ</div><h4>Hindalco Systems</h4><p>Oracle EBS, CLM, portals, trade &amp; coal systems.</p></div><div class="arr">→</div>
-      <div class="node"><div class="n">02 // ISOLATE</div><h4>Governed Copy</h4><p>Agents never mutate live ERP directly.</p></div><div class="arr">→</div>
-      <div class="node"><div class="n">03 // COMPUTE</div><h4>Deterministic Proof</h4><p>Clause + evidence + exact math cited.</p></div><div class="arr">→</div>
-      <div class="node human"><div class="n" style="color:var(--turq)">04 // HUMAN GATE</div><h4>Named Executive</h4><p>1-click Approve, Edit, or Hold within DoA.</p></div><div class="arr">→</div>
-      <div class="node"><div class="n">05 // AUDIT</div><h4>Oracle &amp; Ledger</h4><p>Posts post-approval; immutable audit log.</p></div>
-    </div>
-    <div class="takeaway az">"Routine, data-intensive decisions can increasingly be handled by AI agents. Strategic trade-offs, complex supplier negotiations, and ethical judgments remain human-led." <span style="font:400 13px var(--fb);color:var(--text-muted);margin-left:8px">— Bain, Apr 2026</span></div>
+
+    <!-- Sleek SVG 5-Stage Governed Pipeline with Radiant Human Gate -->
+    <svg viewBox="0 0 1460 210" style="width:100%;height:210px;overflow:visible">
+      <line x1="120" y1="100" x2="1340" y2="100" stroke="rgba(0,210,180,.35)" stroke-width="3" stroke-dasharray="6 6"/>
+      <!-- Nodes -->
+      <g transform="translate(0,32)">
+        <rect width="235" height="136" rx="10" fill="#0D1117" stroke="rgba(255,255,255,.12)"/>
+        <text x="20" y="30" fill="#00A3FF" font-family="JetBrains Mono" font-size="10.5" font-weight="700">01 // READ</text>
+        <text x="20" y="60" fill="#FFFFFF" font-family="Google Sans" font-size="18" font-weight="700">Hindalco Systems</text>
+        <text x="20" y="88" fill="#94A3B8" font-family="Google Sans Text" font-size="13">Core ERP, CLM,</text>
+        <text x="20" y="108" fill="#94A3B8" font-family="Google Sans Text" font-size="13">portals &amp; trade docs</text>
+      </g>
+      <g transform="translate(295,32)">
+        <rect width="235" height="136" rx="10" fill="#0D1117" stroke="rgba(255,255,255,.12)"/>
+        <text x="20" y="30" fill="#00A3FF" font-family="JetBrains Mono" font-size="10.5" font-weight="700">02 // ISOLATE</text>
+        <text x="20" y="60" fill="#FFFFFF" font-family="Google Sans" font-size="18" font-weight="700">Governed Copy</text>
+        <text x="20" y="88" fill="#94A3B8" font-family="Google Sans Text" font-size="13">Zero direct mutation</text>
+        <text x="20" y="108" fill="#94A3B8" font-family="Google Sans Text" font-size="13">of live ERP tables</text>
+      </g>
+      <g transform="translate(590,32)">
+        <rect width="235" height="136" rx="10" fill="#0D1117" stroke="rgba(0,163,255,.4)"/>
+        <text x="20" y="30" fill="#00A3FF" font-family="JetBrains Mono" font-size="10.5" font-weight="700">03 // COMPUTE</text>
+        <text x="20" y="60" fill="#FFFFFF" font-family="Google Sans" font-size="18" font-weight="700">Exact Proof Pack</text>
+        <text x="20" y="88" fill="#94A3B8" font-family="Google Sans Text" font-size="13">Clause + PDF page +</text>
+        <text x="20" y="108" fill="#94A3B8" font-family="Google Sans Text" font-size="13">deterministic Python</text>
+      </g>
+      <!-- Radiant Human Gate -->
+      <g transform="translate(885,18)">
+        <rect width="280" height="164" rx="12" fill="#0D1117"/>
+        <rect width="280" height="164" rx="12" fill="rgba(0,210,180,.13)" stroke="#00D2B4" stroke-width="2.2"/>
+        <text x="22" y="34" fill="#00D2B4" font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="1.2">04 // HUMAN EXECUTIVE GATE</text>
+        <text x="22" y="68" fill="#FFFFFF" font-family="Google Sans" font-size="21" font-weight="800">Named Approver</text>
+        <text x="22" y="98" fill="#CBD5E1" font-family="Google Sans Text" font-size="13.5">1-click Approve, Edit, or Hold</text>
+        <text x="22" y="120" fill="#CBD5E1" font-family="Google Sans Text" font-size="13.5">strictly within Hindalco DoA</text>
+        <text x="22" y="146" fill="#00D2B4" font-family="JetBrains Mono" font-size="10.5" font-weight="700">100% HUMAN VETO</text>
+      </g>
+      <g transform="translate(1225,32)">
+        <rect width="235" height="136" rx="10" fill="#0D1117" stroke="rgba(255,255,255,.12)"/>
+        <text x="20" y="30" fill="#00D2B4" font-family="JetBrains Mono" font-size="10.5" font-weight="700">05 // AUDIT</text>
+        <text x="20" y="60" fill="#FFFFFF" font-family="Google Sans" font-size="18" font-weight="700">ERP &amp; Audit Ledger</text>
+        <text x="20" y="88" fill="#94A3B8" font-family="Google Sans Text" font-size="13">Posts post-approval;</text>
+        <text x="20" y="108" fill="#94A3B8" font-family="Google Sans Text" font-size="13">immutable audit hash</text>
+      </g>
+    </svg>
+
+    <div class="takeaway az">"Routine, data-intensive decisions can increasingly be handled by AI agents. Strategic trade-offs, complex supplier negotiations, and ethical judgments remain human-led." <span style="font:400 13px var(--fb);color:var(--muted);margin-left:8px;white-space:nowrap">— Bain, Apr 2026</span></div>
   </div>
-  <div class="foot"><span class="src">Contract-renewal benchmark (5–9%): McKinsey (2026) primary PDF. Quote: Bain &amp; Company (Apr 2026).</span><span class="pg">08 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Gives the CEO and CFO ironclad governance: agents aid strategic negotiations, execute rule-bound verification, and never bypass Hindalco's delegation of authority.</div>
+  <div class="foot"><span class="src">Contract-renewal benchmark (5–9%): <a href="https://mckinseytalksoperations.com/storage/page-images/Closing_the_gap_between_negotiated_and_realized_value_with_agentic_AI.pdf" target="_blank" rel="noopener">McKinsey (2026) primary PDF</a>. Quote: <a href="https://www.bain.com/insights/the-rise-of-autonomous-intelligent-procurement/" target="_blank" rel="noopener">Bain &amp; Company (Apr 2026)</a>.</span><span class="pg">07 / 11</span></div>
+  <div class="why"><b>Why this slide</b>Makes executive control visually unmistakable: the radiant Human Gate sits right before ERP posting.</div>
 </section>
 
 <!-- ═════════════ 09 · BEAT 6: FIVE PRIORITY AREAS & BUSINESS IMPACT ═════════════ -->
-<section class="slide" data-part="09 · Business Impact">
+<section class="slide" data-part="08 · Business Impact">
   <div class="top-row">
     <div class="kick"><i></i><span class="act">06</span> // HINDALCO PRIORITY AREAS &amp; BUSINESS IMPACT</div>
     <span class="chip both"><span class="dot"></span>EBITDA · CASH · CAPEX ROCE</span>
   </div>
   <h1>Five priority procurement areas for Hindalco — <em>quantified business impact</em></h1>
-  <p class="lede">Every range below is anchored to Hindalco's audited FY26 pools — <b>to be validated and replaced by Hindalco's own records in a 4–6 week proof.</b></p>
-  <div class="body" style="gap:11px">
+  <p class="lede">Anchored to Hindalco's audited FY26 pools — <b>every range validated on Hindalco's own records in a 4–6 week proof.</b></p>
+
+  <div class="body" style="justify-content:center;gap:12px">
     <div class="imp-row">
       <div><div class="name">1 · Novelis Scrap Spread &amp; Cost Desk</div><div class="sub">2,155 kt scrap · 58.1% group revenue · Oswego playbooks</div></div>
       <div class="imp-track"><div class="imp-fill" style="width:94%;background:var(--grad-sec)"></div></div>
       <div class="imp-val c-az">$350–400M target<span>Accelerates +21–24% Novelis EBITDA</span></div>
     </div>
     <div class="imp-row">
-      <div><div class="name">2 · India Contractor &amp; MRO Bill Integrity</div><div class="sub">40,765 contract workers · ₹15,694 cr cons. MRO/repairs/freight</div></div>
+      <div><div class="name">2 · India Contractor &amp; MRO Bill Integrity</div><div class="sub">40,765 workers · ₹15,694 cr cons. MRO/repairs/freight</div></div>
       <div class="imp-track"><div class="imp-fill" style="width:82%;background:var(--turq)"></div></div>
       <div class="imp-val">₹45–155 cr / yr<span>0.3–1.0% realised leakage + compliance</span></div>
     </div>
@@ -619,144 +976,170 @@
       <div class="imp-val c-pu">Capex RoCE Shield<span>Milestone &amp; variation-order control</span></div>
     </div>
     <div class="imp-row">
-      <div><div class="name">4 · Copper Concentrate Settlement</div><div class="sub">₹54,214 cr throughput (66% India spend) · 100–225d usance LCs</div></div>
+      <div><div class="name">4 · Copper Concentrate Settlement</div><div class="sub">₹54,214 cr imported ore (25.4% rev) · 100–225d LCs</div></div>
       <div class="imp-track"><div class="imp-fill" style="width:68%;background:var(--amber)"></div></div>
-      <div class="imp-val c-am">Cash &amp; Assay Accuracy<span>Guards ₹816 cr→+₹278 cr swing · zero TC/RC claim</span></div>
+      <div class="imp-val c-am">Cash &amp; Assay Proof<span>Guards ₹816 cr→+₹278 cr swing · zero TC/RC claim</span></div>
     </div>
     <div class="imp-row">
-      <div><div class="name">5 · Coal Desk → Captive MDO &amp; CBAM</div><div class="sub">~₹5,750 cr coal (30.7% e-auc.) · 24.9 MtCO₂e Scope 3 · 10 EU plants</div></div>
-      <div class="imp-track"><div class="imp-fill" style="width:54%;background:var(--cyan)"></div></div>
+      <div><div class="name">5 · Coal Desk → Captive MDO &amp; CBAM</div><div class="sub">~₹5,750 cr coal (30.7% e-auc.) · 24.9 MtCO₂e · 10 EU plants</div></div>
+      <div class="imp-track"><div class="imp-fill" style="width:56%;background:var(--cyan)"></div></div>
       <div class="imp-val c-cy">₹50–170 cr / yr<span>Cushions coal FY27–28 → pivots to captive MDO</span></div>
     </div>
-    <div class="takeaway">Disciplined sizing: zero savings claimed on TC/RC negotiation or alumina (net seller); every rupee audited through CFO value gates.</div>
+    <div class="takeaway">Zero savings overclaimed on TC/RC negotiation or alumina (net seller); every rupee audited through CFO value gates.</div>
   </div>
-  <div class="foot"><span class="src">Illustrative ranges derived from audited Hindalco FY26 pools (IAR &amp; Novelis 10-K) and conservative industry leakage benchmarks (0.3–1.0%). Full basis in Appendices A &amp; B.</span><span class="pg">09 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Gives the CEO an instant, scannable business-impact view in ₹ and $ across Hindalco's five real spend pools — ordered by group P&amp;L weight.</div>
+  <div class="foot"><span class="src">Illustrative ranges derived from audited Hindalco FY26 pools (IAR &amp; Novelis 10-K) and conservative leakage benchmarks (0.3–1.0%).</span><span class="pg">08 / 11</span></div>
+  <div class="why"><b>Why this slide</b>Crisp horizontal business-impact bars ordered by true P&amp;L weight — scannable in 5 seconds.</div>
 </section>
 
-<!-- ═════════════ 10 · BEAT 6: ONE CONCRETE PROOF (DEMO) ═════════════ -->
-<section class="slide" data-part="10 · One Proof">
+<!-- ═════════════ 10 · BEAT 6: INTERACTIVE EXECUTIVE APPROVAL COCKPIT (DEMO) ═════════════ -->
+<section class="slide" data-part="09 · One Proof">
   <div class="top-row">
     <div class="kick"><i></i><span class="act">06</span> // ONE CONCRETE PROOF — CONTRACTOR &amp; CAPEX BILL INTEGRITY</div>
-    <span class="chip hin"><span class="dot"></span>40,765 WORKERS · ₹52,000 CR CAPEX</span>
+    <span class="chip hin"><span class="dot"></span>INTERACTIVE · CLICK APPROVE TO TEST</span>
   </div>
   <h1>One proof agent in action: <em>verifying a monthly contractor bill before cash leaves</em></h1>
-  <p class="lede">No ERP overhaul. One agent reads raw measurement books, wage registers, and PF/ESI challans against the signed contract — and hands a <b>cited decision pack</b> to Hindalco's approver.</p>
+  <p class="lede">Reads measurement books, wage registers, and PF/ESI challans against the signed contract — handing Hindalco's approver <b>one cited decision pack</b>.</p>
+
   <div class="body">
-    <div class="cockpit" style="flex:1">
-      <!-- Simulated Executive Approval Cockpit -->
+    <div class="cockpit">
       <div class="mock">
         <div class="mock-hdr">
-          <div><div class="lab c-turq" style="margin:0">AGENT APPROVAL COCKPIT · PLANT MAINTENANCE / EPC BILL</div><div style="font:700 15px var(--fd);margin-top:2px">Invoice #INV-88412 · Monthly Mechanical AMC · ₹48.6 Lakh</div></div>
-          <span class="chip hin" style="padding:3px 9px"><span class="dot"></span>2 FLAGS · CLOCK OK</span>
+          <div><div class="lab c-turq" style="margin:0">AGENT APPROVAL COCKPIT · PLANT MAINTENANCE / EPC BILL</div><div style="font:700 16px var(--fd);margin-top:3px">Invoice #INV-88412 · Monthly Mechanical AMC · ₹48.6 Lakh</div></div>
+          <span class="chip hin" id="demo-badge" style="padding:3px 9px"><span class="dot"></span>2 FLAGS · CLOCK OK</span>
         </div>
         <div class="mock-row ok"><span><b>Measurement Book &amp; PO Match</b> — 142/142 service lines verified</span><span class="c-turq"><b>MATCHED</b></span></div>
         <div class="mock-row flag"><span><b>Clause 4.2 Rate Variance</b> — Billed ₹1,420/hr vs Contract ₹1,280/hr (310 hrs)</span><span class="c-am"><b>−₹4.34 L</b></span></div>
         <div class="mock-row flag"><span><b>Statutory Proof (Wage / PF / ESI)</b> — 12 of 148 workers missing PF challan</span><span class="c-am"><b>HOLD ₹2.10 L</b></span></div>
-        <div class="mock-row ok"><span><b>GST Input Credit &amp; Statutory Clocks</b> — GSTR-2B matched · Wage due 7th</span><span class="c-turq"><b>CLEAR</b></span></div>
-        <div style="font:600 12.5px var(--fm);color:var(--text-body);padding:4px 2px">RECOMMENDATION: Release ₹42.16 L now · Deduct ₹4.34 L · Hold ₹2.10 L pending PF challan</div>
+        <div class="mock-row ok"><span><b>GST Credit &amp; Statutory Clocks</b> — GSTR-2B matched · Wage due 7th</span><span class="c-turq"><b>CLEAR</b></span></div>
+        <div style="font:600 13px var(--fm);color:var(--body);padding:4px 2px">PROPOSAL: Release ₹42.16 L now · Deduct ₹4.34 L · Hold ₹2.10 L pending PF challan</div>
+        <div class="audit-toast" id="audit-toast">✓ POSTED TO HINDALCO ERP · BIGQUERY AUDIT HASH: sha256:9f4c...e82a · APPROVER LOGGED</div>
         <div class="mock-btns">
-          <div class="mbtn pri">Approve Split Release → Oracle</div>
-          <div class="mbtn">Edit / Override</div>
-          <div class="mbtn">Raise Vendor Dispute</div>
+          <button class="mbtn pri" id="btn-approve">Approve Split Release → ERP</button>
+          <button class="mbtn" id="btn-reset">Reset Demo</button>
         </div>
       </div>
-      <!-- Right: Why this proof + deterministic stack -->
-      <div class="grid" style="gap:14px">
-        <div class="card"><div class="lab c-turq">WHY START HERE (4–6 WEEK PROOF)</div><p><b>Fastest path to audited ₹ impact:</b> sits directly on records Hindalco already holds (contracts, bills, registers, challans), complements <b>Project FORCE</b>, and scales straight into ₹52,000 cr of EPC capex.</p></div>
-        <div class="card"><div class="lab c-az">DETERMINISTIC ENGINE (ZERO LLM MATH)</div><p>Gemini extracts scans &amp; tables; a <b>deterministic Python solver</b> computes exact rate variances, penalties, and statutory clocks — every figure links to the exact PDF page and contract clause.</p></div>
-        <div class="card"><div class="lab c-pu">MODULAR PROOF OPTIONS</div><p>The exact same 5-step architecture runs <b>Novelis Scrap Spread &amp; Disruption</b> or <b>Dahej Copper Cargo Settlement</b> next — build once, reuse everywhere.</p></div>
+
+      <div style="display:flex;flex-direction:column;justify-content:space-between;padding:6px 0 6px 24px;border-left:1px solid var(--border-sub)">
+        <div>
+          <div class="lab c-turq">WHY START HERE (4–6 WEEKS)</div>
+          <div style="font:700 19px var(--fd);margin-bottom:6px">Fastest path to audited ₹ impact</div>
+          <p style="margin:0;font-size:14.2px;line-height:1.5;color:var(--muted)">Runs on records Hindalco already holds, complements <b>Project FORCE</b>, and scales straight into <b>₹52,000 cr</b> of EPC capex.</p>
+        </div>
+        <div style="padding-top:16px;border-top:1px solid var(--border-sub)">
+          <div class="lab c-az">ZERO LLM ARITHMETIC</div>
+          <div style="font:700 19px var(--fd);margin-bottom:6px">Deterministic Python solver</div>
+          <p style="margin:0;font-size:14.2px;line-height:1.5;color:var(--muted)">Gemini reads scans &amp; tables; exact Python code computes rate variances, penalties, and statutory clocks — every rupee cites its PDF page.</p>
+        </div>
+        <div style="padding-top:16px;border-top:1px solid var(--border-sub)">
+          <div class="lab c-pu">REUSABLE BLUEPRINT</div>
+          <div style="font:700 19px var(--fd);margin-bottom:6px">Build once, reuse everywhere</div>
+          <p style="margin:0;font-size:14.2px;line-height:1.5;color:var(--muted)">The exact same 5-step architecture runs <b>Novelis Scrap Spreads</b> or <b>Dahej Copper Settlement</b> next.</p>
+        </div>
       </div>
     </div>
-    <div class="flow">
-      <div class="node"><div class="n">01 // INGEST</div><h4>Read Raw Scans</h4></div><div class="arr">→</div>
-      <div class="node"><div class="n">02 // CLAUSE</div><h4>Match CLM Terms</h4></div><div class="arr">→</div>
-      <div class="node"><div class="n">03 // SOLVER</div><h4>Exact Math &amp; Clocks</h4></div><div class="arr">→</div>
-      <div class="node human"><div class="n" style="color:var(--turq)">04 // APPROVE</div><h4>Executive Sign-Off</h4></div><div class="arr">→</div>
-      <div class="node"><div class="n">05 // POST</div><h4>Oracle &amp; Audit Log</h4></div>
-    </div>
   </div>
-  <div class="foot"><span class="src">Illustrative invoice figures shown for executive walkthrough. Proof runs on 6 months of actual Hindalco records before any live Oracle connection.</span><span class="pg">10 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Makes the entire concept visceral on one real Hindalco workflow — showing the exact executive approval cockpit before zooming out to the enterprise matrix.</div>
+  <div class="foot"><span class="src">Illustrative invoice figures for live executive walkthrough. Proof runs on 6 months of actual Hindalco records before live ERP integration.</span><span class="pg">09 / 11</span></div>
+  <div class="why"><b>Why this slide</b>Tactile, interactive executive proof — clicking Approve shows the exact ERP post &amp; cryptographic audit trail in real time.</div>
 </section>
 
 <!-- ═════════════ 11 · BEAT 7: INTERACTIVE PERSONA × WORKFLOW MATRIX (LENS 1) ═════════════ -->
-<section class="slide" data-part="11 · Procurement Mesh">
+<section class="slide" data-part="10 · Procurement Mesh">
   <div class="top-row">
     <div class="kick"><i></i><span class="act">07</span> // LENS 1 — ONE AGENT → ENTERPRISE PROCUREMENT MESH</div>
     <span class="chip hin"><span class="dot"></span>INTERACTIVE · CLICK ANY CELL</span>
   </div>
   <h1>That was <em>one agent</em>. Across procurement, 8 personas &amp; 6 workflows share one foundation.</h1>
-  <p class="lede">The glowing cell (<b class="c-turq">C4</b>) is our Slide 10 proof agent. Every other cell runs on the same Google Cloud plane over Oracle EBS — <b>build once, scale across India &amp; Novelis.</b></p>
+  <p class="lede">The glowing cell (<b class="c-turq">★ C4</b>) is our Slide 09 proof agent. Every other cell runs on the same Google Cloud platform above your existing ERP.</p>
+
   <div class="body">
     <div class="mx-wrap">
       <div class="mx-grid" id="mx">
-        <div class="mx-hdr" style="text-align:left;padding-left:9px">PERSONA \ WORKFLOW</div>
+        <div class="mx-hdr" style="text-align:left;padding-left:10px">PERSONA \ WORKFLOW</div>
         <div class="mx-hdr">1 · Market</div><div class="mx-hdr">2 · RFx/Bid</div><div class="mx-hdr">3 · Contract</div>
         <div class="mx-hdr">4 · Bill/Settle</div><div class="mx-hdr">5 · Clocks/ESG</div><div class="mx-hdr">6 · Audit/Value</div>
       </div>
       <div class="hud" id="hud">
-        <div class="coord" id="h-coord">C4 · PROOF AGENT (SLIDE 10)</div>
+        <div class="coord" id="h-coord">C4 · PROOF AGENT (SLIDE 09)</div>
         <h3 id="h-title">Plant Contracts · Contractor Bill Integrity</h3>
         <p id="h-desc">Verifies monthly maintenance &amp; site bills against measurement books, contract rates, wage registers, and PF/ESI challans across 40,765 contract workers.</p>
-        <div class="box"><b>HUMAN GATE &amp; SYSTEM</b><span id="h-gate">Engineer-in-Charge approves split release → posts to Oracle EBS "Ekaayan" &amp; Project FORCE.</span></div>
-        <div class="box" style="border-left-color:var(--turq)"><b style="color:var(--turq)">BUSINESS IMPACT LEVER</b><span id="h-val">0.3–1.0% realised leakage recovery on ₹15,694 cr cons. MRO/services + statutory risk elimination.</span></div>
+        <div class="box"><b>HUMAN GATE &amp; SYSTEM</b><span id="h-gate">Engineer-in-Charge approves split release → posts to Hindalco ERP &amp; Project FORCE.</span></div>
+        <div class="box" style="border-left-color:var(--turq)"><b style="color:var(--turq)">BUSINESS IMPACT LEVER</b><span id="h-val">₹45–155 cr/yr (0.3–1.0% leakage on ₹15,694 cr cons. MRO/services) + statutory risk elimination.</span></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span class="src">Legend: Glowing Turquoise = Proof Agent (Slide 10) · Azure = High-fit execution agents · Purple = Executive negotiation/strategy aid. Click any highlighted cell to inspect.</span><span class="pg">11 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Delivers the O&amp;G-style enterprise zoom-out: shows leadership visually that one proof agent is just 1 cell inside a 48-touchpoint procurement chessboard.</div>
+  <div class="foot"><span class="src">Legend: Glowing Turquoise = Proof Agent (Slide 09) · Azure = Execution agents · Purple = Strategic negotiation aid. Click any highlighted cell.</span><span class="pg">10 / 11</span></div>
+  <div class="why"><b>Why this slide</b>The O&amp;G-style enterprise zoom-out: shows visually how one proof agent sits inside a full 48-touchpoint procurement chessboard.</div>
 </section>
 
-<!-- ═════════════ 12 · BEAT 7: 2ND LENS — OT + IT MINING ENTERPRISE & ASK ═════════════ -->
-<section class="slide" data-part="12 · Enterprise Scale">
+<!-- ═════════════ 12 · BEAT 7: PLANT OT ↔ COMMERCIAL IT CONVERGENCE SVG + ASK ═════════════ -->
+<section class="slide" data-part="11 · Enterprise Scale">
   <div class="top-row">
     <div class="kick"><i></i><span class="act">07</span> // LENS 2 — MINING &amp; METALS ENTERPRISE CONVERGENCE</div>
-    <span class="chip hin"><span class="dot"></span>OT (AVEVA) ↔ IT (ORACLE) · Q1 2027 PROOF</span>
+    <span class="chip hin"><span class="dot"></span>PLANT OT ↔ COMMERCIAL IT · Q1 2027</span>
   </div>
-  <h1>Chapter 2: bridging <em>AVEVA plant AI</em> and <em>Oracle procurement</em> across Hindalco</h1>
-  <p class="lede">Hindalco already runs &gt;50 AI models on its plants. Connecting plant telemetry to procurement agents turns predictive signals directly into automated spares, coal, and maintenance execution.</p>
-  <div class="body">
-    <div class="grid g3" style="gap:16px">
-      <div class="card" style="border-top:3px solid var(--azure)">
-        <div class="lab c-az">PLANT FLOOR (OT) · ALREADY LIVE</div>
-        <h3>AVEVA Connected Plant</h3>
-        <ul class="clean">
-          <li><b>17 mines, refineries &amp; smelters</b> + 29 Novelis sites</li>
-          <li><b>&gt;500 critical assets</b> on APM reliability models</li>
-          <li>Project Abhyudaya (<b>+31k tpa</b> alumina), Dahej Blend Advisor &amp; Coal Tracking</li>
-        </ul>
-      </div>
-      <div class="card" style="border:1.5px solid var(--turq);background:linear-gradient(180deg,var(--tint-turq),var(--bg-glass))">
-        <div class="lab c-turq">SHARED AGENT PLANE · GOOGLE CLOUD</div>
-        <h3>One governed foundation</h3>
-        <ul class="clean">
-          <li><b>Event-driven bridge:</b> asset health alert → spares ROP check → approved PO</li>
-          <li><b>Unified governance:</b> identity, DoA limits, deterministic solvers &amp; audit ledger</li>
-          <li><b>Runs alongside</b> your procurement transformation programme</li>
-        </ul>
-      </div>
-      <div class="card" style="border-top:3px solid var(--lav)">
-        <div class="lab c-pu">COMMERCIAL &amp; FINANCE (IT)</div>
-        <h3>Oracle EBS "Ekaayan"</h3>
-        <ul class="clean">
-          <li><b>Chapter 1:</b> Contractor bills, capex claims, copper settlement &amp; Novelis scrap</li>
-          <li><b>Chapter 2:</b> Automated MRO replenishment &amp; captive-mine MDO execution</li>
-          <li><b>Zero ERP rip-and-replace</b></li>
-        </ul>
-      </div>
-    </div>
-    <div class="card" style="border-left:4px solid var(--turq);background:var(--bg-glass-hi);padding:18px 24px">
-      <div class="grid" style="grid-template-columns:1.2fr 1fr 1fr 1fr;gap:18px;align-items:center">
-        <div><div class="lab c-turq" style="margin-bottom:4px">THE BOARDROOM ASK · Q1 2027</div><h3 style="margin:0;font-size:21px">Start with a 4–6 week proof</h3></div>
+  <h1>Chapter 2: bridging <em>plant-floor AI</em> and <em>procurement execution</em> across Hindalco</h1>
+  <p class="lede">Connecting plant-floor telemetry directly to Google Cloud procurement agents turns predictive signals into automated spares, coal, and maintenance execution.</p>
+
+  <div class="body" style="justify-content:space-between">
+    <!-- Custom OT ↔ IT Convergence Architecture SVG -->
+    <svg viewBox="0 0 1460 320" style="width:100%;height:auto;overflow:visible">
+      <defs>
+        <linearGradient id="gConv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00A3FF"/><stop offset="50%" stop-color="#00D2B4"/><stop offset="100%" stop-color="#C084FC"/></linearGradient>
+      </defs>
+      <!-- Left: Plant OT -->
+      <rect x="0" y="18" width="430" height="284" rx="14" fill="#0D1117" stroke="rgba(0,163,255,.42)" stroke-width="1.5"/>
+      <text x="26" y="52" fill="#00A3FF" font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="1.4">PLANT FLOOR (OT) · ALREADY LIVE</text>
+      <text x="26" y="84" fill="#FFFFFF" font-family="Google Sans" font-size="24" font-weight="800">Connected Plant Operations</text>
+      <line x1="26" y1="102" x2="404" y2="102" stroke="rgba(255,255,255,.08)"/>
+      <text x="26" y="138" fill="#FFFFFF" font-family="Google Sans" font-size="16" font-weight="700">17 mines · refineries · smelters · 29 Novelis sites</text>
+      <text x="26" y="176" fill="#CBD5E1" font-family="Google Sans Text" font-size="14.5">• <tspan fill="#FFFFFF" font-weight="600">&gt;500 critical assets</tspan> on APM reliability models</text>
+      <text x="26" y="206" fill="#CBD5E1" font-family="Google Sans Text" font-size="14.5">• Project Abhyudaya (<tspan fill="#00D2B4" font-weight="700">+31,000 tpa</tspan> alumina)</text>
+      <text x="26" y="236" fill="#CBD5E1" font-family="Google Sans Text" font-size="14.5">• Dahej Blend Advisor &amp; Coal Tracking System</text>
+      <text x="26" y="276" fill="#00A3FF" font-family="JetBrains Mono" font-size="11" font-weight="700">SIGNAL: ASSET HEALTH · BLEND · COAL STOCK</text>
+
+      <!-- Connectors Left → Centre → Right -->
+      <path d="M430,160 L515,160" stroke="url(#gConv)" stroke-width="4"/>
+      <polygon points="512,152 528,160 512,168" fill="#00D2B4"/>
+      <path d="M945,160 L1015,160" stroke="url(#gConv)" stroke-width="4"/>
+      <polygon points="1012,152 1028,160 1012,168" fill="#C084FC"/>
+
+      <!-- Centre: Google Cloud Sovereign Agent Plane -->
+      <rect x="530" y="6" width="415" height="308" rx="16" fill="rgba(0,210,180,.09)" stroke="#00D2B4" stroke-width="2"/>
+      <text x="738" y="42" text-anchor="middle" fill="#00D2B4" font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="1.5">GOOGLE CLOUD SOVEREIGN AGENT PLANE</text>
+      <text x="738" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Google Sans" font-size="24" font-weight="800">Event-Driven OT ↔ IT Bridge</text>
+      <line x1="560" y1="96" x2="916" y2="96" stroke="rgba(0,210,180,.28)"/>
+      <rect x="560" y="114" width="356" height="44" rx="7" fill="#0D1117" stroke="rgba(0,210,180,.35)"/>
+      <text x="738" y="141" text-anchor="middle" fill="#FFFFFF" font-family="Google Sans" font-size="14.5" font-weight="600">APM Alert → Spares ROP → Approved PO</text>
+      <rect x="560" y="170" width="356" height="44" rx="7" fill="#0D1117" stroke="rgba(0,163,255,.35)"/>
+      <text x="738" y="197" text-anchor="middle" fill="#FFFFFF" font-family="Google Sans" font-size="14.5" font-weight="600">Unified Identity · DoA Gates · Audit Ledger</text>
+      <rect x="560" y="226" width="356" height="44" rx="7" fill="#0D1117" stroke="rgba(192,132,252,.35)"/>
+      <text x="738" y="253" text-anchor="middle" fill="#FFFFFF" font-family="Google Sans" font-size="14.5" font-weight="600">Runs Alongside Procurement Transformation</text>
+      <text x="738" y="296" text-anchor="middle" fill="#00D2B4" font-family="JetBrains Mono" font-size="10.5" font-weight="700">BUILD ONCE · SCALE ACROSS EVERY SITE</text>
+
+      <!-- Right: Commercial IT -->
+      <rect x="1030" y="18" width="430" height="284" rx="14" fill="#0D1117" stroke="rgba(192,132,252,.42)" stroke-width="1.5"/>
+      <text x="1056" y="52" fill="#C084FC" font-family="JetBrains Mono" font-size="11" font-weight="700" letter-spacing="1.4">COMMERCIAL &amp; FINANCE (IT)</text>
+      <text x="1056" y="84" fill="#FFFFFF" font-family="Google Sans" font-size="24" font-weight="800">Core ERP &amp; Finance Stack</text>
+      <line x1="1056" y1="102" x2="1434" y2="102" stroke="rgba(255,255,255,.08)"/>
+      <text x="1056" y="138" fill="#FFFFFF" font-family="Google Sans" font-size="16" font-weight="700">Zero ERP Rip-and-Replace</text>
+      <text x="1056" y="176" fill="#CBD5E1" font-family="Google Sans Text" font-size="14.5">• <tspan fill="#FFFFFF" font-weight="600">Ch. 1:</tspan> Contractor bills, capex, copper, scrap</text>
+      <text x="1056" y="206" fill="#CBD5E1" font-family="Google Sans Text" font-size="14.5">• <tspan fill="#FFFFFF" font-weight="600">Ch. 2:</tspan> Automated MRO &amp; captive-mine MDO</text>
+      <text x="1056" y="236" fill="#CBD5E1" font-family="Google Sans Text" font-size="14.5">• CFO value gates &amp; Project FORCE AP</text>
+      <text x="1056" y="276" fill="#C084FC" font-family="JetBrains Mono" font-size="11" font-weight="700">ACTION: VERIFIED PO · PAYMENT · CLAIM</text>
+    </svg>
+
+    <!-- Boardroom Mandate Bar -->
+    <div class="card" style="border-left:4px solid var(--turq);background:var(--bg-glass-hi);padding:18px 26px">
+      <div class="grid" style="grid-template-columns:1.15fr 1fr 1fr 1fr;gap:20px;align-items:center">
+        <div><div class="lab c-turq" style="margin-bottom:4px">THE BOARDROOM ASK · Q1 2027</div><h3 style="margin:0;font-size:22px">4–6 Week Proof of Value</h3></div>
         <div><div class="lab">01 · SPONSOR</div><p>Align with <b>Hemant Sikka</b> (Deputy MD, 4 Jan), <b>Abhishek Mohla</b> (CPO) &amp; <b>Poorav Sheth</b> (CDIO).</p></div>
-        <div><div class="lab">02 · SCOPE</div><p>Pick <b>1 workflow</b> (e.g. Contractor/Capex Bills) on <b>6 months of existing records</b>.</p></div>
-        <div><div class="lab">03 · VALUE GATE</div><p>CFO-validated <b>₹ impact &amp; accuracy</b> before connecting live to Oracle EBS.</p></div>
+        <div><div class="lab">02 · SCOPE</div><p>Pick <b>1 workflow</b> on <b>6 months of existing Hindalco records</b> — zero live ERP risk.</p></div>
+        <div><div class="lab">03 · VALUE GATE</div><p>CFO-validated <b>₹ impact &amp; accuracy</b> before connecting live to your core ERP.</p></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span class="src">Hindalco operational AI &amp; leadership facts from FY26 Integrated Annual Report &amp; Reg. 30 filing (23 Nov 2026).</span><span class="pg">12 / 14</span></div>
-  <div class="why"><b>Why this slide</b>Completes the second lens (Mining &amp; Metals enterprise OT+IT convergence) and ends with a crisp, low-risk, executive 4–6 week proof ask.</div>
+  <div class="foot"><span class="src">Hindalco operational AI &amp; leadership facts from <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">FY26 Integrated Annual Report</a> &amp; Reg. 30 filing (23 Nov 2026).</span><span class="pg">11 / 11</span></div>
+  <div class="why"><b>Why this slide</b>Unifies both lenses (Mining OT + Procurement IT) in one architectural diagram and closes with a sharp, low-risk boardroom ask.</div>
 </section>
 
 <!-- ═════════════ A1 · APPENDIX A: AUDITED INDUSTRY SOURCES ═════════════ -->
@@ -769,19 +1152,20 @@
   <div class="body" style="margin-top:4px">
     <table class="t">
       <tr><th style="width:26%">Metric / Benchmark</th><th style="width:24%">Audited Figure</th><th>Primary Source &amp; Filing</th></tr>
-      <tr><td><b>Global copper demand (2050)</b></td><td><b>&gt;50 Mtpa</b>; data-centre Cu <b>~6×</b> (~3 Mtpa)</td><td>BHP Group Limited, FY26 Form 20-F (2026)</td></tr>
+      <tr><td><b>Global copper demand (2005–25 &amp; 2050)</b></td><td><b>16.6→28.2 Mt</b> (+70%, 2005–25p; <b>5.0 Mt</b> mine gap); <b>&gt;50 Mtpa</b> (2050)</td><td><a href="https://icsg.org/copper-factbook/" target="_blank" rel="noopener">ICSG <i>World Copper Factbook 2026</i> (p.63) ↗</a>; BHP Group FY26 Form 20-F</td></tr>
+      <tr><td><b>Copper ore grade decline</b></td><td><b>0.38%→0.31%</b> (2021–25, −18%); Escondida <b>1.02%→~0.70%</b> (−31%)</td><td><a href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener">Freeport-McMoRan FY25 10-K &amp; BHP FY26 20-F (SEC EDGAR) ↗</a></td></tr>
       <tr><td><b>Clean-tech copper intensity</b></td><td><b>4–5×</b> wind/solar · up to <b>4×</b> EVs</td><td>Freeport-McMoRan Inc., FY25 Form 10-K (2026)</td></tr>
-      <tr><td><b>India urban infra &amp; carbon gap</b></td><td><b>~70%</b> of 2047 infra unbuilt; <b>20–21 vs 15 tCO₂/t</b></td><td>NITI Aayog, <i>Roadmap for Aluminium Sector Decarbonisation</i> (Jan 2026)</td></tr>
+      <tr><td><b>India urban infra &amp; carbon gap</b></td><td><b>~70%</b> of 2047 infra unbuilt; <b>20–21 vs 15 tCO₂/t</b></td><td><a href="https://www.niti.gov.in/sites/default/files/2026-01/Roadmap_for_Aluminium_Sector_Decarbonisation.pdf" target="_blank" rel="noopener">NITI Aayog, <i>Roadmap for Aluminium Sector Decarbonisation</i> (Jan 2026) ↗</a></td></tr>
       <tr><td><b>Escondida copper feed grade</b></td><td><b>1.02%</b> (FY25) → <b>0.90%</b> (FY26) → <b>~0.70%</b> (FY27E)</td><td>BHP Group Limited, FY26 Form 20-F (−31% over two years)</td></tr>
       <tr><td><b>Brownfield copper capex</b></td><td><b>~$3.5B</b> capex · <b>$4.00/lb</b> incentive price</td><td>Freeport-McMoRan Inc., FY25 Form 10-K (Bagdad expansion)</td></tr>
       <tr><td><b>EU CBAM &amp; COGS structure</b></td><td>CBAM live <b>1 Jan 2026</b> · COGS <b>83.1%</b> of rev (SG&amp;A 2.3%)</td><td>Alcoa Corporation, FY25 Form 10-K (2026)</td></tr>
-      <tr><td><b>Post-signature contract leakage</b></td><td><b>1–3%</b> identified · <b>~1%</b> realised (&gt;99% acc.)</td><td>McKinsey &amp; Company, <i>Closing the gap with agentic AI</i> (2026 PDF)</td></tr>
-      <tr><td><b>Contract-renewal benchmarking</b></td><td><b>5–9%</b> of spend at renegotiation</td><td>McKinsey &amp; Company, <i>Closing the gap with agentic AI</i> (2026 PDF)</td></tr>
-      <tr><td><b>Human-led strategic boundary</b></td><td>Strategic trade-offs &amp; negotiations remain human-led</td><td>Bain &amp; Company, <i>The rise of autonomous, intelligent procurement</i> (Apr 2026)</td></tr>
+      <tr><td><b>Post-signature contract leakage</b></td><td><b>1–3%</b> identified · <b>~1%</b> realised (&gt;99% acc.)</td><td><a href="https://mckinseytalksoperations.com/storage/page-images/Closing_the_gap_between_negotiated_and_realized_value_with_agentic_AI.pdf" target="_blank" rel="noopener">McKinsey &amp; Company, <i>Closing the gap with agentic AI</i> (2026 PDF) ↗</a></td></tr>
+      <tr><td><b>Contract-renewal benchmarking</b></td><td><b>5–9%</b> of spend at renegotiation</td><td><a href="https://mckinseytalksoperations.com/storage/page-images/Closing_the_gap_between_negotiated_and_realized_value_with_agentic_AI.pdf" target="_blank" rel="noopener">McKinsey &amp; Company, <i>Closing the gap with agentic AI</i> (2026 PDF) ↗</a></td></tr>
+      <tr><td><b>Human-led strategic boundary</b></td><td>Strategic trade-offs &amp; negotiations remain human-led</td><td><a href="https://www.bain.com/insights/the-rise-of-autonomous-intelligent-procurement/" target="_blank" rel="noopener">Bain &amp; Company, <i>The rise of autonomous, intelligent procurement</i> (Apr 2026) ↗</a></td></tr>
       <tr><td><b>Metals agentic outcomes</b></td><td><b>300+</b> agents (9 mo.) · <b>&gt;90%</b> faster · <b>8.7×</b> ROI · <b>10k+</b> invoices</td><td>Published 2025–26 primary releases (Google Cloud, global metals sector)</td></tr>
     </table>
   </div>
-  <div class="foot"><span class="src">Every industry figure in Slides 01–12 traces directly to the primary documents listed above.</span><span class="pg">A1 / 14</span></div>
+  <div class="foot"><span class="src">Every industry figure in Slides 01–11 traces directly to the primary documents listed above.</span><span class="pg">A1 · APPENDIX A</span></div>
   <div class="why"><b>Why this slide</b>Provides clean, board-grade primary citations for every industry figure without cluttering the story slides.</div>
 </section>
 
@@ -795,20 +1179,211 @@
   <div class="body" style="margin-top:4px">
     <table class="t">
       <tr><th style="width:28%">Metric</th><th style="width:28%">Audited Figure (FY26 / Q2 FY27)</th><th>Primary Filing</th></tr>
-      <tr><td><b>Consolidated revenue / EBITDA</b></td><td><b>₹2,74,944 cr</b> / <b>₹38,097 cr</b> (1% cost = +6.2% EBITDA)</td><td>Hindalco FY26 IAR &amp; Q4 FY26 Presentation</td></tr>
-      <tr><td><b>Segment EBITDA split</b></td><td>India Al Up. <b>₹18,884 cr (51%)</b> · Novelis <b>₹14,546 cr (39%)</b> · Cu <b>8%</b></td><td>Hindalco Q4 FY26 Earnings Presentation</td></tr>
-      <tr><td><b>Novelis sales &amp; end-markets</b></td><td><b>$18,434M</b> (58.1% rev): <b>54.5%</b> Bev Can · <b>21.5%</b> Spec · <b>20.1%</b> Auto · <b>4.0%</b> Aero</td><td>Novelis FY26 Form 10-K, Note 21 (Ball Corp = 18%)</td></tr>
-      <tr><td><b>Novelis scrap &amp; cost programme</b></td><td><b>2,155 kt</b> scrap (61% rec.) · EBITDA/t <b>$462→$553</b> · <b>$350–400M</b> cut</td><td>Novelis FY26 10-K &amp; Hindalco Q2 FY27 Presentation</td></tr>
-      <tr><td><b>Novelis Oswego impact</b></td><td><b>~$1.4B</b> cumulative cash (~$600M net); <b>₹5,134 cr</b> H1 FY27 excess</td><td>Novelis Q2 FY27 Form 10-Q &amp; Q1 FY27 Call</td></tr>
+      <tr><td><b>Consolidated revenue / EBITDA</b></td><td><b>₹2,74,944 cr</b> / <b>₹38,097 cr</b> (1% cost = +6.2% EBITDA)</td><td><a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 IAR ↗</a> &amp; <a href="https://www.hindalco.com/Upload/PDF/earnings-presentation-q4fy26.pdf" target="_blank" rel="noopener">Q4 FY26 Presentation ↗</a></td></tr>
+      <tr><td><b>Consolidated bought-in base</b></td><td><b>₹2,35,198 cr (85.5%)</b>: Materials ₹1,89,642 · Srv/MRO ₹31,934 · Power ₹13,622</td><td><a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco FY26 IAR Consolidated P&amp;L (pp. 664–667) ↗</a></td></tr>
+      <tr><td><b>Segment EBITDA split</b></td><td>India Al Up. <b>₹18,884 cr (51%)</b> · Novelis <b>₹14,546 cr (39%)</b> · Cu <b>8%</b></td><td><a href="https://www.hindalco.com/Upload/PDF/earnings-presentation-q4fy26.pdf" target="_blank" rel="noopener">Hindalco Q4 FY26 Earnings Presentation ↗</a></td></tr>
+      <tr><td><b>Novelis sales &amp; end-markets</b></td><td><b>$18,434M</b> (58.1% rev): <b>54.5%</b> Bev Can · <b>21.5%</b> Spec · <b>20.1%</b> Auto · <b>4.0%</b> Aero</td><td><a href="https://www.sec.gov/Archives/edgar/data/1304280/000130428026000019/nvl-20260331.htm" target="_blank" rel="noopener">Novelis FY26 Form 10-K, Note 21 (Ball Corp = 18%) ↗</a></td></tr>
+      <tr><td><b>Novelis scrap &amp; cost programme</b></td><td><b>2,155 kt</b> scrap (61% rec.) · EBITDA/t <b>$462→$553</b> · <b>$350–400M</b> cut</td><td><a href="https://www.sec.gov/Archives/edgar/data/1304280/000130428026000019/nvl-20260331.htm" target="_blank" rel="noopener">Novelis FY26 10-K ↗</a> &amp; <a href="https://www.hindalco.com/Upload/PDF/hindalco-investor-presentation-q2fy27.pdf" target="_blank" rel="noopener">Hindalco Q2 FY27 Pres. ↗</a></td></tr>
+      <tr><td><b>Novelis Oswego impact</b></td><td><b>~$1.4B</b> cumulative cash (~$600M net); <b>₹5,134 cr</b> H1 FY27 excess</td><td><a href="https://www.sec.gov/Archives/edgar/data/1304280/000130428026000042/nvl-20260930.htm" target="_blank" rel="noopener">Novelis Q2 FY27 Form 10-Q ↗</a> &amp; <a href="https://www.hindalco.com/Upload/PDF/hindalco-earnings-concall-transcript-q1fy27.pdf" target="_blank" rel="noopener">Q1 FY27 Call ↗</a></td></tr>
       <tr><td><b>Hindalco India procurement</b></td><td><b>₹82,091 cr</b> (Copper conc. <b>₹54,214 cr = 66%</b>; 45% via 27 traders)</td><td>Hindalco FY26 IAR (pp. 266–268 &amp; Note 19)</td></tr>
       <tr><td><b>Copper settlement &amp; TC/RC</b></td><td>2026 TC/RC <b>0 ¢/lb</b> · Realignment <b>−₹816 cr→+₹278 cr</b> · LCs <b>100–225d</b></td><td>Hindalco FY26 IAR Notes 12 &amp; 19; Q4 FY26 Call</td></tr>
       <tr><td><b>India alumina, mines &amp; coal</b></td><td><b>17 mines</b> · <b>3,784 kt</b> alumina (net seller) · Coal <b>30.7% e-auction</b> (~₹5,750 cr)</td><td>Hindalco FY26 IAR &amp; Q4 FY26 Earnings Call</td></tr>
-      <tr><td><b>Capex, workforce &amp; MRO</b></td><td><b>~₹52,000 cr</b> India + <b>$5B</b> Bay Minette · <b>40,765</b> contract workers · <b>₹15,694 cr</b> MRO/repairs/freight</td><td>Hindalco Q2 FY27 Pres., FY26 BRSR &amp; Notes 19–24</td></tr>
-      <tr><td><b>Digital OT/IT &amp; leadership</b></td><td><b>AVEVA</b> (&gt;50 AI models, +31k tpa) · <b>Oracle EBS</b> · <b>Hemant Sikka</b> (Deputy MD, 4 Jan 2027)</td><td>Hindalco FY26 IAR (pp. 85–88, 109) &amp; Reg. 30 Filing (23 Nov 2026)</td></tr>
+      <tr><td><b>Capex, workforce &amp; digital</b></td><td><b>~₹52k cr</b> India + <b>$5B</b> Bay Minette · <b>40,765</b> contract workers · Connected Plant AI &amp; Core ERP</td><td>Hindalco Q2 FY27 Pres., FY26 IAR &amp; Reg. 30 (23 Nov 2026)</td></tr>
+      <tr><td><b>DCF equity value (1% gain)</b></td><td><b>₹17.6k–25.2k cr</b> (+8.6–12.3% stock); 0.3–0.5% = <b>₹7.6k–12.6k cr</b> (+3.7–6.1%)</td><td>Derived: ΔFCF ₹1,764 cr (25% tax, 0 capex) ÷ (10–11% WACC − 2–3% g); Net Debt ₹80,435 cr (Q2 FY27); Dec 2026 mcap ref. ~₹2.05L cr</td></tr>
     </table>
   </div>
-  <div class="foot"><span class="src">Prepared exclusively from Hindalco Industries Limited and Novelis Inc. public regulatory filings (FY26–Q2 FY27).</span><span class="pg">A2 / 14</span></div>
+  <div class="foot"><span class="src">Prepared exclusively from Hindalco Industries Limited and Novelis Inc. public regulatory filings (FY26–Q2 FY27).</span><span class="pg">A2 · APPENDIX B</span></div>
   <div class="why"><b>Why this slide</b>Provides a clean, board-ready financial reference sheet with zero internal account-team notes.</div>
+</section>
+
+<!-- ═════════════ A3 · APPENDIX C: PROVEN PRODUCTION OUTCOMES IN METALS ═════════════ -->
+<section class="slide" data-part="Appendix C · Proof">
+  <div class="top-row">
+    <div class="kick"><i></i>APPENDIX C // PROVEN OUTCOMES IN METALS PROCUREMENT</div>
+    <span class="chip ind">LIVE PRODUCTION RESULTS</span>
+  </div>
+  <h1>Production AI agents are already delivering <em>measurable outcomes</em> in metals</h1>
+  <p class="lede">Across steel, coal, aluminium, and copper, the fastest production returns are landing in <b>invoices, contracts, sourcing, and supply workflows</b>.</p>
+
+  <div class="body" style="justify-content:center">
+    <div class="grid g4" style="padding:36px 0;border-top:1px solid var(--border-sub);border-bottom:1px solid var(--border-sub)">
+      <div class="float-kpi">
+        <div class="rule"></div>
+        <div class="lab c-turq">STEEL · GOOGLE CLOUD</div>
+        <div class="mega c-turq">300+</div>
+        <h3>Agents live in 9 months</h3>
+        <p>Invoice processing, GST classification, contract analysis &amp; market intelligence on Google Cloud ADK.</p>
+      </div>
+      <div class="float-kpi">
+        <div class="rule"></div>
+        <div class="lab c-turq">COAL MINING · GOOGLE CLOUD</div>
+        <div class="mega c-turq">&gt;90%</div>
+        <h3>Faster decisions</h3>
+        <p>Multi-agent layer unifying 50+ systems across pit-to-port &amp; coal chain for <b>4,000+ users</b>.</p>
+      </div>
+      <div class="float-kpi">
+        <div class="rule az"></div>
+        <div class="lab c-az">GLOBAL ALUMINIUM</div>
+        <div class="mega c-az">8.7×</div>
+        <h3>Year-one sourcing ROI</h3>
+        <p>Autonomous sourcing across <b>27 global sites</b> and 3,000+ events (&gt;10% identified savings).</p>
+      </div>
+      <div class="float-kpi">
+        <div class="rule pu"></div>
+        <div class="lab c-pu">COPPER &amp; DIVERSIFIED</div>
+        <div class="mega c-pu">10k+</div>
+        <h3>Invoices &amp; supply tenders</h3>
+        <p>Live supply agents on tenders, contractor payment statements &amp; freight-invoice cross-checks.</p>
+      </div>
+    </div>
+    <div class="takeaway">Agentic AI in metals is no longer a lab experiment — it is live in production, starting where high-volume commercial cash moves.</div>
+  </div>
+  <div class="foot"><span class="src">Published 2025–26 primary industry releases (source citations in Appendix A).</span><span class="pg">A3 · APPENDIX C</span></div>
+  <div class="why"><b>Why this slide</b>Held in Appendix C to keep the main CEO flow focused on Hindalco without inviting Q&amp;A tangents on external case studies.</div>
+</section>
+
+<!-- ═════════════ A4 · APPENDIX D: INTERNAL PREP & DEEP-DIVE PAIN POINTS → AGENTS EXPLORER ═════════════ -->
+<section class="slide" data-part="Appendix D · Internal Prep">
+  <div class="top-row">
+    <div class="kick"><i></i>APPENDIX D // INTERNAL REFERENCE — AUDITED PAIN POINTS &amp; 9 TARGETED AGENTS</div>
+    <span class="chip both">INTERNAL PREP &amp; Q&amp;A · CLICK ANY ENGINE</span>
+  </div>
+  <h1>Detailed pain-point to agent mapping across Hindalco's <em>three businesses</em></h1>
+  <p class="lede">Internal prep &amp; Q&amp;A companion to Slide 05 — select any business below to inspect audited filings, pain points (P1–P13), and the 3 coordinated Google Cloud agents per unit.</p>
+
+  <div class="body" style="gap:20px">
+    <div class="biz-tabs" id="biz-tabs">
+      <button class="biz-tab active" data-biz="nov">
+        <div class="t-k c-az">01 · ROLLED SHEETS &amp; RECYCLING</div>
+        <div class="t-v">Novelis · 58.1% Rev</div>
+        <div class="t-s">39% EBITDA · 2,155 kt scrap (61% recycled)</div>
+      </button>
+      <button class="biz-tab" data-biz="cu">
+        <div class="t-k c-am">02 · CUSTOM COPPER SMELTING</div>
+        <div class="t-v">India Copper · 66% India</div>
+        <div class="t-s">₹54,214 cr imported concentrate · 0 ¢/lb TC/RC</div>
+      </button>
+      <button class="biz-tab" data-biz="al">
+        <div class="t-k c-turq">03 · INTEGRATED MINING &amp; CAPEX</div>
+        <div class="t-v">India Al · 51% EBITDA</div>
+        <div class="t-s">17 mines · 40,765 workers · ~₹52,000 cr India capex</div>
+      </button>
+    </div>
+
+    <div class="biz-stage" id="biz-stage">
+      <div class="biz-col">
+        <div>
+          <div class="lab" id="bs-k1">01 · HOW NOVELIS BUYS</div>
+          <div class="biz-stat c-az" id="bs-m1">₹1,15,990 cr</div>
+          <div style="font:600 14px var(--fb);color:var(--muted);margin-bottom:18px" id="bs-s1">Al metal &amp; scrap input (42.2% of group revenue)</div>
+          <ul class="biz-list" id="bs-l1">
+            <li><b>No mining or smelting</b> — world's largest recycler of aluminium scrap.</li>
+            <li>Buys <b>2,155 kt scrap</b> (UBC &amp; closed-loop auto stamping) + 1,298 kt primary metal.</li>
+            <li>End-markets: <b>54.5%</b> Beverage Can, <b>21.5%</b> Specialty, <b>20.1%</b> Auto, <b>4.0%</b> Aero.</li>
+          </ul>
+        </div>
+        <div class="biz-pill" id="bs-f1">SOURCING MODEL: PASS-THROUGH + SCRAP SPREAD</div>
+      </div>
+
+      <div class="biz-col mid">
+        <div>
+          <div class="lab c-cr">AUDITED PAIN POINTS</div>
+          <div class="biz-stat c-cr" id="bs-m2">~$1.4B</div>
+          <div style="font:600 14px var(--fb);color:var(--muted);margin-bottom:16px" id="bs-s2">Oswego cash impact + $70M tariff hit + $5B Bay Minette</div>
+          <ul class="biz-list cr" id="bs-l2">
+            <li><b>Scrap-spread swings:</b> 2,155 kt scrap (targeting 75% by 2030) directly moves EBITDA/t ($462→$553).</li>
+            <li><b>Disruption &amp; tariff premiums:</b> Oswego (₹5,134 cr H1 FY27 excess) &amp; Sec. 232 tariffs ($70M Q1 FY27).</li>
+            <li><b>Capex &amp; EU CBAM pressure:</b> $5B Bay Minette cost-control + 10 EU plants under CBAM (11.5 Mt Scope 3).</li>
+          </ul>
+        </div>
+        <div class="biz-pill" style="border-color:rgba(220,38,38,.3);color:var(--crimson)" id="bs-f2">4 AUDITED LEAKS ACROSS 58% OF GROUP REVENUE</div>
+      </div>
+
+      <div class="biz-col opp">
+        <div>
+          <div class="lab c-turq">TARGETED GOOGLE CLOUD AGENTS</div>
+          <div style="font:800 26px/1.15 var(--fd);color:var(--text);margin:6px 0 8px" id="bs-m3">3 Coordinated Novelis Agents</div>
+          <div style="font:600 14px var(--fb);color:var(--turq);margin-bottom:16px" id="bs-s3">Accelerates $350–400M cost cut (+21–24% Novelis EBITDA)</div>
+          <ul class="biz-list tq" id="bs-l3">
+            <li><b>Scrap Spread &amp; MRF Agent:</b> Tracks UBC &amp; auto-stamping spreads vs LME across 4 regions.</li>
+            <li><b>Disruption &amp; Tariff Rerouting Agent:</b> Models Sec. 232 &amp; outage metal-sourcing pivots in minutes.</li>
+            <li><b>EPC &amp; EU CBAM Agents:</b> Audits Bay Minette milestones &amp; collects supplier carbon data for 10 EU sites.</li>
+          </ul>
+        </div>
+        <div class="biz-pill" style="border-color:var(--turq);color:var(--turq)" id="bs-f3">HUMAN GATES: NOVELIS METAL, SUPPLY CHAIN &amp; CAPEX VPS</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Internal reference compiled from Hindalco FY26 IAR, Q4 FY26/Q2 FY27 Presentations, Novelis 10-K &amp; 10-Q (04_pain_points_and_risks.md).</span><span class="pg">A4 · APPENDIX D</span></div>
+  <div class="why"><b>Why this slide</b>Internal prep &amp; Q&amp;A companion so the presenter has all 15 audited pain points and 9 agents on tap without cluttering the CEO's Slide 05.</div>
+</section>
+
+<!-- ═════════════ A5 · APPENDIX E: 20-YEAR GLOBAL COPPER DEMAND VS MINE SUPPLY (ICSG 2026) ═════════════ -->
+<section class="slide" data-part="Appendix E · Macro Data">
+  <div class="top-row">
+    <div class="kick"><i></i>APPENDIX E // 20-YEAR GLOBAL COPPER BALANCE &amp; HINDALCO 10-YEAR LME BENCHMARKS</div>
+    <span class="chip ind">PRIMARY DATA BACKUP</span>
+  </div>
+  <h1>20-year copper concentrate deficit &amp; 10-year <em>LME price trajectory</em></h1>
+  <p class="lede">Primary-source backup for Slide 03 — showing why global concentrate scarcity drove smelter TC/RCs to zero while LME copper doubled.</p>
+
+  <div class="body">
+    <div class="grid g2" style="gap:28px;align-items:stretch;flex:1">
+      <div style="background:var(--bg-glass);border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+            <div class="lab c-turq" style="margin:0">GLOBAL COPPER DEMAND VS MINE SUPPLY · 2005–2025</div>
+            <a href="https://icsg.org/copper-factbook/" target="_blank" rel="noopener" style="font:600 10px var(--fm);color:var(--azure);text-decoration:underline;text-underline-offset:2px">ICSG 2026 (P.63) ↗</a>
+          </div>
+          <div style="font:800 20px var(--fd);margin-bottom:8px">Primary concentrate gap tripled: <span class="c-cr">1.6 → 5.0 Mt</span></div>
+        </div>
+        <svg viewBox="0 0 680 286" style="width:100%;height:auto">
+          <defs>
+            <linearGradient id="gGapE" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F59E0B" stop-opacity=".14"/><stop offset="100%" stop-color="#EF4444" stop-opacity=".28"/></linearGradient>
+          </defs>
+          <line x1="56" y1="34" x2="635" y2="34" stroke="rgba(148,163,184,.14)" stroke-dasharray="4 5"/>
+          <text x="48" y="38" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="10">30 Mt</text>
+          <line x1="56" y1="154" x2="635" y2="154" stroke="rgba(148,163,184,.14)" stroke-dasharray="4 5"/>
+          <text x="48" y="158" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="10">20 Mt</text>
+          <line x1="56" y1="250" x2="635" y2="250" stroke="rgba(148,163,184,.28)"/>
+          <path d="M85,195.4 L210,164.3 L335,117.4 L460,94.6 L585,55.6 L585,115.6 L460,145.0 L335,164.1 L210,202.1 L85,214.8 Z" fill="url(#gGapE)"/>
+          <polyline points="85,195.4 210,164.3 335,117.4 460,94.6 585,55.6" fill="none" stroke="#00D2B4" stroke-width="4" stroke-linecap="round"/>
+          <polyline points="85,214.8 210,202.1 335,164.1 460,145.0 585,115.6" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+          <text x="85" y="181" text-anchor="middle" fill="#00D2B4" font-family="Google Sans" font-size="13.5" font-weight="800">16.6</text>
+          <text x="585" y="38" text-anchor="middle" fill="#00D2B4" font-family="Google Sans" font-size="16" font-weight="800">28.2 Mt Demand</text>
+          <text x="85" y="236" text-anchor="middle" fill="#EF4444" font-family="Google Sans" font-size="13" font-weight="700">14.9</text>
+          <text x="585" y="139" text-anchor="middle" fill="#EF4444" font-family="Google Sans" font-size="15.5" font-weight="800">23.2 Mt Mined</text>
+          <text x="515" y="104" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono" font-size="10.5" font-weight="700">5.0 MT GAP</text>
+          <text x="85" y="274" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">2005</text>
+          <text x="210" y="274" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">2010</text>
+          <text x="335" y="274" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">2015</text>
+          <text x="460" y="274" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">2020</text>
+          <text x="585" y="274" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="700">2025p</text>
+        </svg>
+        <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">Global copper mine capacity lagged smelting capacity (29.1 Mt in 2025), driving custom-smelter TC/RCs to zero.</p>
+      </div>
+
+      <div style="background:var(--bg-glass);border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="lab c-az" style="margin-bottom:6px">10-YEAR AUDITED HINDALCO SUMMARY (FY17 → FY26)</div>
+          <div style="font:800 20px var(--fd);margin-bottom:12px">10-year input-cost &amp; LME reference</div>
+          <table class="t" style="font-size:12.5px">
+            <tr><th>Metric (Hindalco FY18–26 IARs)</th><th>FY17</th><th>FY22</th><th>FY26</th><th>Trend</th></tr>
+            <tr><td><b>Consolidated Revenue</b></td><td>₹1,02,631 cr</td><td>₹1,95,059 cr</td><td><b>₹2,74,944 cr</b></td><td>+11.6% CAGR</td></tr>
+            <tr><td><b>Materials Consumed</b></td><td>₹58,401 cr</td><td>₹1,25,335 cr</td><td><b>₹1,89,642 cr</b></td><td class="c-cr"><b>+14.0% CAGR</b></td></tr>
+            <tr><td><b>Materials % of Revenue</b></td><td>56.9%</td><td>64.3%</td><td class="c-cr"><b>69.0%</b></td><td class="c-cr"><b>+1,210 bps</b></td></tr>
+            <tr><td><b>Copper Concentrate</b></td><td>₹15,196 cr</td><td>₹26,677 cr</td><td><b>₹54,214 cr</b></td><td class="c-cr"><b>3.57×</b></td></tr>
+            <tr><td><b>Avg. Cash LME Copper</b></td><td>$5,152/t</td><td>$9,691/t</td><td><b>$10,818/t</b></td><td><b>2.10×</b></td></tr>
+            <tr><td><b>Avg. Cash LME Aluminium</b></td><td>$1,688/t</td><td>$2,769/t</td><td><b>$2,775/t</b></td><td>+64%</td></tr>
+            <tr><td><b>Copper Benchmark TC/RC</b></td><td>23.7¢ (CY17)</td><td>16.7¢</td><td class="c-cr"><b>0.0¢ (CY26)</b></td><td class="c-cr"><b>−100%</b></td></tr>
+          </table>
+        </div>
+        <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">Full year-by-year table (FY17–FY26) with direct PDF page references archived in local research pack (08_ten_year_input_cost_trends.md).</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Sources: <a href="https://icsg.org/copper-factbook/" target="_blank" rel="noopener">ICSG World Copper Factbook 2026 (p.63)</a>; <a href="https://www.hindalco.com/Upload/PDF/hindalco-annual-report-2025-26.pdf" target="_blank" rel="noopener">Hindalco Integrated Annual Reports FY18–FY26 (10-Year Statistics p.524 &amp; Note 19)</a>.</span><span class="pg">A5 · APPENDIX E</span></div>
+  <div class="why"><b>Why this slide</b>Preserves the 20-year ICSG macro chart and 10-year audited Hindalco table for CFO/analyst Q&amp;A.</div>
 </section>
 
 </div></div>
@@ -816,6 +1391,7 @@
 <div id="nav">
   <span id="lbl"></span>
   <a href="page_0_storyline.html" title="Open Page 0 Storyline">Page 0</a>
+  <a href="data_tables.html" target="_blank" title="Open Audited Data Tables & Formulas">Data</a>
   <button id="bt" title="Toggle Light/Dark theme (T)">☀ Light</button>
   <button id="bn" title="Toggle 'Why this slide' (N)">Why · N</button>
   <button id="bo" title="Overview grid (O)">Grid · O</button>
@@ -825,12 +1401,11 @@
 
 <script>
 (function(){
-  /* Slide navigation */
   const slides=[...document.querySelectorAll('.slide')];
   const deck=document.getElementById('deck'), lbl=document.getElementById('lbl'), prog=document.getElementById('prog'), bt=document.getElementById('bt');
   let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
   function syncThemeBtn(){ const l=document.documentElement.classList.contains('theme-light'); bt.textContent=l?'🌙 Dark':'☀ Light'; }
-  try{ if(localStorage.getItem('hindalco-v5-theme')==='light'){document.documentElement.classList.add('theme-light');document.documentElement.classList.remove('theme-dark');} }catch(e){}
+  try{ if(localStorage.getItem('hindalco-v6-theme-v2')==='dark'){document.documentElement.classList.add('theme-dark');document.documentElement.classList.remove('theme-light');} }catch(e){}
   syncThemeBtn();
   function fit(){ if(document.body.classList.contains('overview'))return; const s=Math.min(innerWidth/1640,innerHeight/940); deck.style.transform='scale('+s+')'; }
   function show(n){
@@ -844,7 +1419,7 @@
   function toggleTheme(){
     const l=document.documentElement.classList.toggle('theme-light');
     document.documentElement.classList.toggle('theme-dark',!l);
-    try{localStorage.setItem('hindalco-v5-theme',l?'light':'dark');}catch(e){}
+    try{localStorage.setItem('hindalco-v6-theme-v2',l?'light':'dark');}catch(e){}
     syncThemeBtn();
   }
   addEventListener('resize',fit);
@@ -866,28 +1441,108 @@
   bt.onclick=toggleTheme;
   fit(); show(i);
 
-  /* Inject subtle co-branded Google Cloud × Hindalco footer lockup on slides 02–14 */
+  /* Co-branded Google Cloud × Hindalco footer lockup on slides 02–14 */
   const fbHTML='<span class="foot-brand"><svg viewBox="0 0 36 28" fill="none"><path d="M22.6 8.2h1.2l3.4-3.4.2-1.4A12.9 12.9 0 0 0 5.6 9.8l1.1-.1 6.8-1.1.5-.5a7.3 7.3 0 0 1 8.6.1Z" fill="#EA4335"/><path d="M30.2 9.8a13 13 0 0 0-3.9-6.4l-4.8 4.8a7.3 7.3 0 0 1 2.7 5.8v.7a3.6 3.6 0 1 1 0 7.2h-7.2l-.7.7v4.3l.7.7h7.2a9.3 9.3 0 0 0 6-17.8Z" fill="#4285F4"/><path d="M10.1 27.6h7.2v-5.7h-7.2a3.6 3.6 0 0 1-1.5-.3l-1 .3-3.4 3.4-.3 1a9.3 9.3 0 0 0 6.2 1.3Z" fill="#34A853"/><path d="M10.1 9a9.3 9.3 0 0 0-6.2 16.3l4.1-4.1a3.6 3.6 0 1 1 4.8-4.8l4.1-4.1A9.3 9.3 0 0 0 10.1 9Z" fill="#FBBC05"/></svg><b>Google Cloud</b><span class="sep">×</span><span class="dot-abg"></span><span class="hb">HINDALCO</span></span>';
   slides.forEach((s,idx)=>{ if(idx>0){ const f=s.querySelector('.foot'); if(f) f.insertAdjacentHTML('afterbegin',fbHTML); } });
 
+  /* Interactive 3-BU Web Canvas Inspector (Slide 05B) */
+  const buInspector={
+    nov:{tag:'NOVELIS · DEEP DIVE',col:'var(--azure)',bg:'rgba(2,132,199,.10)',txt:'<b>29 global plants · 12,998 Tier-1 suppliers:</b> Scrap spreads directly move EBITDA/t ($462 → $553 → target >$600/t), while Oswego disruption drove ₹5,134 cr H1 FY27 excess spend.'},
+    cu:{tag:'INDIA COPPER · DEEP DIVE',col:'var(--amber)',bg:'rgba(217,119,6,.10)',txt:'<b>Zero captive mines · 27 traders (45% of ore):</b> With 2026 benchmark TC/RC at 0 ¢/lb, every assay split, QP window, and 100–225d LC maturity directly protects working capital & margin.'},
+    al:{tag:'INDIA ALUMINIUM · DEEP DIVE',col:'var(--turq)',bg:'rgba(0,137,123,.10)',txt:'<b>17 captive mines · 40,765 contract workers · ~₹52k cr capex:</b> Captive bauxite shields >50% margin — real leakage sits in 30.7% e-auction coal, manual contractor bills & EPC variations.'}
+  };
+  document.querySelectorAll('#bu-web-grid .bu-card').forEach(card=>{
+    card.onclick=()=>{
+      const k=card.dataset.bu, d=buInspector[k];
+      document.querySelectorAll('#bu-web-grid .bu-card').forEach(c=>{
+        c.style.borderColor='var(--border-sub)';
+        c.style.boxShadow='none';
+      });
+      card.style.borderColor=d.col;
+      card.style.boxShadow='0 10px 28px rgba(15,23,42,.06)';
+      const t=document.getElementById('bu-bar-tag');
+      t.textContent=d.tag; t.style.color=d.col; t.style.background=d.bg;
+      document.getElementById('bu-bar-text').innerHTML=d.txt;
+    };
+  });
+
+  const buJump=document.getElementById('bu-jump-appd');
+  if(buJump){ buJump.onclick=()=>{ const idx=slides.findIndex(s=>(s.dataset.part||'').includes('Appendix D')); if(idx>=0) show(idx); }; }
+
+  /* Interactive 3-Business Web Explorer (Slide 05B) */
+  const bizData={
+    nov:{
+      k1:'01 · HOW NOVELIS BUYS',m1:'₹1,15,990 cr',c1:'c-az',s1:'Al metal & scrap input (42.2% of group revenue)',
+      l1:['<b>No mining or smelting</b> — world’s largest recycler of aluminium scrap.','Buys <b>2,155 kt scrap</b> (UBC & closed-loop auto stamping) + 1,298 kt primary metal.','End-markets: <b>54.5%</b> Beverage Can, <b>21.5%</b> Specialty, <b>20.1%</b> Auto, <b>4.0%</b> Aero.'],
+      f1:'SOURCING MODEL: PASS-THROUGH + SCRAP SPREAD',
+      m2:'~$1.4B',s2:'Oswego cash impact + $70M tariff hit + $5B Bay Minette',
+      l2:['<b>Scrap-spread swings:</b> 2,155 kt scrap (targeting 75% by 2030) directly moves EBITDA/t ($462→$553).','<b>Disruption & tariff premiums:</b> Oswego (₹5,134 cr H1 FY27 excess) & Sec. 232 tariffs ($70M Q1 FY27).','<b>Capex & EU CBAM pressure:</b> $5B Bay Minette cost-control + 10 EU plants under CBAM (11.5 Mt Scope 3).'],
+      f2:'4 AUDITED LEAKS ACROSS 58% OF GROUP REVENUE',
+      m3:'3 Coordinated Novelis Agents',s3:'Accelerates $350–400M cost cut (+21–24% Novelis EBITDA)',
+      l3:['<b>Scrap Spread & MRF Agent:</b> Tracks UBC & auto-stamping spreads vs LME across 4 regions.','<b>Disruption & Tariff Rerouting Agent:</b> Models Sec. 232 & outage metal-sourcing pivots in minutes.','<b>EPC & EU CBAM Agents:</b> Audits Bay Minette milestones & collects supplier carbon data for 10 EU sites.'],
+      f3:'HUMAN GATES: NOVELIS METAL, SUPPLY CHAIN & CAPEX VPS'
+    },
+    cu:{
+      k1:'02 · HOW INDIA COPPER BUYS',m1:'₹54,214 cr',c1:'c-am',s1:'Imported copper concentrate (66% of India procurement)',
+      l1:['<b>No copper mines</b> — Dahej custom smelter imports 100% of its ore concentrate.','<b>45%</b> of concentrate sourced via 27 global traders (top 10 = 91%) under <b>100–225d usance LCs</b>.','Margin depends on conversion fees (TC/RC) plus sulphuric acid, gold & silver by-products.'],
+      f1:'SOURCING MODEL: CUSTOM SMELTING & CARGO SETTLEMENT',
+      m2:'0 ¢/lb',s2:'2026 benchmark TC/RC (spot −26 to −30 ¢/lb; FY26 EBITDA −7%)',
+      l2:['<b>Zero TC/RC margin squeeze:</b> Forces reliance on sulphuric acid & precious-metal by-product credits.','<b>Supplier concentration & mine outages:</b> Heavy trader concentration + Grasberg/Cobre Panama shocks.','<b>Assay, QP & LC complexity:</b> Realignment swung −₹816 cr → +₹278 cr across 100–225d LCs (₹4,791 cr).'],
+      f2:'3 AUDITED EXPOSURES ACROSS ₹54,214 CR THROUGHPUT',
+      m3:'3 Coordinated Copper Agents',s3:'Protects cash, working capital & margin at 0 ¢/lb TC/RC',
+      l3:['<b>Cargo Assay & QP Settlement Agent:</b> Deterministic LME/LBMA math & automated umpire clocks.','<b>Usance LC & Cash Agent:</b> Tracks 100–225d LC maturities, FX hedges & working-capital timing.','<b>Supply Risk & By-Product Agent:</b> Monitors mine disruptions, acid/Au/Ag credits & Copper Mark JDDS.'],
+      f3:'HUMAN GATES: COPPER COMMERCIAL HEAD & FINANCE CONTROLLER'
+    },
+    al:{
+      k1:'03 · HOW INDIA ALUMINIUM BUYS',m1:'51% EBITDA',c1:'c-turq',s1:'₹18,884 cr upstream EBITDA shielded by 17 captive mines',
+      l1:['<b>Captive bauxite & 3,784 kt alumina</b> (net seller) eliminate upstream ore risk (>50% margin).','Real external spend: <b>30.7% e-auction coal</b> (~₹5,750 cr), <b>40,765 contract workers</b> & MRO.','Executing <b>~₹52,000 cr</b> India capex (+₹50k cr+ pipeline) across mines, smelters & downstream.'],
+      f1:'SOURCING MODEL: CAPTIVE CORE + HIGH-VOLUME SITE EXECUTION',
+      m2:'40,765',s2:'Contract workers + 30.7% e-auction coal + ~₹52k cr India capex',
+      l2:['<b>Coal & carbon inflation:</b> E-auction spikes to ₹1,500/MKCal (+5–6% monsoon); CP coke ₹2,308 cr (+21%).','<b>Contractor bills & statutory risk:</b> Unstructured measurement books, PF/ESI wage clocks & safety gaps.','<b>Peak capex & EU CBAM:</b> ~₹52k cr EPC variation/claim risk + 19.4 tCO₂e/t facing €80/t CBAM.'],
+      f2:'4 AUDITED LEAKS ACROSS INDIA OPERATIONS & CAPEX',
+      m3:'3 Coordinated India Agents',s3:'₹95–325 cr/yr leakage recovery + ~$10B capex RoCE shield',
+      l3:['<b>Contractor & EPC Bill Integrity Agent:</b> Verifies measurement books, rates, PF/ESI & EPC claims.','<b>Coal E-Auction → MDO Desk Agent:</b> Landed ₹/MKCal ceilings & 7-day grade-slippage credit claims.','<b>Multi-Site MRO & CBAM Agents:</b> Benchmarks ₹5,059 cr spares across 48 sites & audits Scope 3 data.'],
+      f3:'HUMAN GATES: PLANT HEAD, CPO & PROJECT DIRECTOR (DOA)'
+    }
+  };
+  document.querySelectorAll('#biz-tabs .biz-tab').forEach(btn=>{
+    btn.onclick=()=>{
+      document.querySelectorAll('#biz-tabs .biz-tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const d=bizData[btn.dataset.biz];
+      document.getElementById('bs-k1').textContent=d.k1;
+      const m1=document.getElementById('bs-m1'); m1.textContent=d.m1; m1.className='biz-stat '+d.c1;
+      document.getElementById('bs-s1').textContent=d.s1;
+      document.getElementById('bs-l1').innerHTML=d.l1.map(x=>'<li>'+x+'</li>').join('');
+      document.getElementById('bs-f1').textContent=d.f1;
+      document.getElementById('bs-m2').textContent=d.m2;
+      document.getElementById('bs-s2').textContent=d.s2;
+      document.getElementById('bs-l2').innerHTML=d.l2.map(x=>'<li>'+x+'</li>').join('');
+      document.getElementById('bs-f2').textContent=d.f2;
+      document.getElementById('bs-m3').textContent=d.m3;
+      document.getElementById('bs-s3').textContent=d.s3;
+      document.getElementById('bs-l3').innerHTML=d.l3.map(x=>'<li>'+x+'</li>').join('');
+      document.getElementById('bs-f3').textContent=d.f3;
+    };
+  });
+
+  /* Interactive Demo Cockpit (Slide 10) */
+  const btnApp=document.getElementById('btn-approve'), btnRes=document.getElementById('btn-reset'), toast=document.getElementById('audit-toast'), badge=document.getElementById('demo-badge');
+  btnApp.onclick=()=>{ toast.classList.add('show'); badge.innerHTML='<span class="dot"></span>APPROVED · POSTED TO ERP'; btnApp.textContent='✓ Split Release Posted'; };
+  btnRes.onclick=()=>{ toast.classList.remove('show'); badge.innerHTML='<span class="dot"></span>2 FLAGS · CLOCK OK'; btnApp.textContent='Approve Split Release → ERP'; };
+
   /* Interactive Persona × Workflow Matrix (Slide 11) */
   const roles=[
-    {k:'A',name:'CPO (Category Lead)'},
-    {k:'B',name:'Novelis Scrap Desk'},
-    {k:'C',name:'Plant Contracts'},
-    {k:'D',name:'Copper Treasury'},
-    {k:'E',name:'CFO / Project FORCE'},
-    {k:'F',name:'Coal & Mining Buyer'},
-    {k:'G',name:'Capex / EPC Lead'},
-    {k:'H',name:'Sustainability / EU'}
+    {k:'A',name:'CPO (Category Lead)'},{k:'B',name:'Novelis Scrap Desk'},{k:'C',name:'Plant Contracts'},{k:'D',name:'Copper Treasury'},
+    {k:'E',name:'CFO / Project FORCE'},{k:'F',name:'Coal & Mining Buyer'},{k:'G',name:'Capex / EPC Lead'},{k:'H',name:'Sustainability / EU'}
   ];
   const cells={
     'A1':{cls:'inf',t:'CPO · Strategic Market & Renewal Brief',d:'Synthesises global indices, supplier risk (<70 high-risk), and 5–9% contract-renewal benchmarks before category negotiations.',g:'CPO & Category Heads lead negotiation — advisory only.',v:'5–9% renewal value preparation across strategic categories.'},
-    'A3':{cls:'hi',t:'CPO · Contract Compliance & Rebate Watch',d:'Continuously audits actual unit prices paid and volume rebates across Oracle EBS against CLM templates.',g:'Category Manager approves recovery claim.',v:'Closes 1–3% post-signature leakage across indirect & MRO.'},
+    'A3':{cls:'hi',t:'CPO · Contract Compliance & Rebate Watch',d:'Continuously audits actual unit prices paid and volume rebates across your core ERP against CLM templates.',g:'Category Manager approves recovery claim.',v:'Closes 1–3% post-signature leakage across indirect & MRO.'},
     'A6':{cls:'hi',t:'CPO · Negotiated vs Realised Value Ledger',d:'Tracks identified-to-realised savings through CFO-approved value gates across India & Novelis.',g:'CPO & CFO review monthly value gates.',v:'Eliminates paper savings; proves net EBITDA impact.'},
     'B1':{cls:'hi',t:'Novelis · Scrap Spread & MRF Intelligence',d:'Monitors UBC & closed-loop auto stamping scrap spreads vs LME across North America, Europe, Asia & South America.',g:'Novelis Metal Desk approves sourcing shifts.',v:'Protects EBITDA/t ($553 → >$600/t) across 2,155 kt scrap.'},
     'B2':{cls:'hi',t:'Novelis · Disruption & Rerouting Playbook',d:'Models tariff (Sec. 232) and plant-disruption third-party metal sourcing scenarios in minutes.',g:'Novelis Supply Chain VP approves pivot.',v:'Cuts emergency metal & freight premiums (Oswego lesson).'},
-    'C4':{cls:'demo',t:'Plant Contracts · Contractor Bill Integrity ★',d:'Verifies monthly maintenance & site bills against measurement books, contract rates, wage registers, and PF/ESI challans across 40,765 contract workers.',g:'Engineer-in-Charge approves split release → Oracle EBS & Project FORCE.',v:'₹45–155 cr/yr (0.3–1.0% leakage) + statutory compliance.'},
+    'C4':{cls:'demo',t:'Plant Contracts · Contractor Bill Integrity ★',d:'Verifies monthly maintenance & site bills against measurement books, contract rates, wage registers, and PF/ESI challans across 40,765 contract workers.',g:'Engineer-in-Charge approves split release → Hindalco ERP & Project FORCE.',v:'₹45–155 cr/yr (0.3–1.0% leakage) + statutory compliance.'},
     'C5':{cls:'hi',t:'Plant Contracts · Statutory Wage & GST Clocks',d:'Monitors 7th/15th contractor wage deadlines and GSTR-2B credit matching before payment holds trigger penalties.',g:'Plant HR / Contracts Lead approves hold or release.',v:'Eliminates principal-employer wage liability & GST loss.'},
     'D4':{cls:'hi',t:'Copper Treasury · Concentrate Cargo Settlement',d:'Reconciles B/L, load vs discharge assays, Clause splitting/umpire rules, deterministic QP LME/LBMA math & 100–225d usance LCs.',g:'Finance Controller approves final invoice / umpire.',v:'Guards ₹54,214 cr throughput & ₹816 cr→+₹278 cr swing.'},
     'D1':{cls:'inf',t:'Copper Commercial · TC/RC & By-Product Brief',d:'Tracks global concentrate supply, sulphuric acid & precious-metal by-product credits before annual benchmark talks.',g:'Copper CEO & Commercial Head negotiate — advisory only.',v:'Protects margin when TC/RC sits at 0 ¢/lb.'},
@@ -896,7 +1551,7 @@
     'F2':{cls:'hi',t:'Coal Buyer · E-Auction Desk & Landed ₹/MKCal',d:'Unifies seller auction notices, prepares landed heat-cost ceilings, and tracks 7-day grade-slippage credit notes.',g:'Authorised signer places every bid.',v:'₹50–170 cr/yr (1–3% on coal) → pivots to captive MDO FY28–29.'},
     'F4':{cls:'hi',t:'Mining · Captive-Mine MDO Bill Verification',d:'Audits overburden & coal-extraction MDO contractor bills at Chakla, Bandha & Meenakshi against survey volumes.',g:'Mine Head approves MDO payment.',v:'Lasting value as Hindalco transitions to captive coal.'},
     'G3':{cls:'hi',t:'Capex Lead · EPC Milestone & Variation Audit',d:'Checks EPC milestone certificates, escalation formulas, variation orders & bank guarantees across ~₹52,000 cr India projects & Bay Minette.',g:'Project Director approves variation or release.',v:'Protects RoCE across Hindalco’s ~$10B capex build-out.'},
-    'G4':{cls:'hi',t:'Capex / MRO · Multi-Site Spares Benchmarking',d:'Deduplicates spares & benchmarks cross-site pricing across 48 plants & 17 mines (₹5,059 cr consolidated spares).',g:'Data Steward & Reliability Lead approve merge.',v:'Cuts duplicate MRO buys & links to AVEVA APM alerts.'},
+    'G4':{cls:'hi',t:'Capex / MRO · Multi-Site Spares Benchmarking',d:'Deduplicates spares & benchmarks cross-site pricing across 48 plants & 17 mines (₹5,059 cr consolidated spares).',g:'Data Steward & Reliability Lead approve merge.',v:'Cuts duplicate MRO buys & links to plant APM reliability alerts.'},
     'H5':{cls:'hi',t:'Sustainability · CBAM & Scope 3 Supplier Data',d:'Collects, chases & validates supplier embedded-emissions data across 24.9 MtCO₂e Scope 3 & 10 Novelis EU plants.',g:'External Verifier & Sustainability Head sign declaration.',v:'Audit-ready CBAM compliance & Copper Mark JDDS.'}
   };
   const mx=document.getElementById('mx');
