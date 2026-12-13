@@ -16,6 +16,8 @@
      Text colours: light mode (default) uses darker inks for contrast; html.theme-dark uses the original v1 brights. */
   :root { --sk-nov:#026AA7; --sk-cu:#B45309; --sk-al:#007F6E; --sk-buy:#C2410C; --sk-srv:#C2410C; --sk-pwr:#A16207; --sk-oth:#7E22CE; --sk-inband:#7C2D12; }
   html.theme-dark { --sk-nov:#00A3FF; --sk-cu:#F59E0B; --sk-al:#00D2B4; --sk-buy:#F97316; --sk-srv:#FB923C; --sk-pwr:#FBBF24; --sk-oth:#C084FC; --sk-inband:#FFFFFF; }
+  /* Heading gradient from the v1 deck: blue → cyan → teal → green, echoing the Sankey's Novelis blue and EBITDA teal. */
+  .hx-h1 .au-display-grad { background: linear-gradient(90deg, #1A73E8 0%, #00A3FF 30%, #00D2B4 70%, #2ED573 100%); -webkit-background-clip: text; background-clip: text; }
   .sk-card { padding: 14px 22px 6px; margin-top: 8px; }
   svg.sankey { width: 100%; height: auto; display: block; overflow: visible; }
   svg.sankey text { font-family: var(--font-body); }
