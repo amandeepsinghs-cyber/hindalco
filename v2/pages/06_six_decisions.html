@@ -24,7 +24,7 @@
   .sd-rec .tag { font: 600 11.5px var(--font-mono); color: var(--text-muted); white-space: nowrap; }
   .sd { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.23fr); gap: 20px; }
   .sd-list { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
-  .sd-item { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; cursor: pointer;
+  .sd-item { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; cursor: pointer;
     border: 1px solid transparent; transition: background .15s ease, border-color .15s ease; }
   .sd-item:hover { background: var(--surface-sunk); }
   .sd-item.on { background: color-mix(in srgb, var(--c) 8%, var(--surface)); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
@@ -40,7 +40,7 @@
   .sd-head .hx-lbl { color: var(--c); }
   .sd-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .sd-lever { font: 600 12px var(--font-mono); color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
-  .sd-val { font: 600 12px var(--font-mono); color: var(--green-ink); background: color-mix(in srgb, var(--g-green) 10%, transparent); border: 1px solid color-mix(in srgb, var(--g-green) 28%, transparent); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .sd-val { display: inline-block; align-self: flex-start; font: 500 12px var(--font-mono); color: var(--text-muted); background: none; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 5px 10px; margin-top: 10px; }
   .sd-q { font: 600 21px/1.28 var(--font-display); color: var(--text); margin: 0; }
   .sd-hero { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
   .sd-hero .num { font: 700 60px/1 var(--font-display); letter-spacing: -2px; color: var(--c); }
@@ -64,18 +64,19 @@
 
   <div class="sd-rib"><div style="background:linear-gradient(90deg,#3186FF,#4B31E3)"></div><div style="background:#12B5CB;opacity:.7"></div></div>
   <div class="sd-ribl"><span style="color:var(--blue-ink)">01–05 · DECISIONS MADE BEFORE AN INVOICE EXISTS</span><span style="color:var(--cyan-ink)">06 · AFTER THE INVOICE</span></div>
-  <div class="sd-rec"><span id="sd-rec-txt">Modelled across 15 roles: <b>₹1,079 cr/yr</b> (46% of the ₹2,352 cr 1% sensitivity · 86% upstream D1–D5 · Low ₹584 cr).</span><span class="tag">MODELLED ESTIMATE · VALIDATE IN DISCOVERY</span></div>
+  <div class="sd-rec"><span id="sd-rec-txt">Select a decision to see an example agent. Figures on the right are <b>indicative modelled estimates, for reference only</b> — not a commitment.</span><span class="tag">FOR REFERENCE ONLY · VALIDATED IN PHASE 1</span></div>
 
   <div class="sd">
     <div class="hx-card sd-list" id="sd-list"></div>
     <div class="hx-card sd-stage" id="sd-stage">
-      <div class="sd-head"><span class="hx-lbl" id="sd-k"></span><div class="sd-badges"><span class="sd-val" id="sd-val"></span><span class="sd-lever" id="sd-lev"></span></div></div>
+      <div class="sd-head"><span class="hx-lbl" id="sd-k"></span><div class="sd-badges"><span class="sd-lever" id="sd-lev"></span></div></div>
       <p class="sd-q" id="sd-q"></p>
       <div class="sd-hero"><div><div class="num" id="sd-num"></div><div class="lab" id="sd-lab"></div></div><div class="bars" id="sd-bars"></div></div>
       <div class="sd-cols">
         <div><span class="hx-lbl" style="color:var(--red-ink)">What goes wrong today</span><p id="sd-prob"></p></div>
         <div><span class="hx-lbl" style="color:var(--green-ink)">What an agent prepares — a person decides</span><p id="sd-agent"></p></div>
       </div>
+      <div class="sd-val" id="sd-val"></div>
       <div class="sd-src" id="sd-src"></div>
     </div>
   </div>
@@ -132,16 +133,12 @@
   var V = window.HINDALCO_VALUE;
   var DEC_IDS = ["D1", "D2", "D3", "D4", "D5", "D6"];
   var fmtCr = function (inr) { return "\u20B9" + Math.round(inr / 1e7).toLocaleString("en-IN") + " cr"; };
-  if (V && V.estate) {
-    var e = V.estate;
-    document.getElementById("sd-rec-txt").innerHTML =
-      'Modelled across 15 roles: <b>' + fmtCr(e.total) + '/yr</b> (' + Math.round(e.pctOfOnePct) + '% of the \u20B92,352 cr 1% sensitivity \u00B7 ' + Math.round(e.upstreamShare) + '% upstream D1\u2013D5 \u00B7 Low ' + fmtCr(e.low) + ').';
-  }
+  /* ribbon intentionally carries no totals (reference-only rider) */
   var list = document.getElementById("sd-list"), stage = document.getElementById("sd-stage");
   list.innerHTML = D.map(function (d, i) {
     var bd = V && V.estate && V.estate.byDecision[DEC_IDS[i]];
     var mv = bd ? fmtCr(bd.total) + "/yr" : "";
-    return '<div class="sd-item" data-i="' + i + '" style="--c:' + d.c + '"><span class="n">0' + (i + 1) + '</span><span><span class="t">' + d.t + '</span><span class="q">' + d.q + '</span></span><span class="m"><span class="mv">' + mv + '</span><span class="mp">' + d.m + '</span></span></div>';
+    return '<div class="sd-item" data-i="' + i + '" style="--c:' + d.c + '"><span class="n">0' + (i + 1) + '</span><span><span class="t">' + d.t + '</span><span class="q">' + d.q + '</span></span></div>';
   }).join("");
   function set(i) {
     var d = D[i], did = DEC_IDS[i], bd = V && V.estate && V.estate.byDecision[did];
@@ -152,7 +149,7 @@
     var valEl = document.getElementById("sd-val");
     if (bd) {
       var extra = bd.capex > 0 ? " · incl. " + fmtCr(bd.capex) + " capex" : (did === "D5" ? " · + cash outside" : "");
-      valEl.textContent = "MODELLED ESTIMATE: " + fmtCr(bd.total) + "/yr (Low " + fmtCr(bd.low) + extra + ")";
+      valEl.textContent = "INDICATIVE: " + fmtCr(bd.total) + "/yr (Low " + fmtCr(bd.low) + extra + ") \u00B7 on " + d.m + " \u00B7 for reference only";
     } else {
       valEl.textContent = "";
     }
