@@ -13,15 +13,7 @@
 <script src="../assets/deck.js"></script>
 <style>
   .vp-wrap { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 200px); }
-  .vp-map { display: flex; align-items: center; gap: 18px; margin-top: 26px; padding: 16px 22px; border-radius: 18px;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--g-green) 10%, var(--surface)), var(--surface));
-    border: 1px solid color-mix(in srgb, var(--g-green) 35%, var(--border-subtle)); }
-  .vp-map .hx-lbl { color: var(--green-ink); white-space: nowrap; }
-  .vp-map .nums { display: flex; gap: 34px; flex-wrap: wrap; }
-  .vp-map .n b { display: block; font: 700 26px/1.1 var(--font-display); color: var(--text); }
-  .vp-map .n span { font: 400 13px/1.3 var(--font-body); color: var(--text-muted); }
-  .vp-map .n.money b { color: var(--green-ink); }
-  .vp-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin-top: 34px; }
+  .vp-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin-top: 40px; }
   .vp-row::before { content: ""; position: absolute; top: 38px; left: 76px; right: 6%; height: 2px;
     background: linear-gradient(90deg, var(--g-blue), var(--g-purple), var(--g-green)); opacity: .45; }
   .vp { position: relative; }
@@ -43,16 +35,6 @@
   <div class="bx-kick"><i></i>ACT IV · THE WORKFORCE // HOW THE VALUE IS FOUND AND PROVEN</div>
   <h1 class="hx-h1">One value map — <span class="au-display-grad">confirmed, built and proven</span></h1>
   <p class="hx-lede">The value map is a modelled starting point. Each step replaces an assumption with Hindalco's own data, so the number that reaches the CFO is Hindalco's, not ours.</p>
-
-  <div class="vp-map" id="vpMap">
-    <span class="hx-lbl">The value map today</span>
-    <div class="nums">
-      <div class="n"><b id="vpRoles">15</b><span>roles</span></div>
-      <div class="n"><b id="vpWorkflows">225</b><span>workflows</span></div>
-      <div class="n"><b id="vpAgents">97</b><span>agents in role squads</span></div>
-      <div class="n money"><b id="vpValue">—</b><span id="vpSub">a year · modelled estimate</span></div>
-    </div>
-  </div>
 
   <div class="vp-row">
     <div class="vp" style="color:var(--g-blue)">
@@ -98,21 +80,5 @@
   <p><b>Prove:</b> each agent is measured against its baseline on past records at the Week 6 CFO gate. Only proven agents go live, and the map is updated with actuals.</p>
   <p><b>If asked "why trust the model?":</b> every multiplier and filed spend pool is printed on the role profiles and reconciled in appendix A5. The Low floor (₹583.7 cr/yr, 24.8% of 1% sensitivity) uses conservative benchmarks and attribution shares, and every figure is validated against Hindalco's actuals in discovery.</p>
 </aside>
-<script src="../data/hindalco_research.js" onerror="void 0"></script>
-<script src="../data/hindalco_value_model.js"></script>
-<script>
-(function () {
-  var V = window.HINDALCO_VALUE, R = window.HINDALCO_RESEARCH;
-  if (!V || !R || !Object.keys(R).length) return;
-  var keys = Object.keys(R), nAg = 0, nWf = 0;
-  keys.forEach(function (k) { nAg += (R[k].agents || []).length; nWf += (R[k].actions || []).length; });
-  var e = V.estate;
-  document.getElementById("vpRoles").textContent = keys.length;
-  document.getElementById("vpWorkflows").textContent = nWf;
-  document.getElementById("vpAgents").textContent = nAg;
-  document.getElementById("vpValue").textContent = "\u20B9" + Math.round(e.total / 1e7).toLocaleString("en-IN") + " cr/yr";
-  document.getElementById("vpSub").textContent = Math.round(e.pctOfOnePct) + "% of 1% sensitivity \u00B7 Low \u20B9" + Math.round(e.low / 1e7).toLocaleString("en-IN") + " cr \u00B7 modelled estimate";
-})();
-</script>
 </body>
 </html>

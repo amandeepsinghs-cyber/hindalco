@@ -15,15 +15,14 @@
     { f: "09_demo.html",           t: "ONE AGENT, ONE DECISION",  act: "III · WHAT AN AGENT IS" },
     { f: "10_one_to_many.html",    t: "ONE AGENT TO MANY",        act: "IV · THE WORKFORCE" },
     { f: "11_persona_map.html",    t: "ROLES & WORKFLOWS",        act: "IV · THE WORKFORCE" },
-    { f: "11b_value_proof.html",   t: "HOW VALUE IS PROVEN",      act: "IV · THE WORKFORCE" },
     { f: "13_build.html",          t: "HOW AGENTS ARE BUILT",     act: "V · BUILD & GOVERN" },
     { f: "14_architecture.html",   t: "ARCHITECTURE",             act: "V · BUILD & GOVERN" },
-    { f: "15_models.html",         t: "MODEL CHOICE",             act: "V · BUILD & GOVERN" },
+    { f: "15_models.html",         t: "MODEL ORCHESTRATION",      act: "V · BUILD & GOVERN" },
     { f: "16_govern.html",         t: "GOVERNANCE",               act: "V · BUILD & GOVERN" },
     { f: "17_surface.html",        t: "WHERE PEOPLE MEET THE AGENT", act: "V · BUILD & GOVERN" },
     { f: "17b_resilience.html",    t: "STRUCTURAL RESILIENCE",    act: "V · BUILD & GOVERN" },
     { f: "18_why_google.html",     t: "WHY GOOGLE CLOUD",         act: "V · BUILD & GOVERN" },
-    { f: "18b_priorities.html",    t: "WHICH AGENTS FIRST",       act: "VI · THE ASK" },
+    { f: "18c_priorities_v2.html", t: "WHICH AGENTS FIRST", act: "VI · THE ASK" },
     { f: "19b_engagement_v2.html", t: "TRANSFORMATION ROADMAP", act: "VI · THE ASK" },
     { f: "20b_ask_v2.html",        t: "THE ASK",                  act: "VI · THE ASK" }
   ];
@@ -35,15 +34,20 @@
     { f: "a4_macro.html",          t: "A4 · MACRO" },
     { f: "a5_how_numbers_built.html", t: "A5 · HOW THE NUMBERS ARE BUILT" },
     { f: "a6_agent_catalogue.html", t: "A6 · AGENT CATALOGUE" },
-    { f: "a7_plant_floor.html",    t: "A7 · PLANT FLOOR NEXT" }
+    { f: "a7_plant_floor.html",    t: "A7 · PLANT FLOOR NEXT" },
+    { f: "18b_priorities.html",    t: "A8 · TWELVE AGENTS RANKED (DETAIL)" },
+    { f: "11b_value_proof.html",   t: "A9 · FIND · BUILD · PROVE" },
+    { f: "19_100_days.html",       t: "A10 · 100 DAYS TO PROOF (DETAIL)" },
+    { f: "20_ask.html",            t: "A11 · THE ASK (DETAIL)" }
   ];
+  var ARCH = [];
   /* Drill-downs: not in the Prev/Next chain, but get the chrome. */
   var DRILL = [{ f: "11a_role_profile.html", t: "ROLE PROFILE", back: "11_persona_map.html" }];
 
-  window.HINDALCO_DECK = { main: DECK, appendix: APPX, drill: DRILL };
+  window.HINDALCO_DECK = { main: DECK, appendix: APPX, archive: ARCH, drill: DRILL };
 
   var file = (location.pathname.split("/").pop() || "").toLowerCase();
-  var chain = DECK.concat(APPX);
+  var chain = DECK.concat(APPX, ARCH);
   var idx = -1;
   for (var i = 0; i < chain.length; i++) if (chain[i].f === file) idx = i;
   var drill = DRILL.filter(function (d) { return d.f === file; })[0];
@@ -53,7 +57,8 @@
   var next = idx > -1 && idx < chain.length - 1 ? chain[idx + 1].f : (drill ? drill.back : "01_cover.html");
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var stage = isMain ? "STAGE " + pad(idx + 1) + " // " + cur.t : cur.t;
-  var counter = isMain ? pad(idx + 1) + " / " + pad(DECK.length) : (drill ? "DRILL-DOWN" : "APPENDIX");
+  var isArch = idx >= DECK.length + APPX.length;
+  var counter = isMain ? pad(idx + 1) + " / " + pad(DECK.length) : (drill ? "DRILL-DOWN" : (isArch ? "ARCHIVE" : "APPENDIX"));
 
   /* Theme: light default, html.theme-dark for dark (Aurora convention). */
   try { if (localStorage.getItem("deck-theme") === "dark" || /[?&]theme=dark/.test(location.search)) document.documentElement.classList.add("theme-dark"); } catch (e) {}
@@ -72,7 +77,7 @@
     hdr.innerHTML =
       '<a class="hx-brand" href="01_cover.html" title="Back to the cover">' +
         '<img src="../assets/media/wip/image25.png" alt="Google Cloud"><span class="hx-x">×</span>' +
-        '<span class="hx-hin"><i></i>HINDALCO</span></a>' +
+        '<span class="hx-hin"><img class="hx-hin-logo" src="../assets/media/brand/hindalco_logo.png" alt="Aditya Birla Hindalco"></span></a>' +
       '<span class="hx-div"></span><span class="hx-stage">' + stage + '</span>' +
       (cur.act ? '<span class="hx-act">ACT ' + cur.act + '</span>' : '') +
       '<nav class="hx-nav">' +

@@ -1429,7 +1429,7 @@
     <a class="mast-brand" href="01_cover.html">
       <img class="mast-logo" src="../assets/media/wip/image25.png" alt="Google Cloud">
       <span style="font:500 14px 'Google Sans',sans-serif;color:#80868B;margin:0 2px">×</span>
-      <span style="display:inline-flex;align-items:center;gap:7px;font:700 14px 'Google Sans',sans-serif;letter-spacing:1.6px;color:var(--text,#121317)"><i style="width:9px;height:9px;border-radius:2px;background:#DC2626;display:inline-block"></i>HINDALCO</span>
+      <img src="../assets/media/brand/hindalco_logo.png" alt="Aditya Birla Hindalco" style="height:34px;width:auto;border-radius:4px;background:#FFF;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,.10);display:block">
       <span class="mast-div"></span>
       <span class="mast-kicker" id="mastKicker">Stage 11 &nbsp;//&nbsp; Roles &amp; workflows</span>
     </a>
@@ -1438,7 +1438,7 @@
       <button class="mast-btn" id="themeToggle" type="button">Dark</button>
       <a class="mast-btn" id="navPrev" href="10_one_to_many.html">&larr; Prev Page</a>
       <span class="mast-count" id="navCount"></span>
-      <a class="mast-btn" id="navNext" href="11b_value_proof.html">Next Page &rarr;</a>
+      <a class="mast-btn" id="navNext" href="13_build.html">Next Page &rarr;</a>
       <a class="mast-cta" href="../index.html">All pages &#8599;</a>
     </nav>
   </div>
@@ -1640,7 +1640,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     /* Track-aware deck navigation: the map sits at Stage 07 of each track. */
-    var NAV = { prev: "10_one_to_many.html", next: "11b_value_proof.html", count: "11 / 22" };
+    var NAV = { prev: "10_one_to_many.html", next: "13_build.html", count: "11 / 21" };
     var pv = document.getElementById("navPrev"), nx = document.getElementById("navNext"),
         ct = document.getElementById("navCount"), mk = document.getElementById("mastKicker");
     if (pv) pv.href = NAV.prev;
@@ -2582,7 +2582,7 @@
 /* Deck keyboard: arrows move between pages (same keys as every other v2 page). */
 document.addEventListener("keydown", function (e) {
   if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
-  if (e.key === "ArrowRight" || e.key === "PageDown") location.href = "11b_value_proof.html";
+  if (e.key === "ArrowRight" || e.key === "PageDown") location.href = "13_build.html";
   else if (e.key === "ArrowLeft" || e.key === "PageUp") location.href = "10_one_to_many.html";
   else if (e.key === "t" || e.key === "T") { var b = document.getElementById("themeToggle"); if (b) b.click(); }
 });

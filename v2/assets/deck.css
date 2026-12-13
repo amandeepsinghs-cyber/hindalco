@@ -13,8 +13,8 @@ body { margin: 0; background: var(--canvas); }
 .hx-brand img { height: 26px; width: auto; display: block; }
 .html-dark .hx-brand img { filter: none; }
 .hx-x { font: 500 14px var(--font-display); color: var(--text-dim); }
-.hx-hin { display: inline-flex; align-items: center; gap: 7px; font: 700 14px var(--font-display); letter-spacing: 1.6px; color: var(--text); }
-.hx-hin i { width: 9px; height: 9px; border-radius: 2px; background: #DC2626; display: inline-block; }
+.hx-hin { display: inline-flex; align-items: center; gap: 7px; }
+.hx-hin img.hx-hin-logo { height: 34px; width: auto; border-radius: 4px; background: #FFF; padding: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.10); display: block; }
 .hx-div { width: 1px; height: 20px; background: var(--border-strong); }
 .hx-stage { font: 700 12px var(--font-mono); letter-spacing: 1.5px; color: var(--text); white-space: nowrap; }
 .hx-act { font: 500 11.5px var(--font-mono); letter-spacing: 1.3px; color: var(--text-dim); white-space: nowrap; }

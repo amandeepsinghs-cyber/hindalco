@@ -22,13 +22,13 @@
     padding: 10px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--g-blue) 35%, transparent); background: color-mix(in srgb, var(--g-blue) 6%, var(--surface)); }
   .ap-dt:hover { background: color-mix(in srgb, var(--g-blue) 12%, var(--surface)); }
   .ap-list { display: flex; flex-direction: column; }
-  .ap-row { display: grid; grid-template-columns: 56px 1fr 24px; gap: 14px; align-items: center; padding: 13px 4px; border-top: 1px solid var(--border-subtle);
+  .ap-row { display: grid; grid-template-columns: 56px 1fr 24px; gap: 14px; align-items: center; padding: 7px 4px; border-top: 1px solid var(--border-subtle);
     text-decoration: none; color: inherit; transition: background .15s ease, padding .15s ease; border-radius: 0; }
   .ap-row:last-child { border-bottom: 1px solid var(--border-subtle); }
   .ap-row:hover { background: var(--surface-sunk); padding-left: 12px; }
-  .ap-row .n { font: 700 18px var(--font-mono); background: linear-gradient(90deg, var(--g-blue), var(--g-purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .ap-row .t { font: 600 18px/1.25 var(--font-display); color: var(--text); }
-  .ap-row .d { display: block; font: 400 14px/1.4 var(--font-body); color: var(--text-muted); margin-top: 2px; }
+  .ap-row .n { font: 700 16px var(--font-mono); background: linear-gradient(90deg, var(--g-blue), var(--g-purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ap-row .t { font: 600 16px/1.25 var(--font-display); color: var(--text); }
+  .ap-row .d { display: block; font: 400 13px/1.35 var(--font-body); color: var(--text-muted); margin-top: 2px; }
   .ap-row .ar { font: 600 16px var(--font-mono); color: var(--text-muted); }
   .ap-row:hover .ar { color: var(--blue-ink); }
 </style>
@@ -37,7 +37,7 @@
 <section class="bx"><div class="bx-in">
   <div class="bx-kick"><i></i>APPENDIX // EVIDENCE AND BACK-UP</div>
   <h1 class="hx-h1">Appendix — <span class="au-display-grad">the evidence behind every number</span></h1>
-  <p class="hx-lede">Everything on the main pages traces back to a public filing or a named source. These eight pages hold the detail, so the story pages can stay short.</p>
+  <p class="hx-lede">Everything on the main pages traces back to a public filing or a named source. These pages hold the detail, so the story pages can stay short.</p>
 
   <div class="ap">
     <div class="ap-read">
@@ -66,7 +66,11 @@
     "a4_macro.html": ["Copper and aluminium market", "The copper ore shortfall, ten years of metal prices and the demand drivers."],
     "a5_how_numbers_built.html": ["How the numbers are built", "The money-flow totals, the 1% sum, the value rule and how agents were scored."],
     "a6_agent_catalogue.html": ["All twelve agents", "What each one reads, what it prepares, who approves it and its value lever."],
-    "a7_plant_floor.html": ["Next horizon: plant floor to purchasing", "How a plant equipment alert can turn into an approved spare-part order."]
+    "a7_plant_floor.html": ["Next horizon: plant floor to purchasing", "How a plant equipment alert can turn into an approved spare-part order."],
+    "18b_priorities.html": ["Twelve agents ranked — detail", "Impact and ease scores for every agent, with filed pools and approvers."],
+    "11b_value_proof.html": ["Find · Build · Prove", "How each agent's modelled value is confirmed, built and measured."],
+    "19_100_days.html": ["100 days to proof — detail", "Week-by-week gates, quick-win agents and their approvers."],
+    "20_ask.html": ["The ask — detail", "Sponsor, data and CFO gate, with what each side brings."]
   };
   var list = (window.HINDALCO_DECK && window.HINDALCO_DECK.appendix) || [];
   var host = document.getElementById("ap-list"), html = "";
