@@ -9,7 +9,7 @@
     { f: "03_money_flow.html",     t: "WHERE THE MONEY GOES",     act: "I · WHY PROCUREMENT" },
     { f: "04_growth_cost.html",    t: "GROWTH VS INPUT COST",     act: "I · WHY PROCUREMENT" },
     { f: "05_three_businesses.html", t: "THREE BUSINESSES",       act: "I · WHY PROCUREMENT" },
-    { f: "06_six_decisions.html",  t: "SIX BUYING DECISIONS",     act: "II · WHERE VALUE LEAKS" },
+    { f: "06_six_decisions.html",  t: "AGENT EXAMPLES",           act: "II · WHERE VALUE LEAKS" },
     { f: "07_seams.html",          t: "GAPS BETWEEN SYSTEMS",     act: "II · WHERE VALUE LEAKS" },
     { f: "08_what_an_agent_does.html", t: "WHAT AN AGENT DOES",   act: "III · WHAT AN AGENT IS" },
     { f: "09_demo.html",           t: "ONE AGENT, ONE DECISION",  act: "III · WHAT AN AGENT IS" },
