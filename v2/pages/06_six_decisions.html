@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Six buying decisions | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<script src="../data/hindalco_research.js"></script>
+<script src="../data/hindalco_value_model.js"></script>
+<style>
+  .sd-rib { display: grid; grid-template-columns: 5fr 1fr; gap: 6px; margin: 0 0 6px; }
+  .sd-rib div { height: 6px; border-radius: 3px; }
+  .sd-ribl { display: grid; grid-template-columns: 5fr 1fr; gap: 6px; font: 600 12px var(--font-mono); letter-spacing: 1.1px; margin-bottom: 10px; }
+  .sd-rec { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 14px; margin-bottom: 12px; border-radius: 10px;
+    background: color-mix(in srgb, var(--g-blue) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--g-blue) 22%, var(--border-subtle));
+    font: 500 13.5px/1.35 var(--font-body); color: var(--text); }
+  .sd-rec b { color: var(--blue-ink); font-weight: 700; }
+  .sd-rec .tag { font: 600 11.5px var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+  .sd { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.23fr); gap: 20px; }
+  .sd-list { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .sd-item { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 12px; cursor: pointer;
+    border: 1px solid transparent; transition: background .15s ease, border-color .15s ease; }
+  .sd-item:hover { background: var(--surface-sunk); }
+  .sd-item.on { background: color-mix(in srgb, var(--c) 8%, var(--surface)); border-color: color-mix(in srgb, var(--c) 35%, transparent); }
+  .sd-item .n { font: 700 14px var(--font-mono); color: var(--c); }
+  .sd-item .t { font: 600 16.5px/1.22 var(--font-display); color: var(--text); }
+  .sd-item .q { display: block; font: 400 13px/1.3 var(--font-body); color: var(--text-muted); margin-top: 2px; }
+  .sd-item .m { text-align: right; white-space: nowrap; }
+  .sd-item .m .mv { display: block; font: 700 14px/1.2 var(--font-mono); color: var(--text); }
+  .sd-item .m .mp { display: block; font: 500 11.5px/1.25 var(--font-mono); color: var(--text-muted); margin-top: 2px; }
+  .sd-item.on .m .mv { color: var(--c); }
+  .sd-stage { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .sd-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .sd-head .hx-lbl { color: var(--c); }
+  .sd-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sd-lever { font: 600 12px var(--font-mono); color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .sd-val { font: 600 12px var(--font-mono); color: var(--green-ink); background: color-mix(in srgb, var(--g-green) 10%, transparent); border: 1px solid color-mix(in srgb, var(--g-green) 28%, transparent); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .sd-q { font: 600 21px/1.28 var(--font-display); color: var(--text); margin: 0; }
+  .sd-hero { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+  .sd-hero .num { font: 700 60px/1 var(--font-display); letter-spacing: -2px; color: var(--c); }
+  .sd-hero .lab { font: 500 14px/1.35 var(--font-body); color: var(--text); margin-top: 6px; max-width: 225px; }
+  .bars { display: flex; flex-direction: column; gap: 11px; }
+  .bar .bl { display: flex; justify-content: space-between; font: 600 12px var(--font-mono); letter-spacing: .6px; color: var(--text-muted); margin-bottom: 5px; }
+  .bar .bt { position: relative; height: 18px; border-radius: 5px; background: var(--surface-sunk); overflow: hidden; display: flex; }
+  .bar .bt i { display: block; height: 100%; }
+  .bar .bt .mk { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+  .sd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .sd-cols .hx-lbl { display: block; margin-bottom: 4px; }
+  .sd-cols p { margin: 0; font: 400 14.5px/1.48 var(--font-body); color: var(--text); }
+  .sd-src { font: 400 12px var(--font-mono); color: var(--text-muted); margin-top: auto; }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>ACT II · WHERE VALUE LEAKS // SIX BUYING DECISIONS</div>
+  <h1 class="hx-h1">Six buying decisions hold the value — <span class="au-display-grad">five happen before any invoice</span></h1>
+  <p class="hx-lede">Procurement is not just paying bills. It is deciding <b>when to buy, at what price, from whom, how to protect against price swings, and how material moves</b> — and only then checking that the bill matches.</p>
+
+  <div class="sd-rib"><div style="background:linear-gradient(90deg,#3186FF,#4B31E3)"></div><div style="background:#12B5CB;opacity:.7"></div></div>
+  <div class="sd-ribl"><span style="color:var(--blue-ink)">01–05 · DECISIONS MADE BEFORE AN INVOICE EXISTS</span><span style="color:var(--cyan-ink)">06 · AFTER THE INVOICE</span></div>
+  <div class="sd-rec"><span id="sd-rec-txt">Modelled across 15 roles: <b>₹1,079 cr/yr</b> (46% of the ₹2,352 cr 1% sensitivity · 86% upstream D1–D5 · Low ₹584 cr).</span><span class="tag">MODELLED ESTIMATE · VALIDATE IN DISCOVERY</span></div>
+
+  <div class="sd">
+    <div class="hx-card sd-list" id="sd-list"></div>
+    <div class="hx-card sd-stage" id="sd-stage">
+      <div class="sd-head"><span class="hx-lbl" id="sd-k"></span><div class="sd-badges"><span class="sd-val" id="sd-val"></span><span class="sd-lever" id="sd-lev"></span></div></div>
+      <p class="sd-q" id="sd-q"></p>
+      <div class="sd-hero"><div><div class="num" id="sd-num"></div><div class="lab" id="sd-lab"></div></div><div class="bars" id="sd-bars"></div></div>
+      <div class="sd-cols">
+        <div><span class="hx-lbl" style="color:var(--red-ink)">What goes wrong today</span><p id="sd-prob"></p></div>
+        <div><span class="hx-lbl" style="color:var(--green-ink)">What an agent prepares — a person decides</span><p id="sd-agent"></p></div>
+      </div>
+      <div class="sd-src" id="sd-src"></div>
+    </div>
+  </div>
+  <div class="src-line">Sources: Hindalco FY26 Integrated Annual Report (notes 8A, 12D, 19, 24, 34; pp. 266–282); Novelis FY26 Form 10-K (pp. 9–11, 38–39); Q1 FY27 earnings call. Evidence: <a href="a3_six_domain_evidence.html">A3</a> · Value build: <a href="a5_how_numbers_built.html">A5</a>. Click any decision.</div>
+</div></section>
+
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> When people hear "procurement and AI" they think of invoice checking. That is only decision six. The bigger money is in the five decisions made before any invoice exists — when to buy coal, how to protect against metal price swings, which suppliers are risky, whether a project bid is fair, and whether material arrives without tying up cash.</p>
+  <p><b>Walk through one or two</b> (capex/spares D4 at ₹421 cr and purchasing D1 at ₹329 cr land best), then: "Decision six is ₹154 cr — still worth doing in the first 100 days because it is the fastest way to prove the numbers on your own records."</p>
+  <p><b>If asked "how much is in each?":</b> Across all 15 roles, our modelled estimate totals ₹1,078.7 cr/yr Base (₹583.7 cr Low) — 45.9% of the ₹2,352 cr 1% sensitivity on page 03, with 86.2% of non-productivity value in upstream decisions D1–D5 (87.8% in Low). ₹877.5 cr is recurring P&amp;L plus capacity (₹840.7 cr recurring P&amp;L — 2.21% of EBITDA — plus ₹36.8 cr non-cash capacity) and ₹201.2 cr is capex avoidance (0.64% of FY26 Capex); working capital and LC finance stay strictly in Cash outside the total. Every number is a modelled estimate to be validated with Hindalco's actuals in discovery (full build in appendix A5).</p>
+</aside>
+
+<script>
+(function () {
+  var D = [
+    { c: "#3186FF", t: "Purchasing & timing", q: "When should we buy coal, scrap and ore — and at what price?", m: "₹1.90L cr materials",
+      lev: "INTEGRITY · RECOVERY", num: "30.7%", lab: "of India's coal bought on volatile auctions (Q4 FY26)",
+      bars: [{ l: "INDIA COAL SOURCING", segs: [[61, "#BDC1C6", "Linkage 61%"], [30.7, "#3186FF", "Auction 30.7%"], [8.3, "#00AF57", "Other ~8%"]] },
+             { l: "NOVELIS RECYCLED CONTENT · 61% TODAY → 75% TARGET", segs: [[61, "#00AF57"]], mark: 75 }],
+      prob: "Auction coal can spike to ₹1,500 per million kilocalories before the monsoon; buyers juggle grade history, rail freight and stock levels in spreadsheets; scrap and ore choices are made without a full cost picture.",
+      agent: "A <b>coal bid advisor</b> combines auction notices, past grade slippage, rail freight and stock to propose a bid ceiling. Scrap-mix and ore-ranking advisors do the same for metal.",
+      src: "FY26 IAR note 19 (pp. 266–267) · Novelis 10-K p. 11 · Q4 FY26 presentation" },
+    { c: "#E8710A", t: "Hedging & price risk", q: "Are our hedges still matched to the metal we actually received?", m: "₹2,088 cr hedge loss",
+      lev: "INTEGRITY", num: "+144%", lab: "jump in Novelis' local metal premium — a cost that cannot be hedged",
+      bars: [{ l: "LOCAL PREMIUM FY25 · $367 / TONNE", segs: [[41, "#BDC1C6"]] }, { l: "LOCAL PREMIUM FY26 · $895 / TONNE", segs: [[100, "#E8710A"]] }],
+      prob: "Ships arrive late and the pricing period of the physical metal drifts away from its hedge; US tariffs at 50%; the timing gap between buying and selling metal swung by $585M.",
+      agent: "A <b>hedge-match watcher</b> links live shipment dates to the treasury's hedge book and flags breaks the same day, with a suggested fix for treasury to approve.",
+      src: "FY26 IAR notes 24 & 34 · Novelis 10-K pp. 9, 38–39" },
+    { c: "#FC413D", t: "Supplier risk & carbon rules", q: "Which suppliers could fail us — or cost us a carbon penalty?", m: "26,881 suppliers",
+      lev: "INTEGRITY · UPTIME", num: "44%", lab: "of supplier sites audited on-site rated high ESG risk (20 of 45)",
+      bars: [{ l: "TOP 10 OF 27 TRADERS = 91.2% OF TRADER SPEND (INDIA)", segs: [[91.2, "#FC413D"]] }, { l: "HIGH-RISK SITES · 20 OF 45 AUDITED", segs: [[44, "#FC413D"]] }],
+      prob: "45% of India spend runs through 27 trading houses; mine and port shocks hit without warning; the EU's carbon border tax (about €80/t) applies at 10 Novelis plants unless suppliers prove their real emissions.",
+      agent: "A <b>supplier-risk radar</b> watches mines, ports and suppliers around the clock and prepares alternate-source plans; a <b>carbon-proof collector</b> gathers suppliers' emission certificates.",
+      src: "FY26 IAR pp. 266–275 (BRSR) · Q1 FY27 call" },
+    { c: "#4B31E3", t: "Sourcing, projects & spares", q: "Are we paying a fair price for projects, spares and services?", m: "~$10B capex",
+      lev: "INTEGRITY", num: "+123%", lab: "rise in new capital commitments in one year (to ₹13,210 cr)",
+      bars: [{ l: "CAPITAL COMMITMENTS FY25 · ₹5,921 CR", segs: [[45, "#BDC1C6"]] }, { l: "CAPITAL COMMITMENTS FY26 · ₹13,210 CR", segs: [[100, "#4B31E3"]] }],
+      prob: "A ~$10B expansion (≈₹52,000 cr in India plus a $5B US plant) while 48 plants and 17 mines spend ₹9,477 cr a year on spares and repairs and hold ~9 months of spares stock.",
+      agent: "A <b>capex bid checker</b> compares hundreds of pages of bids with a bottom-up fair cost and flags hidden scope gaps before award; a <b>spares de-duplicator</b> finds the same part stocked under different codes.",
+      src: "FY26 IAR notes 8A & 19, p. 266 · Novelis 10-K" },
+    { c: "#12B5CB", t: "Logistics & working capital", q: "Is material arriving on time — without tying up cash?", m: "₹75,517 cr stock",
+      lev: "UPTIME · CASH", num: "+107%", lab: "rise in raw materials still in transit (to ₹15,022 cr)",
+      bars: [{ l: "IN TRANSIT FY25 · ₹7,256 CR", segs: [[48, "#BDC1C6"]] }, { l: "IN TRANSIT FY26 · ₹15,022 CR", segs: [[100, "#12B5CB"]] }],
+      prob: "Inventories rose 54.7% in a year; ships wait at port and rail rakes run short; ₹6,217 cr freight; letters of credit of 90–225 days and $1.26B of supplier financing to manage.",
+      agent: "A <b>port-to-plant control tower</b> predicts port and rail delays 7–14 days early so planners can re-route or re-stock before a plant runs short.",
+      src: "FY26 IAR notes 8A & 12D, p. 282 · Novelis 10-K note 1" },
+    { c: "#00AF57", t: "Contract & bill execution", q: "Did we pay exactly what the contract says?", m: "₹54,214 cr copper ore",
+      lev: "INTEGRITY", num: "1–3%", lab: "of spend typically lost after signing (industry benchmark)",
+      bars: [{ l: "COPPER ORE SETTLED EACH YEAR · ₹54,214 CR", segs: [[100, "#00AF57"]] }, { l: "CONTRACT WORKERS ON BILLS · 40,765", segs: [[70, "#00AF57"]] }],
+      prob: "Copper cargoes are settled on lab tests and price dates months after arrival; contractor bills, project variations and coal-grade claims are checked by hand against contracts.",
+      agent: "A <b>bill &amp; settlement checker</b> reads the contract, the bill and the evidence, does the maths exactly, and proposes release, deduct or hold — the engineer-in-charge decides.",
+      src: "FY26 IAR note 19 · BRSR · McKinsey & Company (2026), Closing the gap between negotiated and realized value (1–3%)" }
+  ];
+  var V = window.HINDALCO_VALUE;
+  var DEC_IDS = ["D1", "D2", "D3", "D4", "D5", "D6"];
+  var fmtCr = function (inr) { return "\u20B9" + Math.round(inr / 1e7).toLocaleString("en-IN") + " cr"; };
+  if (V && V.estate) {
+    var e = V.estate;
+    document.getElementById("sd-rec-txt").innerHTML =
+      'Modelled across 15 roles: <b>' + fmtCr(e.total) + '/yr</b> (' + Math.round(e.pctOfOnePct) + '% of the \u20B92,352 cr 1% sensitivity \u00B7 ' + Math.round(e.upstreamShare) + '% upstream D1\u2013D5 \u00B7 Low ' + fmtCr(e.low) + ').';
+  }
+  var list = document.getElementById("sd-list"), stage = document.getElementById("sd-stage");
+  list.innerHTML = D.map(function (d, i) {
+    var bd = V && V.estate && V.estate.byDecision[DEC_IDS[i]];
+    var mv = bd ? fmtCr(bd.total) + "/yr" : "";
+    return '<div class="sd-item" data-i="' + i + '" style="--c:' + d.c + '"><span class="n">0' + (i + 1) + '</span><span><span class="t">' + d.t + '</span><span class="q">' + d.q + '</span></span><span class="m"><span class="mv">' + mv + '</span><span class="mp">' + d.m + '</span></span></div>';
+  }).join("");
+  function set(i) {
+    var d = D[i], did = DEC_IDS[i], bd = V && V.estate && V.estate.byDecision[did];
+    stage.style.setProperty("--c", d.c);
+    list.querySelectorAll(".sd-item").forEach(function (e) { e.classList.toggle("on", +e.dataset.i === i); });
+    document.getElementById("sd-k").textContent = "0" + (i + 1) + " · " + d.t.toUpperCase();
+    document.getElementById("sd-lev").textContent = d.lev;
+    var valEl = document.getElementById("sd-val");
+    if (bd) {
+      var extra = bd.capex > 0 ? " · incl. " + fmtCr(bd.capex) + " capex" : (did === "D5" ? " · + cash outside" : "");
+      valEl.textContent = "MODELLED ESTIMATE: " + fmtCr(bd.total) + "/yr (Low " + fmtCr(bd.low) + extra + ")";
+    } else {
+      valEl.textContent = "";
+    }
+    document.getElementById("sd-q").textContent = d.q;
+    document.getElementById("sd-num").textContent = d.num;
+    document.getElementById("sd-lab").textContent = d.lab;
+    document.getElementById("sd-prob").textContent = d.prob;
+    document.getElementById("sd-agent").innerHTML = d.agent;
+    document.getElementById("sd-src").textContent = "Source: " + d.src;
+    document.getElementById("sd-bars").innerHTML = d.bars.map(function (b) {
+      var segs = b.segs.map(function (s) { return '<i style="width:' + s[0] + '%;background:' + s[1] + '" title="' + (s[2] || "") + '"></i>'; }).join("");
+      var labs = b.segs.filter(function (s) { return s[2]; }).map(function (s) { return '<span style="color:' + (s[1] === "#BDC1C6" ? "var(--text-muted)" : s[1]) + '">' + s[2] + '</span>'; }).join("");
+      return '<div class="bar"><div class="bl"><span>' + b.l + '</span></div><div class="bt">' + segs + (b.mark ? '<span class="mk" style="left:' + b.mark + '%"></span>' : '') + '</div>' +
+        (labs ? '<div class="bl" style="margin:5px 0 0">' + labs + '</div>' : '') + '</div>';
+    }).join("");
+  }
+  list.querySelectorAll(".sd-item").forEach(function (e) {
+    e.addEventListener("click", function () { set(+e.dataset.i); });
+    e.addEventListener("mouseenter", function () { set(+e.dataset.i); });
+  });
+  set(0);
+})();
+</script>
+</body>
+</html>

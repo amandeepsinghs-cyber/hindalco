@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .hx-lede { margin-bottom: 14px; max-width: none; }
+  .ar-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ar-trace { font: 500 13.5px var(--font-display); color: var(--blue-ink); background: var(--surface); border: 1px solid var(--g-blue); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .ar-trace:hover, .ar-trace.on { background: var(--g-blue); color: #FFF; }
+  .ar-trace:first-of-type { margin-left: 10px; }
+  .ar-grid { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 22px; align-items: start; }
+  .ar-env { position: relative; border-radius: 22px; padding: 2px; background: var(--boundary-grad); }
+  .ar-env-in { border-radius: 20px; background: var(--surface); padding: 4px 22px 6px; }
+  .ar-env-tag { position: absolute; top: -12px; right: 22px; font: 600 12px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--red-ink); background: var(--canvas); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-subtle); }
+  .ar-lane { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+  .ar-lane:last-child { border-bottom: 0; }
+  .ar-ln { font: 600 12px var(--font-mono); color: var(--lc); letter-spacing: 1px; }
+  .ar-lt { font: 600 16px/1.25 var(--font-display); color: var(--text); margin-top: 2px; }
+  .ar-ls { font-size: 13px; color: var(--text-muted); line-height: 1.35; margin-top: 2px; }
+  .ar-nodes { display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; }
+  #arData { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ar-node { display: inline-flex; align-items: center; gap: 8px; padding: 6px; border-radius: 14px; border: 1px solid transparent; cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s, transform .2s, opacity .25s; background: transparent; font: inherit; color: inherit; text-align: left; min-width: 0; }
+  .ar-node img { width: 36px; height: 36px; flex: none; }
+  .ar-node b { display: block; font: 500 14px var(--font-display); color: var(--text); line-height: 1.2; }
+  .ar-node small { display: block; font-size: 12px; color: var(--text-muted); }
+  .ar-node:hover, .ar-node.sel { background: var(--surface-sunk); border-color: var(--border-subtle); }
+  .ar-node.hot { border-color: var(--g-blue); box-shadow: 0 0 0 4px rgba(49,134,255,.16); background: var(--surface); transform: translateY(-1px); }
+  .ar-ge-mark { display: inline-flex; align-items: center; background: #121317; border-radius: 10px; padding: 11px 14px; }
+  .ar-node .ar-ge-mark img { width: auto; height: 18px; }
+  .ar-mg-logos { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+  .ar-node .ar-mg-logos img { width: 17px; height: 17px; }
+  .ar-monos { display: flex; flex: none; }
+  .ar-mono { width: 30px; height: 30px; box-shadow: -2px 0 0 var(--surface); border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center; font: 600 11.5px var(--font-mono); color: var(--purple-ink); border: 1.5px solid var(--g-purple); background: var(--surface); margin-left: -4px; }
+  .ar-mono:first-child { margin-left: 0; }
+  .ar-run { transition: opacity .25s; }
+  .ar-run.fade { opacity: 0; }
+  .ar-side { display: flex; flex-direction: column; gap: 14px; }
+  .ar-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 14px 18px; box-shadow: var(--shadow-sm); }
+  .ar-card h3 { margin: 0 0 4px; font: 600 16px var(--font-display); color: var(--text); display: flex; align-items: center; gap: 10px; }
+  .ar-card h3 img { width: 28px; height: 28px; }
+  .ar-card p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+  .ar-card .why { margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--g-green); font-size: 14px; color: var(--text); line-height: 1.45; }
+  .ar-card .prod { display: inline-block; margin-top: 10px; font: 500 12px var(--font-mono); color: var(--blue-ink); }
+  #arDetail { min-height: 214px; }
+  .ar-gov { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+  .ar-gov li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.35; color: var(--text-muted); padding: 3px 6px; margin: 0 -6px; border-radius: 8px; transition: background .2s, box-shadow .2s; }
+  .ar-gov li img { width: 22px; height: 22px; }
+  .ar-gov li b { color: var(--text); font-weight: 500; }
+  .ar-gov li.hot { background: rgba(49,134,255,.10); box-shadow: inset 0 0 0 1px var(--g-blue); }
+  .ar-gov-ic { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--g-green); color: var(--green-ink); font: 600 12px/19px var(--font-display); text-align: center; }
+  .ar-steps { counter-reset: s; list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; color: var(--text-dim); }
+  .ar-steps li { padding: 2px 0 2px 28px; position: relative; transition: color .2s; line-height: 1.4; }
+  .ar-steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; border: 1px solid var(--border-strong); font: 500 11px/19px var(--font-mono); text-align: center; }
+  .ar-steps li.on { color: var(--text); }
+  .ar-steps li.on::before { background: var(--g-blue); border-color: var(--g-blue); color: #FFF; }
+  .src-line { margin-top: 12px; font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { .ar-node, .ar-run { transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>ACT V · BUILD &amp; GOVERN // ARCHITECTURE</div>
+  <h1 class="hx-h1">Built on the systems you have — <span class="au-display-grad">governed end to end</span></h1>
+  <p class="hx-lede">Agents read data <b>where it already lives</b>, and <b>your ERP stays the system of record</b>. Click any part, switch where it runs, or trace a request.</p>
+  <div class="ar-bar">
+    <span class="bx-lbl">Runs on</span>
+    <div class="bx-seg" role="group" aria-label="Where the agents run" id="arSeg">
+      <button data-rt="gc" aria-pressed="true"><img src="../assets/media/gcp/VertexAI.svg" alt="">Google Cloud, India regions</button>
+      <button data-rt="op" aria-pressed="false"><img src="../assets/media/gcp/DistributedCloud.svg" alt="">On-premises &amp; air-gapped</button>
+      <button data-rt="mc" aria-pressed="false"><img src="../assets/media/gcp/HybridMulticloud.svg" alt="">Other clouds</button>
+    </div>
+    <button class="ar-trace" data-tr="coal">▶ Trace: coal bid</button>
+    <button class="ar-trace" data-tr="po">▶ Trace: plant alert → approved purchase order</button>
+  </div>
+  <div class="ar-grid">
+    <div>
+    <div class="ar-env"><span class="ar-env-tag">Governed end to end</span><div class="ar-env-in">
+      <div class="ar-lane" style="--lc: var(--blue-ink)">
+        <div><div class="ar-ln">01 · EXPERIENCE</div><div class="ar-lt">Where people decide</div><div class="ar-ls">Ask, review, approve</div></div>
+        <div class="ar-nodes">
+          <button class="ar-node ar-ge" data-k="ge" data-base="ge"><span class="ar-ge-mark"><img src="../assets/media/gemini_enterprise_logo.svg" alt="Gemini Enterprise"></span></button>
+          <button class="ar-node" data-k="apps" data-base="apps"><img src="../assets/media/gcp/CloudRun.svg" alt=""><span><b>Custom apps</b><small>Cloud Run</small></span></button>
+          <button class="ar-node" data-k="erpui"><img src="../assets/media/gcp/IntegrationServices.svg" alt=""><span><b>Inside your ERP</b><small>Approval screens</small></span></button>
+        </div>
+      </div>
+      <div class="ar-lane" style="--lc: var(--purple-ink)">
+        <div><div class="ar-ln">02 · AGENTS</div><div class="ar-lt">Orchestrator + specialists</div><div class="ar-ls">Each with a clear scope</div></div>
+        <div class="ar-nodes">
+          <button class="ar-node" data-k="orch"><img src="../assets/media/gcp/Agents.svg" alt=""><span><b>Orchestrator</b><small>Plans, routes, ranks</small></span></button>
+          <button class="ar-node" data-k="spec"><span class="ar-monos"><span class="ar-mono">CB</span><span class="ar-mono">BS</span><span class="ar-mono">SP</span></span><span><b>Specialists</b><small>Coal bid · settlement · spares</small></span></button>
+          <button class="ar-node" data-k="model" data-base="model"><img src="../assets/media/brand/gemini_spark_fullcolor_768.png" alt=""><span><b>Model Garden</b><span class="ar-mg-logos"><img src="../assets/media/models/gemini-color.svg" alt="Gemini" title="Gemini"><img src="../assets/media/models/claude-color.svg" alt="Claude" title="Claude"><img src="../assets/media/models/gemma-color.svg" alt="Gemma" title="Gemma"></span></span></button>
+          <button class="ar-node" data-k="memory" data-base="memory"><img src="../assets/media/gcp/VertexAI.svg" alt=""><span><b>Memory Bank</b><small>Agent Platform</small></span></button>
+        </div>
+      </div>
+      <div class="ar-lane" style="--lc: var(--green-ink)">
+        <div><div class="ar-ln">03 · TOOLS &amp; ENGINES</div><div class="ar-lt">Models and code compute</div><div class="ar-ls">The agent never guesses a number</div></div>
+        <div class="ar-nodes">
+          <button class="ar-node" data-k="models" data-base="models"><img src="../assets/media/gcp/AIMachineLearning.svg" alt=""><span><b>Price &amp; forecast models</b><small>BigQuery ML</small></span></button>
+          <button class="ar-node" data-k="calc"><img src="../assets/media/gcp/Compute.svg" alt=""><span><b>Calculation code</b><small>Settlement maths, bid levels</small></span></button>
+          <button class="ar-node" data-k="apis" data-base="apis"><img src="../assets/media/gcp/Apigee.svg" alt=""><span><b>Enterprise APIs</b><small>Apigee · to your ERP</small></span></button>
+          <button class="ar-node" data-k="mcp"><img src="../assets/media/gcp/IntegrationServices.svg" alt=""><span><b>MCP · A2A</b><small>Open protocols</small></span></button>
+        </div>
+      </div>
+      <div class="ar-lane" style="--lc: var(--cyan-ink)">
+        <div><div class="ar-ln">04 · DATA, WHERE IT LIVES</div><div class="ar-lt">Connected, not copied</div><div class="ar-ls">Every answer cites its source</div></div>
+        <div class="ar-nodes ar-run" id="arData"></div>
+      </div>
+      <div class="ar-lane" style="--lc: var(--blue-ink)">
+        <div><div class="ar-ln">05 · RUNTIME</div><div class="ar-lt" id="arRtTitle">Google Cloud</div><div class="ar-ls">Same agent, same governance</div></div>
+        <div class="ar-nodes ar-run" id="arRun"></div>
+      </div>
+    </div></div>
+    <div class="src-line">Hindalco systems named in the FY26 Integrated Annual Report: core ERP, coal tracking system, reliability models on &gt;500 critical plant assets. Google Cloud India regions: Mumbai and Delhi.</div>
+    </div>
+    <aside class="ar-side">
+      <div class="ar-card" id="arDetail"></div>
+      <div class="ar-card"><h3>Governance on every layer</h3>
+        <ul class="ar-gov">
+          <li data-gov="id"><img src="../assets/media/gcp/SecurityIdentity.svg" alt=""><span><b>Identity per agent</b> — least privilege</span></li>
+          <li data-gov="reg"><img src="../assets/media/gcp/Agents.svg" alt=""><span><b>Agent registry</b> — every agent owned, can be switched off</span></li>
+          <li data-gov="gw"><img src="../assets/media/gcp/Networking.svg" alt=""><span><b>Governed traffic</b> — Agent Gateway on every call</span></li>
+          <li data-gov="armor"><img src="../assets/media/gcp/SecurityCommandCenter.svg" alt=""><span><b>Prompt safety</b> — Model Armor screens inputs</span></li>
+          <li data-gov="perim"><img src="../assets/media/gcp/Networking.svg" alt=""><span><b>Stays in India</b> — VPC Service Controls, your keys</span></li>
+          <li data-gov="appr"><span class="ar-gov-ic" aria-hidden="true">✓</span><span><b>Human approval</b> — a named person, within their authority</span></li>
+          <li data-gov="audit"><img src="../assets/media/gcp/BigQuery.svg" alt=""><span><b>Audit</b> — every step logged in BigQuery</span></li>
+          <li data-gov="eval"><img src="../assets/media/gcp/VertexAI.svg" alt=""><span><b>Evaluated</b> — tested before and after go-live</span></li>
+        </ul></div>
+    </aside>
+  </div>
+</div>
+<script>
+(function () {
+  var G = "../assets/media/gcp/", M = "../assets/media/";
+  var RT = {
+    gc: { t: "Google Cloud, India regions",
+          d: [["IntegrationServices.svg","Your ERP","Orders, receipts, invoices","erp"],["Databases.svg","Coal tracking system","Rakes, stock, grades","coal"],["AIMachineLearning.svg","Plant historians","+ reliability models","plant"],["Cloud_Storage.svg","Contracts &amp; PDFs","Bids, lab reports","docs"],["Marketplace.svg","Market feeds","Metal prices, auctions, freight","mkt"],["BigQuery.svg","BigQuery","One governed copy","bq"]],
+          n: [["VertexAI.svg","Agent Runtime","Managed agent runtime","rt_ae"],["CloudRun.svg","Cloud Run","Serverless containers","rt_cr"],["GKE.svg","GKE","Kubernetes","rt_gke"]] },
+    op: { t: "On-premises & air-gapped",
+          d: [["IntegrationServices.svg","Your ERP","On-site connectors","erp"],["Databases.svg","Coal tracking system","Read on-site","coal"],["AIMachineLearning.svg","Plant historians","Never leave the plant","plant_op"],["Cloud_Storage.svg","Contracts &amp; PDFs","GDC object storage","docs_op"],["Marketplace.svg","Market feeds","Imported on a schedule","mkt"],["AlloyDB.svg","AlloyDB Omni","Records &amp; search on-site","alloy"]],
+          n: [["DistributedCloud.svg","GDC air-gapped","Never connects out","rt_gdc"],["DistributedCloud.svg","GDC connected","Managed from Google Cloud","rt_gdcc"],["GKE.svg","GKE on GDC","Agents as containers","rt_gke"]],
+          ov: {
+            ge: ["DistributedCloud.svg","Agent workspace","On-site · ask, review, approve","ge_op"],
+            apps: ["GKE.svg","Custom apps","Containers on GDC","apps_op"],
+            model: ["#gemma","Models on-site","Gemini on GDC · Gemma","model_op"],
+            memory: ["AlloyDB.svg","Sessions &amp; memory","On AlloyDB Omni","memory_op"],
+            models: ["AIMachineLearning.svg","Price &amp; forecast models","Agent Platform on GDC","models_op"],
+            apis: ["IntegrationServices.svg","Enterprise APIs","Site API gateway","apis_op"]
+          },
+          gov: { gw: "<b>Governed traffic</b> — site gateway; no route to the internet", perim: "<b>Stays on site</b> — the air gap itself, keys held locally", audit: "<b>Audit</b> — every step logged on-site", armor: "<b>Prompt safety</b> — filters run on-site" } },
+    mc: { t: "Other clouds",
+          d: [["IntegrationServices.svg","Your ERP","Orders, receipts, invoices","erp"],["Databases.svg","Coal tracking system","Rakes, stock, grades","coal"],["AIMachineLearning.svg","Plant historians","+ reliability models","plant"],["HybridMulticloud.svg","Data in other clouds","Stays where it is","mc_data"],["Marketplace.svg","Market feeds","Metal prices, auctions, freight","mkt"],["BigQuery.svg","BigQuery Omni","Queries it in place","bqomni"]],
+          n: [["HybridMulticloud.svg","GKE fleet","One fleet across clouds","rt_mc"],["GKE.svg","Attached clusters","Managed as one","rt_att"],["GKE.svg","Containers","Same agent image","rt_gke"]] }
+  };
+  var D = {
+    intro: { img: M + "brand/gemini_spark_fullcolor_768.png", t: "The rule behind every agent", p: "Models and code compute. Agents reason over what was computed and prepare the decision. A named Hindalco approver decides.", why: "Nothing here can post to your ERP on its own: an order, payment or award is posted only after a named person approves.", prod: "Click any component for detail" },
+    ge: { img: M + "gemini_enterprise_logo.svg", dark: 1, t: "Gemini Enterprise", p: "Where buyers, approvers and plant teams find, use and approve their agents — no-code, low-code and code agents side by side.", why: "One front door means one identity, one audit trail and one place to switch an agent off.", prod: "Gemini Enterprise" },
+    apps: { img: G + "CloudRun.svg", t: "Custom applications", p: "Purpose-built screens — a coal desk cockpit, a settlement workbench — when a chat window is not enough.", why: "The buyer keeps their context; the agent sits inside it.", prod: "Cloud Run" },
+    erpui: { img: G + "IntegrationServices.svg", t: "Inside your ERP", p: "The agent's cited recommendation appears inside the ERP approval screen the approver already uses.", why: "Nobody changes tools. Approval stays in the ERP, under your delegation of authority.", prod: "Application Integration · Apigee" },
+    orch: { img: G + "Agents.svg", t: "Orchestrator", p: "Breaks a request into steps, routes each to the right specialist, and ranks what matters most.", why: "Specialists stay simple and testable; the orchestrator carries the plan.", prod: "Agent Development Kit · A2A" },
+    spec: { img: G + "Agents.svg", t: "Specialist agents", p: "Each of the 12 procurement agents has one clear job — coal bid advisor, bill & settlement checker, spares de-duplicator and so on.", why: "A clear scope is what makes an agent testable, and therefore trustworthy.", prod: "Agent Development Kit" },
+    model: { img: M + "brand/gemini_spark_fullcolor_768.png", t: "The model", p: "Gemini by default, plus partner and open models in Model Garden, chosen per task and swapped without a rebuild.", why: "The right model per task keeps hundreds of daily runs affordable.", prod: "Gemini on Agent Platform · Model Garden" },
+    memory: { img: G + "VertexAI.svg", t: "Memory", p: "Keeps the facts that matter between sessions: last auction's result, a supplier's open claims, decisions already taken.", why: "A coal bid advisor that remembers the last ten auctions is worth more than one that starts cold.", prod: "Agent Platform Sessions · Memory Bank" },
+    models: { img: G + "AIMachineLearning.svg", t: "Price & forecast models", p: "Auction-price ranges, demand and lead-time forecasts, built on your own history.", why: "If two models disagree, the agent withholds advice — and says why.", prod: "Gemini Enterprise Agent Platform · BigQuery ML" },
+    calc: { img: G + "Compute.svg", t: "Calculation code", p: "Exact, tested code for settlement maths, price formulas and bid levelling — not a language model doing arithmetic.", why: "Every rupee in a recommendation can be recomputed and checked.", prod: "Cloud Run · your existing rules" },
+    apis: { img: G + "Apigee.svg", t: "Enterprise APIs", p: "Your ERP, contract tool and supplier portal exposed as governed APIs. Agents read; writes happen only after approval.", why: "One policy layer for every tool an agent may call.", prod: "Apigee" },
+    mcp: { img: G + "IntegrationServices.svg", t: "Open protocols", p: "MCP connects agents to tools and data; A2A lets agents — ours, yours or a partner's — work together.", why: "Open standards mean no lock-in to one agent vendor.", prod: "MCP · A2A · MCP Toolbox for Databases" },
+    erp: { img: G + "IntegrationServices.svg", t: "Your ERP", p: "Purchase orders, goods receipts, invoices, contracts and vendor master — read through governed connectors.", why: "ERP stays the system of record. No rip-and-replace.", prod: "Connectors · Apigee" },
+    coal: { img: G + "Databases.svg", t: "Coal tracking system", p: "Rakes in transit, stock at each plant, and grade by source.", why: "A bid ceiling should reflect what is already on the way.", prod: "Connectors" },
+    plant: { img: G + "AIMachineLearning.svg", t: "Plant historians & reliability models", p: "Readings and asset-health alerts from the plants. Hindalco already runs reliability models on more than 500 critical assets.", why: "A plant alert can start a spares check before the breakdown, not after.", prod: "One-way connectors" },
+    docs: { img: G + "Cloud_Storage.svg", t: "Contracts & PDFs", p: "Bids, contracts, lab reports and certificates, stored and read with page-level citations.", why: "Every finding points to the page it came from.", prod: "Cloud Storage · Document AI" },
+    mkt: { img: G + "Marketplace.svg", t: "Market feeds", p: "Metal prices (LME), coal auction results and freight rates, from the providers you already subscribe to.", why: "The agent knows today's market, not last month's spreadsheet.", prod: "Connectors · BigQuery" },
+    bq: { img: G + "BigQuery.svg", t: "BigQuery", p: "One governed copy of the facts agents use, with analytics and search on top — and the log of every agent step.", why: "One place to train the models, ground the agents and audit them.", prod: "BigQuery" },
+    plant_op: { img: G + "AIMachineLearning.svg", t: "Plant historians, on-site", p: "Agents read plant data inside the site boundary; there is no route out and none needed.", why: "For plants where readings may not leave at all.", prod: "On-site connectors" },
+    docs_op: { img: G + "Cloud_Storage.svg", t: "Documents, on-site", p: "Contracts, bids and lab reports stored on-site in open formats.", why: "The same pattern, inside the fence.", prod: "Google Distributed Cloud object storage" },
+    alloy: { img: G + "AlloyDB.svg", t: "AlloyDB Omni", p: "Database with built-in vector search, running on-site.", why: "Records and search indexes for grounding stay on-site.", prod: "AlloyDB Omni on GDC" },
+    mc_data: { img: G + "HybridMulticloud.svg", t: "Data in other clouds", p: "Data stays in the other cloud's own storage; nothing is migrated to start.", why: "No migration project stands between you and the first agent.", prod: "Connectors · open table formats" },
+    bqomni: { img: G + "BigQuery.svg", t: "BigQuery Omni", p: "BigQuery runs next to the data in another cloud and queries it in place.", why: "One SQL and one governance model across clouds.", prod: "BigQuery Omni" },
+    rt_ae: { img: G + "VertexAI.svg", t: "Agent Runtime", p: "Managed runtime for agents: scaling, sessions, memory and evaluation built in, in India regions.", why: "Fastest path from a built agent to a governed, running one.", prod: "Agent Runtime on Gemini Enterprise Agent Platform" },
+    rt_cr: { img: G + "CloudRun.svg", t: "Cloud Run", p: "Agents and their apps as serverless containers.", why: "Pay per use; scale to zero between auctions.", prod: "Cloud Run" },
+    rt_gke: { img: G + "GKE.svg", t: "Containers on Kubernetes", p: "The same agent image runs in Google Cloud, on-premises, or in another cloud.", why: "Portability is a property of the agent, not of the hosting deal.", prod: "GKE · GKE on GDC · attached clusters" },
+    rt_gdc: { img: G + "DistributedCloud.svg", t: "GDC air-gapped", p: "Google Cloud services in your own plant or data centre, with no connection out, ever.", why: "For data and models that must never leave a site.", prod: "Google Distributed Cloud air-gapped" },
+    rt_gdcc: { img: G + "DistributedCloud.svg", t: "GDC connected", p: "The same services on-site, managed from Google Cloud.", why: "Local processing without running the platform yourself.", prod: "Google Distributed Cloud connected" },
+    rt_mc: { img: G + "HybridMulticloud.svg", t: "GKE fleet", p: "One fleet of clusters across clouds, with shared policy and rollout.", why: "One policy and one rollout process, wherever the agent runs.", prod: "GKE fleet management" },
+    rt_att: { img: G + "GKE.svg", t: "Attached clusters", p: "Existing clusters in another cloud registered to the fleet and managed from Google Cloud.", why: "Use what you already run.", prod: "GKE attached clusters" },
+    ge_op: { img: G + "DistributedCloud.svg", t: "Agent workspace on-site", p: "Where each person asks, reviews and approves, served from inside the site.", why: "One front door on-site: one identity, one audit trail.", prod: "Custom app on Google Distributed Cloud" },
+    apps_op: { img: G + "GKE.svg", t: "Custom apps, on-site", p: "The same cockpits and workbenches, served as containers inside the site.", why: "Same screens, same agents, no route out.", prod: "GKE on GDC" },
+    model_op: { img: M + "models/gemma-color.svg", t: "Models on-site", p: "Gemini on Google Distributed Cloud, or open-weight Gemma you host yourself.", why: "Sovereignty without giving up the model.", prod: "Gemini on GDC · Gemma" },
+    memory_op: { img: G + "AlloyDB.svg", t: "Sessions & memory, on-site", p: "Conversation state and remembered facts kept in an on-site database.", why: "The agent still remembers, offline.", prod: "Agent Development Kit · AlloyDB Omni" },
+    models_op: { img: G + "AIMachineLearning.svg", t: "Models, on-site", p: "Forecast and reliability models trained and served on-site.", why: "If models disagree, the agent withholds advice — and says why.", prod: "Agent Platform on Google Distributed Cloud" },
+    apis_op: { img: G + "IntegrationServices.svg", t: "Enterprise APIs, on-site", p: "ERP and plant systems reached through the site's own API gateway.", why: "One policy layer, inside the fence.", prod: "Your site API gateway" }
+  };
+  var detail = document.getElementById("arDetail");
+  function show(k) {
+    var d = D[k] || D.intro;
+    detail.innerHTML = '<h3><img src="' + d.img + '" alt=""' + (d.dark ? ' style="background:#121317;border-radius:8px;padding:5px"' : '') + '>' + d.t + '</h3><p>' + d.p + '</p><div class="why">' + d.why + '</div><span class="prod">' + d.prod + '</span>';
+    document.querySelectorAll(".ar-node.sel").forEach(function (n) { n.classList.remove("sel"); });
+    document.querySelectorAll('[data-k="' + k + '"]').forEach(function (n) { n.classList.add("sel"); });
+  }
+  var timers = [], tracing = false;
+  function clearHot() { document.querySelectorAll(".ar-node.hot, .ar-gov li.hot").forEach(function (n) { n.classList.remove("hot"); }); }
+  function stopTrace() { timers.forEach(clearTimeout); timers = []; tracing = false; clearHot(); document.querySelectorAll(".ar-trace").forEach(function (b) { b.classList.remove("on"); }); }
+  function bind(root) {
+    root.querySelectorAll("[data-k]").forEach(function (n) {
+      n.addEventListener("click", function () { stopTrace(); show(n.dataset.k); });
+      n.addEventListener("mouseenter", function () { if (!tracing) show(n.dataset.k); });
+    });
+  }
+  var run = document.getElementById("arRun"), data = document.getElementById("arData");
+  function src(f) { return f === "#gemma" ? M + "models/gemma-color.svg" : (f.indexOf("/") > -1 ? M + f : G + f); }
+  function inner(n) { return '<img src="' + src(n[0]) + '" alt=""><span><b>' + n[1] + '</b><small>' + n[2] + '</small></span>'; }
+  function nodes(list) { return list.map(function (n) { return '<button class="ar-node" data-k="' + n[3] + '">' + inner(n) + '</button>'; }).join(""); }
+  var BASE = {}, GOV = {};
+  document.querySelectorAll("[data-base]").forEach(function (el) { BASE[el.dataset.base] = { k: el.dataset.k, cls: el.className, html: el.innerHTML }; });
+  document.querySelectorAll("[data-gov]").forEach(function (el) { GOV[el.dataset.gov] = el.querySelector("span:last-child").innerHTML; });
+  var cur = "gc";
+  function apply(key) {
+    var R = RT[key], ov = R.ov || {}, gov = R.gov || {};
+    document.getElementById("arRtTitle").textContent = R.t;
+    run.innerHTML = nodes(R.n); data.innerHTML = nodes(R.d);
+    document.querySelectorAll("[data-base]").forEach(function (el) {
+      var b = BASE[el.dataset.base], o = ov[el.dataset.base];
+      if (o) { el.dataset.k = o[3]; el.className = "ar-node"; el.innerHTML = inner(o); }
+      else { el.dataset.k = b.k; el.className = b.cls; el.innerHTML = b.html; }
+    });
+    document.querySelectorAll("[data-gov]").forEach(function (el) { el.querySelector("span:last-child").innerHTML = gov[el.dataset.gov] || GOV[el.dataset.gov]; });
+    bind(run); bind(data);
+  }
+  function setRt(key) {
+    cur = key;
+    document.querySelectorAll("#arSeg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rt === key)); });
+    var fx = [run, data].concat([].slice.call(document.querySelectorAll("[data-base], [data-gov]")));
+    fx.forEach(function (el) { el.classList.add("ar-run", "fade"); });
+    setTimeout(function () { apply(key); fx.forEach(function (el) { el.classList.remove("fade"); }); }, 220);
+  }
+  document.querySelectorAll("#arSeg button").forEach(function (b) { b.addEventListener("click", function () { stopTrace(); setRt(b.dataset.rt); show("intro"); }); });
+  bind(document);
+  apply("gc"); show("intro");
+
+  /* Traces: keys separated by | cover each runtime; "gov:" keys light a governance row. */
+  var TR = {
+    coal: { t: "A coal bid, end to end", s: [["ge|ge_op","The coal buyer asks in Gemini Enterprise"],["orch","The orchestrator plans and routes"],["spec","The coal bid advisor takes the job"],["mkt","Auction notice and recent prices pulled"],["docs|docs_op","Lab grade reports read, page-cited"],["coal","Coal stock and rakes in transit checked"],["models|models_op","The price model computes a bid range"],["ge|ge_op","The coal head approves the ceiling"],["gov:audit","Every step logged"]] },
+    po: { t: "Plant alert → approved purchase order", s: [["plant|plant_op","A reliability model flags a failing asset"],["orch","The orchestrator opens a spares case"],["spec","The spares agent checks stock across plants"],["erp","Open orders, rate contracts and prices read from ERP"],["calc","Rules check: approved supplier, contract rate, budget"],["erpui","The plant head approves, within delegation of authority"],["apis|apis_op","ERP posts the purchase order — only after approval"],["gov:audit","Every step logged"]] }
+  };
+  document.querySelectorAll(".ar-trace").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      stopTrace(); tracing = true; btn.classList.add("on");
+      var tr = TR[btn.dataset.tr];
+      detail.innerHTML = '<h3><img src="' + G + 'Agents.svg" alt="">' + tr.t + '</h3><ol class="ar-steps">' + tr.s.map(function (s) { return "<li>" + s[1] + "</li>"; }).join("") + "</ol>";
+      var lis = detail.querySelectorAll("li");
+      tr.s.forEach(function (s, i) {
+        timers.push(setTimeout(function () {
+          clearHot();
+          s[0].split("|").some(function (k) {
+            var n = k.indexOf("gov:") === 0 ? document.querySelector('.ar-gov li[data-gov="' + k.slice(4) + '"]') : document.querySelector('.ar-node[data-k="' + k + '"]');
+            if (n) n.classList.add("hot"); return !!n;
+          });
+          lis.forEach(function (l, j) { l.classList.toggle("on", j <= i); });
+          if (i === tr.s.length - 1) timers.push(setTimeout(function () { clearHot(); tracing = false; btn.classList.remove("on"); }, 1600));
+        }, 200 + i * 900));
+      });
+    });
+  });
+})();
+</script>
+</section>
+<aside class="notes"><h4>Speaker notes</h4>
+<p><b>Say:</b> "Nothing here replaces your ERP. Agents read where the data already lives — the ERP, the coal tracking system, the plant historians, contracts and lab PDFs, and market feeds. They compute with models and exact code, prepare one recommendation, and a named person approves it. Only then does the ERP post."</p>
+<p><b>Show:</b> click "Trace: plant alert → approved purchase order". This is the bridge from the plant floor to procurement: a reliability model flags an asset, the spares agent checks stock across plants, rules are checked, the plant head approves, the ERP posts the order.</p>
+<p><b>If asked "does data leave India?":</b> no. It runs in Google Cloud's India regions, inside a service perimeter with your own keys — or on-premises for sites that need it.</p>
+<p><b>If asked about the CDIO's existing plant AI (Poorav Sheth):</b> we build on it. The reliability models become a source that can start a procurement action.</p>
+</aside>
+</body>
+</html>

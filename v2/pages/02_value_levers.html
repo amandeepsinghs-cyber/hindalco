@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How agents create value | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .lv-wrap { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 200px); }
+  .lv-row { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 44px; }
+  .lv-row::before { content: ""; position: absolute; top: 52px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, var(--g-blue), var(--g-green), var(--g-cyan), var(--g-purple)); opacity: .55; }
+  .lv { text-align: center; position: relative; }
+  .lv-dot { width: 104px; height: 104px; margin: 0 auto 20px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center;
+    border: 2px solid currentColor; box-shadow: 0 10px 26px color-mix(in srgb, currentColor 22%, transparent); }
+  .lv-dot svg { width: 40px; height: 40px; }
+  .lv h3 { margin: 0 0 10px; font: 700 18px var(--font-mono); letter-spacing: 2.4px; }
+  .lv p { margin: 0 auto 10px; max-width: 300px; font: 400 15.5px/1.5 var(--font-body); color: var(--text-muted); }
+  .lv .ex { display: inline-block; margin-top: 4px; font: 500 13px/1.4 var(--font-mono); color: var(--text); background: var(--surface-sunk); border-radius: 8px; padding: 6px 10px; max-width: 300px; }
+  .lv-foot { margin-top: 40px; display: flex; justify-content: center; }
+  .lv-foot .hx-card { padding: 14px 22px; font: 400 15px/1.5 var(--font-body); color: var(--text-muted); max-width: 980px; text-align: center; }
+  .lv-foot b { color: var(--text); }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in lv-wrap">
+  <div class="bx-kick"><i></i>ACT I · WHY PROCUREMENT // HOW WE COUNT VALUE</div>
+  <h1 class="hx-h1">Agentic procurement drives P&amp;L impact across <span class="au-display-grad">four distinct levers</span></h1>
+  <p class="hx-lede">Every agent is built to move one or more of four recurring value drivers — <b>productivity</b>, <b>uptime</b>, <b>integrity</b>, and <b>recovery</b>.</p>
+
+  <div class="lv-row">
+    <div class="lv" style="color:var(--g-blue)">
+      <div class="lv-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3 style="color:var(--blue-ink)">PRODUCTIVITY</h3>
+      <p>Buyers, engineers and analysts get hours back for work only they can do.</p>
+      <span class="ex">e.g. tail-spend quotes run without a buyer</span>
+    </div>
+    <div class="lv" style="color:var(--g-green)">
+      <div class="lv-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+      <h3 style="color:var(--green-ink)">UPTIME</h3>
+      <p>Smelters, mills and mines never wait for coal, ore, scrap or a critical spare.</p>
+      <span class="ex">e.g. a spare moved from a sister plant in time</span>
+    </div>
+    <div class="lv" style="color:var(--g-cyan)">
+      <div class="lv-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <h3 style="color:var(--cyan-ink)">INTEGRITY</h3>
+      <p>Losses avoided before they happen: overpayment, wrong settlements, scope gaps, carbon penalties.</p>
+      <span class="ex">e.g. a contractor overcharge caught before payment</span>
+    </div>
+    <div class="lv" style="color:var(--g-purple)">
+      <div class="lv-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg></div>
+      <h3 style="color:var(--purple-ink)">RECOVERY</h3>
+      <p>Metal and margin captured that would otherwise be left on the table.</p>
+      <span class="ex">e.g. a better scrap mix at the same metal quality</span>
+    </div>
+  </div>
+
+  <div class="lv-foot"><div class="hx-card">A single agent can move one, two, or more of these levers across distinct P&amp;L lines and <b>one-time working-capital cash</b> unlocked (lower stock, better payment terms) is reported separately on top of recurring annual P&amp;L.</div></div>
+</div></section>
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> We will use these four words for the rest of the meeting. Most AI pitches only talk about productivity — hours saved. In procurement the bigger money is in the other three: money you stop losing, metal you capture, and plants that never stop for lack of supply.</p>
+  <p><b>If asked:</b> Why keep working capital separate? Because it is cash timing, not profit. We show it, but we don't add it into the same total.</p>
+</aside>
+</body>
+</html>

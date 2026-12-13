@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Hindalco's money goes | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  /* Sankey colour logic carried over from the v1 deck (segments → dark spine → orange/amber bought-in, grey people, teal EBITDA).
+     Text colours: light mode (default) uses darker inks for contrast; html.theme-dark uses the original v1 brights. */
+  :root { --sk-nov:#026AA7; --sk-cu:#B45309; --sk-al:#007F6E; --sk-buy:#C2410C; --sk-srv:#C2410C; --sk-pwr:#A16207; --sk-oth:#7E22CE; --sk-inband:#7C2D12; }
+  html.theme-dark { --sk-nov:#00A3FF; --sk-cu:#F59E0B; --sk-al:#00D2B4; --sk-buy:#F97316; --sk-srv:#FB923C; --sk-pwr:#FBBF24; --sk-oth:#C084FC; --sk-inband:#FFFFFF; }
+  .sk-card { padding: 12px 22px 4px; }
+  svg.sankey { width: 100%; height: auto; display: block; overflow: visible; }
+  svg.sankey text { font-family: var(--font-body); }
+  .flow-band { transition: opacity .2s, filter .2s; cursor: pointer; }
+  svg.sankey:has(.flow-band:hover) .flow-band { opacity: .38; }
+  svg.sankey:has(.flow-band:hover) .flow-band:hover { opacity: 1; filter: brightness(1.12) saturate(1.1); }
+  svg.sankey .k   { font: 500 11px var(--font-mono); letter-spacing: 1px; }
+  svg.sankey .colh{ font: 500 11px var(--font-mono); letter-spacing: 1.4px; }
+  svg.sankey .nx  { font: 500 21px var(--font-display); }
+  svg.sankey .nl  { font: 500 19px var(--font-display); }
+  svg.sankey .nm  { font: 500 16px var(--font-display); }
+  svg.sankey .ns  { font: 500 14px var(--font-display); }
+  svg.sankey .sb  { font: 400 13px var(--font-body); }
+  svg.sankey .sm  { font: 400 12px var(--font-body); }
+  svg.sankey .spine-t { font: 600 13px var(--font-display); letter-spacing: .8px; fill: #FFFFFF; }
+  svg.sankey .ink { fill: var(--text); } svg.sankey .mut { fill: var(--text-muted); }
+  svg.sankey .c-nov { fill: var(--sk-nov); } svg.sankey .c-cu { fill: var(--sk-cu); } svg.sankey .c-al { fill: var(--sk-al); }
+  svg.sankey .c-buy { fill: var(--sk-buy); } svg.sankey .c-srv { fill: var(--sk-srv); } svg.sankey .c-pwr { fill: var(--sk-pwr); }
+  svg.sankey .c-oth { fill: var(--sk-oth); } svg.sankey .c-in { fill: var(--sk-inband); }
+  .sk-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 8px; border-top: 1px solid var(--border-subtle); }
+  .sk-kpi { padding: 9px 20px 2px; border-left: 1px solid var(--border-subtle); }
+  .sk-kpi:first-child { border-left: 0; padding-left: 0; }
+  .sk-top { margin: -6px 0 14px; border-top: 0; }
+  .sk-top .sk-kpi { padding-top: 0; }
+  .sk-kpi p { margin: 4px 0 0; font: 400 13.5px/1.4 var(--font-body); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>ACT I · WHY PROCUREMENT // WHERE EVERY RUPEE GOES · FY26</div>
+  <h1 class="hx-h1">85.5% of Hindalco's revenue goes to <span class="au-display-grad">what it buys from others</span></h1>
+  <p class="hx-lede" style="max-width:none">Most of the money leaves as <b>metal, ore, coal, services and power</b> bought from suppliers — so buying a little better moves profit a lot. Hindalco buys <b style="color:var(--sk-buy)">₹2,35,198 cr</b> a year from others (materials, services, power &amp; fuel — 85.5% of revenue), so every <b>1% better buying is worth ₹2,352 cr</b>.</p>
+
+  <div class="hx-card sk-card">
+    <svg class="sankey" id="sankey" viewBox="0 0 1472 470" role="img" aria-label="FY26 money-flow diagram: where Hindalco's money comes from and where it goes">
+      <defs>
+        <linearGradient id="gNov" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00A3FF" stop-opacity=".75"/><stop offset="100%" stop-color="#00A3FF" stop-opacity=".30"/></linearGradient>
+        <linearGradient id="gCu" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F59E0B" stop-opacity=".75"/><stop offset="100%" stop-color="#F59E0B" stop-opacity=".30"/></linearGradient>
+        <linearGradient id="gAl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00D2B4" stop-opacity=".75"/><stop offset="100%" stop-color="#00D2B4" stop-opacity=".30"/></linearGradient>
+        <linearGradient id="gStock" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#94A3B8" stop-opacity=".70"/><stop offset="100%" stop-color="#94A3B8" stop-opacity=".28"/></linearGradient>
+        <linearGradient id="gOthInc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#CBD5E1" stop-opacity=".85"/><stop offset="100%" stop-color="#CBD5E1" stop-opacity=".35"/></linearGradient>
+        <linearGradient id="gMat" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F97316" stop-opacity=".38"/><stop offset="100%" stop-color="#F97316" stop-opacity=".78"/></linearGradient>
+        <linearGradient id="gMatAl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F97316" stop-opacity=".68"/><stop offset="100%" stop-color="#00A3FF" stop-opacity=".68"/></linearGradient>
+        <linearGradient id="gMatCu" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F97316" stop-opacity=".68"/><stop offset="100%" stop-color="#F59E0B" stop-opacity=".72"/></linearGradient>
+        <linearGradient id="gMatOth" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F97316" stop-opacity=".65"/><stop offset="100%" stop-color="#C084FC" stop-opacity=".70"/></linearGradient>
+        <linearGradient id="gSrv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FB923C" stop-opacity=".32"/><stop offset="100%" stop-color="#FB923C" stop-opacity=".75"/></linearGradient>
+        <linearGradient id="gPwr" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FBBF24" stop-opacity=".32"/><stop offset="100%" stop-color="#FBBF24" stop-opacity=".75"/></linearGradient>
+        <linearGradient id="gResale" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#94A3B8" stop-opacity=".30"/><stop offset="100%" stop-color="#94A3B8" stop-opacity=".70"/></linearGradient>
+        <linearGradient id="gPpl" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#64748B" stop-opacity=".30"/><stop offset="100%" stop-color="#64748B" stop-opacity=".65"/></linearGradient>
+        <linearGradient id="gEbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00D2B4" stop-opacity=".40"/><stop offset="100%" stop-color="#00D2B4" stop-opacity=".92"/></linearGradient>
+        <linearGradient id="gSpine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369A1"/><stop offset="55%" stop-color="#0E7490"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="src-line">Source: Hindalco FY26 Integrated Annual Report, consolidated P&amp;L (p. 546) and notes 19–24; segment revenue: Q4 FY26 results presentation. EBITDA as reported (incl. other income). Bands drawn to scale. <a href="../data_tables.html#fy26-sankey" target="_blank" rel="noopener">Audit table and formulas ↗</a></div>
+</div></section>
+
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> On the left is where the money comes from — mostly Novelis' rolled sheets, then copper, then aluminium. On the right is where it goes. The orange and amber flows are what Hindalco buys from others: 85.5% of revenue. People cost is 6%. EBITDA, in teal, is 14%.</p>
+  <p><b>The point:</b> Because so much flows out to suppliers, 1% better buying is worth about ₹2,350 cr — over 6% of EBITDA. That is why we start with procurement.</p>
+  <p><b>If asked "why 1%?":</b> It is a sensitivity, not a promise. 1% of ₹2,35,198 cr is ₹2,352 cr; divided by ₹38,097 cr EBITDA = 6.2%. The value map later in the deck builds the modelled value bottom-up, role by role.</p>
+  <p><b>If the CFO adds it up:</b> Inflows = revenue ₹2,74,944 + other income ₹2,889 + stock built up ₹14,082 + ₹6 impairment reversal = ₹2,91,921 cr. Outflows = materials ₹1,89,642 + goods for resale ₹1,478 + services ₹31,934 + power ₹13,622 + people ₹17,148 + EBITDA ₹38,097 = ₹2,91,921 cr. Exact — every band is drawn to scale.</p>
+</aside>
+
+<script>
+(function () {
+  /* FY26 consolidated, ₹ crore — FY26 IAR p. 546 (consolidated P&L) and notes 19–24.
+     Visual language from the v1 deck; geometry computed from the numbers so every band is to scale and in = out. */
+  var REV = 274944;
+  var IN = [
+    { id: "nov", g: "gNov", bar: "#00A3FF", v: 159671, k: "ROLLED SHEETS & RECYCLING", n: "Novelis", pct: "58.1%", s: " of revenue", size: "nx" },
+    { id: "cu",  g: "gCu",  bar: "#F59E0B", v: 69838,  k: "COPPER SMELTER & RODS",     n: "India Copper", pct: "25.4%", s: " of revenue", size: "nl" },
+    { id: "al",  g: "gAl",  bar: "#00D2B4", v: 45435,  k: "MINES, SMELTERS & ROLLING", n: "India Aluminium", pct: "16.5%", s: " of revenue (net)", size: "nl" },
+    { id: "stk", g: "gStock",  bar: "#94A3B8", v: 14082, n: "Stock built up", s: "not revenue", small: true },
+    { id: "oi",  g: "gOthInc", bar: "#CBD5E1", v: 2895,  n: "Other income", s: "incl. ₹6 cr reversal", small: true }
+  ];
+  var OUT = [
+    { id: "mat", g: "gMat",    bar: "#F97316", v: 189642 },
+    { id: "srv", g: "gSrv",    bar: "#FB923C", v: 31934, n: "Services, repairs & freight", c: "c-srv", s: "11.6% of revenue" },
+    { id: "pwr", g: "gPwr",    bar: "#FBBF24", v: 13622, n: "Power & fuel", c: "c-pwr", s: "(5.0% · coal, gas, power)" },
+    { id: "rs",  g: "gResale", bar: "#94A3B8", v: 1478,  n: "Goods bought for resale", c: "mut", s: "(0.5%)", grey: true },
+    { id: "ppl", g: "gPpl",    bar: "#64748B", v: 17148, n: "People (employee costs)", c: "mut", s: "(6.2%)", grey: true },
+    { id: "eb",  g: "gEbit",   bar: "#00D2B4", v: 38097 }
+  ];
+  var MAT = [
+    { g: "gMatAl",  bar: "#00A3FF", v: 115990, k: "MOSTLY FOR NOVELIS · 42.2% OF REVENUE", kc: "c-nov", n: "Aluminium metal & scrap", s: "2,155 kt scrap + primary metal" },
+    { g: "gMatCu",  bar: "#F59E0B", v: 65525,  k: "COPPER SMELTER AT DAHEJ · 23.8% OF REVENUE", kc: "c-cu", n: "Copper ore & metal", s: "₹54,214 cr imported ore + cathode/anode" },
+    { g: "gMatOth", bar: "#C084FC", v: 8127,   n: "Carbon, caustic, bauxite & other", s: "coke & pitch ₹2,950 · caustic ₹1,257 · bauxite ₹798", small: true }
+  ];
+  var sum = function (a) { return a.reduce(function (t, d) { return t + d.v; }, 0); };
+  var TOT = sum(IN), TOTOUT = sum(OUT);                        // both 2,91,921
+  if (TOT !== TOTOUT || sum(MAT) !== OUT[0].v) console.warn("Sankey does not reconcile", TOT, TOTOUT);
+
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("sankey");
+  var fmt = function (v) { return "₹" + v.toLocaleString("en-IN") + " cr"; };
+  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var x in a) e.setAttribute(x, a[x]); (p || svg).appendChild(e); return e; }
+  function txt(x, y, cls, anchor, parts) {
+    var t = el("text", { x: x, y: y, "class": cls, "text-anchor": anchor || "start" });
+    (typeof parts === "string" ? [[parts]] : parts).forEach(function (p) {
+      var s = document.createElementNS(NS, "tspan"); s.textContent = p[0]; if (p[1]) s.setAttribute("class", p[1]); t.appendChild(s);
+    });
+    return t;
+  }
+  function band(x1, a1, b1, x2, a2, b2, g) {
+    var m = (x1 + x2) / 2;
+    el("path", { "class": "flow-band", fill: "url(#" + g + ")", d: "M" + x1 + "," + a1 + " C" + m + "," + a1 + " " + m + "," + a2 + " " + x2 + "," + a2 +
+      " L" + x2 + "," + b2 + " C" + m + "," + b2 + " " + m + "," + b1 + " " + x1 + "," + b1 + " Z" });
+  }
+
+  /* Layout (v1 columns) */
+  var H = 316, k = H / TOT;
+  var LX = 280, SX = 497, SW = 26, OX = 756, MX = 1022;
+  var gL = [16, 16, 14, 12], gR = [38, 13, 13, 13, 15], gM = [14, 14];
+  var hL = IN.map(function (d) { return d.v * k; }), hR = OUT.map(function (d) { return d.v * k; }), hM = MAT.map(function (d) { return d.v * k; });
+  var ER = H + gR.reduce(function (a, b) { return a + b; }), EL = H + gL.reduce(function (a, b) { return a + b; });
+  var EM = hR[0] + gM[0] + gM[1];
+  var M0 = 28, R0 = M0 + 12;                                    // material split starts just above the materials bar (as in v1)
+  var S0 = R0 + ER / 2 - H / 2, L0 = S0 + H / 2 - EL / 2;
+  if (L0 < 28) { var d0 = 28 - L0; L0 += d0; S0 += d0; R0 += d0; M0 += d0; }
+
+  /* Column headers */
+  txt(LX - 2, 14, "colh mut", "end", "WHERE THE MONEY COMES FROM");
+  txt(SX + SW / 2, 14, "colh mut", "middle", "HINDALCO · FY26");
+  txt(OX + 16, 14, "colh c-buy", "start", "WHERE EVERY RUPEE GOES").setAttribute("x", OX);
+  txt(MX + 26, 14, "colh mut", "start", "WHAT THE RAW MATERIALS ARE");
+
+  /* Bands first (behind bars) */
+  var y = L0, sy = S0, pos = { L: [], R: [], M: [] };
+  IN.forEach(function (d, i) { band(LX + 16, y, y + hL[i], SX, sy, sy + hL[i], d.g); pos.L.push(y); y += hL[i] + (gL[i] || 0); sy += hL[i]; });
+  y = R0; sy = S0;
+  OUT.forEach(function (d, i) { band(SX + SW, sy, sy + hR[i], OX, y, y + hR[i], d.g); pos.R.push(y); y += hR[i] + (gR[i] || 0); sy += hR[i]; });
+  y = M0; sy = R0;
+  MAT.forEach(function (d, i) { band(OX + 16, sy, sy + hM[i], MX, y, y + hM[i], d.g); pos.M.push(y); y += hM[i] + (gM[i] || 0); sy += hM[i]; });
+
+  /* Node bars */
+  IN.forEach(function (d, i) { el("rect", { x: LX, y: pos.L[i], width: 16, height: Math.max(hL[i], 2), rx: Math.min(4, hL[i] / 2), fill: d.bar }); });
+  el("rect", { x: SX, y: S0, width: SW, height: H, rx: 5, fill: "url(#gSpine)" });
+  var scx = SX + SW / 2, scy = S0 + H / 2;
+  txt(scx, scy, "spine-t", "middle", "MONEY IN = MONEY OUT · ₹2,91,921 CR").setAttribute("transform", "rotate(-90 " + scx + " " + scy + ")");
+  svg.lastChild.setAttribute("dy", "0.35em");
+  OUT.forEach(function (d, i) { el("rect", { x: OX, y: pos.R[i], width: 16, height: Math.max(hR[i], 2), rx: Math.min(4, hR[i] / 2), fill: d.bar }); });
+  MAT.forEach(function (d, i) { el("rect", { x: MX, y: pos.M[i], width: 14, height: Math.max(hM[i], 2), rx: Math.min(4, hM[i] / 2), fill: d.bar }); });
+
+  /* Left labels */
+  IN.forEach(function (d, i) {
+    var cy = pos.L[i] + hL[i] / 2, x = LX - 14;
+    if (d.small) { txt(x, cy + 4.5, "ns ink", "end", [[d.n + " · " + fmt(d.v)], ["  " + d.s, "sm mut"]]); return; }
+    txt(x, cy - 26, "k c-" + d.id, "end", d.k);
+    txt(x, cy, d.size + " ink", "end", d.n + " · " + fmt(d.v));
+    txt(x, cy + 21, "sb mut", "end", [[d.pct, "c-" + d.id], [d.s]]).firstChild.style.fontWeight = "600";
+  });
+
+  /* Raw materials label inside its band (v1 style) */
+  var mx = (SX + SW + OX) / 2, mTop = (S0 + R0) / 2, mcy = mTop + hR[0] * 0.42;
+  txt(mx, mcy - 22, "k c-in", "middle", "RAW MATERIALS");
+  txt(mx, mcy + 2, "nl c-in", "middle", fmt(OUT[0].v));
+  txt(mx, mcy + 20, "k c-in", "middle", "69.0% OF REVENUE").style.fontWeight = "500";
+
+  /* Right outflow labels (min spacing so small bands never collide) */
+  var last = -1e9, lx = OX + 30;
+  OUT.forEach(function (d, i) {
+    if (i === 0) return;
+    var cy = pos.R[i] + hR[i] / 2;
+    if (d.id === "eb") {
+      cy = Math.max(cy, last + 36);
+      txt(lx, cy, "nx c-al", "start", "EBITDA · " + fmt(d.v));
+      txt(lx, cy + 21, "sb ink", "start", [["13.9%", "c-al"], [" of revenue — what is left after paying suppliers and staff"]]).firstChild.style.fontWeight = "600";
+      return;
+    }
+    if (d.id === "srv") {
+      txt(lx, cy - 3, "nm ink", "start", [[d.n + " · "], [fmt(d.v), d.c]]);
+      txt(lx, cy + 15, "sm mut", "start", d.s);
+      last = cy + 8; return;
+    }
+    cy = Math.max(cy, last + 24); last = cy;
+    txt(lx, cy + 5, (d.grey ? "ns" : "nm") + " ink", "start", [[d.n + " · "], [fmt(d.v), d.c], ["  " + d.s, "sm mut"]]);
+  });
+
+  /* Raw-material breakdown labels */
+  var mlast = -1e9, mlx = MX + 26;
+  MAT.forEach(function (d, i) {
+    var cy = Math.max(pos.M[i] + hM[i] / 2, mlast + 40); mlast = cy;
+    if (d.small) {
+      txt(mlx, cy + 4, "ns ink", "start", [[d.n + " · "], [fmt(d.v), "c-oth"], ["  (3.0%)", "sm mut"]]);
+      txt(mlx, cy + 21, "sm mut", "start", d.s);
+      return;
+    }
+    txt(mlx, cy - 24, "k " + d.kc, "start", d.k);
+    txt(mlx, cy, "nm ink", "start", d.n + " · " + fmt(d.v)).style.fontSize = "19px";
+    txt(mlx, cy + 20, "sb mut", "start", d.s);
+  });
+
+  /* The strategic callout from v1 (restored at the user's request): the procurement base and the 1% → +6.2% EBITDA message. */
+  var BX = 1182, BY = Math.max(mlast + 44, 300), BW = 286, BH = 150;
+  var box = el("rect", { x: BX, y: BY, width: BW, height: BH, rx: 10, "stroke-width": 1.5 });
+  box.setAttribute("style", "fill: color-mix(in srgb, var(--sk-al) 9%, transparent); stroke: var(--sk-al)");
+  txt(BX + 18, BY + 25, "k c-buy", "start", "PROCUREMENT & BOUGHT-IN BASE");
+  var bv = txt(BX + 18, BY + 50, "ink", "start", [["₹2,35,198 cr "], ["(85.5%)", "c-buy"]]);
+  bv.setAttribute("style", "font: 600 22px var(--font-display, 'Google Sans')");
+  bv.lastChild.setAttribute("style", "font-size:13px");
+  var ln = el("line", { x1: BX + 18, y1: BY + 64, x2: BX + BW - 18, y2: BY + 64 });
+  ln.setAttribute("style", "stroke: var(--border-subtle, #E2E6F0)");
+  var bk = txt(BX + 18, BY + 92, "c-al", "start", "1% → +6.2% EBITDA");
+  bk.setAttribute("style", "font: 600 25px var(--font-display, 'Google Sans')");
+  txt(BX + 18, BY + 115, "sb mut", "start", "Every 1% better execution (~₹2,352 cr)");
+  txt(BX + 18, BY + 134, "sb mut", "start", "expands Hindalco EBITDA by +6.2%.");
+
+  /* Fit the viewBox to the drawing */
+  var bottom = Math.max(L0 + EL, R0 + ER, BY + BH) + 16;
+  svg.setAttribute("viewBox", "0 0 1472 " + Math.ceil(bottom));
+})();
+</script>
+</body>
+</html>

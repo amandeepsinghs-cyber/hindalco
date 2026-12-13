@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaps between systems | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .sm-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .sm-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .sm-img { position: relative; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .sm-img .pic { height: 560px; display: flex; align-items: center; justify-content: center; background: var(--surface); }
+  .sm-img .pic { overflow: hidden; }
+  .sm-img .pic img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: none; transform: scale(1.35); }
+  html:not(.theme-dark) .sm-img .pic img.lt.on, html.theme-dark .sm-img .pic img.dk.on { display: block; }
+  .layers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .layer { padding: 12px 12px 14px; border-left: 1px solid var(--border-subtle); }
+  .layer:first-child { border-left: 0; }
+  .layers-h { padding: 10px 14px 0; font: 600 12px var(--font-mono); letter-spacing: 1.2px; color: var(--text-muted); border-top: 1px solid var(--border-subtle); }
+  .layer .hx-lbl { font-size: 11px; color: var(--text-dim); }
+  .layer b { display: block; font: 600 14.5px/1.3 var(--font-display); color: var(--text); margin-top: 3px; }
+  .layer span.s { display: block; font: 400 12.5px/1.35 var(--font-body); color: var(--text-muted); margin-top: 3px; }
+  .layer .ag { display: none; margin-top: 8px; font: 600 12px var(--font-mono); color: var(--green-ink); }
+  .ex { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .ex-item { padding: 12px 14px; border-radius: 12px; background: var(--surface-sunk); }
+  .ex-item h4 { margin: 0 0 4px; font: 600 15.5px var(--font-display); color: var(--text); }
+  .ex-item p { margin: 0; font: 400 14px/1.45 var(--font-body); color: var(--text-muted); }
+  .ex-item .fx { display: none; margin-top: 6px; font: 500 13.5px/1.4 var(--font-body); color: var(--green-ink); }
+  .bm-line { padding: 12px 18px; border-top: 1px solid var(--border-subtle); font: 400 14.5px/1.45 var(--font-body); color: var(--text-muted); }
+  .bm-line b { color: var(--text); }
+  .bm { font: 400 13.5px/1.45 var(--font-body); color: var(--text-muted); padding: 10px 2px 0; border-top: 1px solid var(--border-subtle); }
+  .bm b { color: var(--text); }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="sm-top">
+    <div>
+      <div class="bx-kick"><i></i>ACT II · WHERE VALUE LEAKS // WHY TODAY'S SYSTEMS MISS IT</div>
+      <h1 class="hx-h1" id="sm-h1">Money leaks when <span class="au-display-grad">small errors line up</span> — each harmless on its own</h1>
+    </div>
+  </div>
+  <p class="hx-lede" id="sm-lede" style="max-width:none">Every buying decision pulls facts from many systems, joined up by hand. Small errors creep in — and once in a while, <b>they align perfectly</b>.</p>
+
+  <div class="sm-grid">
+    <div class="hx-card sm-img">
+      <div class="pic">
+        <img class="lt on" data-v="base" src="../assets/media/photos/swiss_cheese_clean_baseline_light.jpg" alt="Five layers with holes lining up; a red line passes straight through">
+        <img class="dk on" data-v="base" src="../assets/media/photos/swiss_cheese_clean_baseline.jpg" alt="">
+      </div>
+      
+
+  </div>
+  <div class="src-line">Layer model adapted from James Reason's "Swiss cheese" model of how small failures line up.</div>
+</div></section>
+
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> Hindalco's systems are good — the ERP, the plant systems, the coal tracking system all work. The problem is the gaps between them. Every important buying decision needs facts from several systems at once, and today a person stitches them together in email and spreadsheets.</p>
+  <p><b>The image:</b> each slice is a system. Each has small holes — a late lab report, a price date entered wrong, a clause nobody re-read. Usually the holes don't line up. When they do, money leaks — and no one person is at fault.</p>
+  <p><b>The number (say it, it is not on the page):</b> "McKinsey's research shows companies typically lose 1–3% of spend between what is negotiated and what is actually paid." Source: McKinsey &amp; Company (2026), Closing the gap between negotiated and realized value with agentic AI — also in appendix A1.</p>
+  <p><b>If they want examples:</b> (1) A coal auction bid — auction price + six months of grade shortfall in lab PDFs + rakes and stock → a bid ceiling built in a spreadsheet the night before. (2) A copper cargo settlement — contract terms + two labs' results + the pricing-period copper price + the invoice → reconciled by hand weeks later. (3) A project award — three 200-page bids + a cost estimate + steel and cement prices → compared line by line by a small team.</p>
+  <p><b>Then:</b> that is why the answer is many small agents, one in each gap — which is what the next page shows.</p>
+</aside>
+
+
+</body>
+</html>

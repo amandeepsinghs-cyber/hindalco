@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic transformation at Hindalco | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .cv { position: relative; min-height: 100vh; overflow: hidden; }
+  .cv-bg { position: absolute; inset: 0; background: url(../assets/media/wip/image78.png) right -120px center / auto 105% no-repeat; opacity: .32; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 75%); mask-image: linear-gradient(90deg, transparent 30%, #000 75%); }
+  html.theme-dark .cv-bg { opacity: .2; }
+  .cv-in { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 190px); }
+  .cv-in > * { max-width: 1180px; }
+  .bx h1.cv-h1, .cv-h1 { font: 700 clamp(44px, 4.8vw, 72px)/1.04 var(--font-display); letter-spacing: -2px; color: var(--text); margin: 18px 0 16px; }
+  .cv-sub { font: 400 italic clamp(18px, 1.5vw, 23px)/1.4 var(--font-body); color: var(--text-muted); margin: 0 0 30px; }
+  .ge-bar { display: flex; align-items: center; gap: 18px; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 22px;
+    padding: 18px 24px; box-shadow: 0 12px 34px rgba(18,19,23,.08); max-width: 980px; }
+  .ge-bar .ge-logo { display: flex; align-items: center; gap: 10px; font: 500 22px var(--font-display); color: var(--text); white-space: nowrap; }
+  .ge-bar .ge-logo img { width: 28px; height: 28px; }
+  .ge-bar .ge-logo b { color: var(--blue-ink); font-weight: 600; }
+  .ge-bar .ge-sep { width: 1px; height: 36px; background: var(--border-subtle); }
+  .ge-bar .ge-q { font: 400 16px/1.45 var(--font-body); color: var(--text-muted); min-height: 46px; }
+  .ge-bar .ge-q::after { content: "▍"; color: var(--blue-ink); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .cv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; max-width: 1180px; }
+  .cv-stat { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 18px 20px; }
+  .cv-stat .hx-stat { margin: 6px 0 6px; }
+  .cv-stat p { margin: 0; font: 400 14.5px/1.45 var(--font-body); color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .ge-bar .ge-q::after { animation: none; } }
+</style>
+</head>
+<body>
+<section class="bx cv">
+  <div class="cv-bg" aria-hidden="true"></div>
+  <div class="bx-in cv-in">
+    <div class="bx-kick"><i></i>AGENTIC TRANSFORMATION · HINDALCO INDUSTRIES (ADITYA BIRLA GROUP)</div>
+    <h1 class="cv-h1">Agentic transformation at Hindalco — <span class="au-display-grad">starting where the money moves</span></h1>
+    <p class="cv-sub">Better buying decisions, by Hindalco's workforce leading agentic squads.</p>
+
+    <div class="ge-bar" role="img" aria-label="Example request to Gemini Enterprise">
+      <span class="ge-logo"><img src="../assets/media/brand/gemini_spark_fullcolor_768.png" alt=""><span><b>Gemini</b> Enterprise</span></span>
+      <span class="ge-sep"></span>
+      <span class="ge-q" id="ge-q"></span>
+    </div>
+
+  </div>
+</section>
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> Most of what Hindalco earns goes straight back out to suppliers — metal, ore, coal, services, power. That is why we start with procurement; the next pages show the numbers.</p>
+  <p><b>Then:</b> But this is not an invoice-checking story. It is about the decisions people make every day — and how agents can prepare those decisions so people spend their time on judgement.</p>
+</aside>
+<script>
+(function () {
+  var q = "Before tomorrow's coal auction, compare Lot NCL-408 against our last six months of delivered heat cost, grade slippage and rake availability — and draft a bid ceiling for the Coal Head to approve.";
+  var el = document.getElementById("ge-q"), i = 0;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = q; return; }
+  (function type() { el.textContent = q.slice(0, i++); if (i <= q.length) setTimeout(type, 22); })();
+})();
+</script>
+</body>
+</html>

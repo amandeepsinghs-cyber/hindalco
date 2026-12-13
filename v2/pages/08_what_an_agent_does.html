@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What an agent does | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .wa { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 210px); }
+  .vb-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 10px; position: relative; }
+  .vb { padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 12px; border-top: 3px solid var(--c); min-height: 220px; }
+  .vb.human { background: color-mix(in srgb, var(--g-green) 7%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--g-green) 55%, transparent); border-top: 3px solid var(--g-green); transform: translateY(-8px); box-shadow: 0 14px 30px rgba(0,175,87,.14); }
+  .vb .top { display: flex; justify-content: space-between; align-items: center; }
+  .vb .top .hx-lbl { color: var(--ci); }
+  .vb svg { width: 30px; height: 30px; color: var(--ci); }
+  .vb h3 { margin: 6px 0 0; font: 700 26px var(--font-display); color: var(--text); letter-spacing: -.4px; }
+  .vb p { margin: 0; font: 400 16px/1.45 var(--font-body); color: var(--text-muted); }
+  .co { margin-top: 26px; padding: 18px 22px; }
+  .co h2 { margin: 4px 0 14px; font: 600 21px var(--font-display); color: var(--text); }
+  .eq .b .hx-lbl { font-size: 11.5px; display: block; margin-bottom: 4px; }
+  .eq .b p { margin: 4px 0 0; font: 400 14px/1.4 var(--font-body); color: var(--text-muted); }
+  .eq { display: grid; grid-template-columns: 1fr auto 1fr auto 1.2fr; gap: 18px; align-items: center; }
+  .eq .op { font: 400 30px var(--font-display); color: var(--text-dim); text-align: center; }
+  .eq .b { border-radius: 14px; padding: 18px 20px; text-align: center; border: 1px solid var(--border-subtle); background: var(--surface); }
+  .eq .b h4 { margin: 0; font: 600 19px var(--font-display); color: var(--text); }
+  .eq .b.ag { border: 1.5px solid var(--g-green); background: color-mix(in srgb, var(--g-green) 7%, var(--surface)); }
+  .eq .b.org { border-color: color-mix(in srgb, var(--g-purple) 35%, transparent); background: color-mix(in srgb, var(--g-purple) 6%, var(--surface)); }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in wa">
+  <div class="bx-kick"><i></i>ACT III · WHAT AN AGENT IS // CAPTURE · THINK · REASON · ACT</div>
+  <h1 class="hx-h1">An agent prepares the decision — <span class="au-display-grad">a named person makes it</span></h1>
+  <p class="hx-lede">It does the preparation your buyers do today, across every system, and hands over one clear pack.</p>
+
+  <div class="vb-row">
+    <div class="hx-card vb" style="--c:var(--g-blue);--ci:var(--blue-ink)">
+      <div class="top"><span class="hx-lbl">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h11l5 5v9a1 1 0 0 1-1 1H4z"/><path d="M15 5v5h5M8 13h8M8 17h5"/></svg></div>
+      <h3>Capture</h3><p>Pulls the facts from every system and document.</p>
+    </div>
+    <div class="hx-card vb" style="--c:var(--g-cyan);--ci:var(--cyan-ink)">
+      <div class="top"><span class="hx-lbl">02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <h3>Think</h3><p>Understands what it is looking at and checks it against the contract.</p>
+    </div>
+    <div class="hx-card vb" style="--c:var(--g-purple);--ci:var(--purple-ink)">
+      <div class="top"><span class="hx-lbl">03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></div>
+      <h3>Reason</h3><p>Weighs the options and does the maths exactly, every number traceable.</p>
+    </div>
+    <div class="hx-card vb human">
+      <div class="top"><span class="hx-lbl" style="color:var(--green-ink)">04 · HUMAN-IN-THE-LOOP</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--green-ink)"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+      <h3>Act</h3><p>A named person approves, changes or rejects — then everything is recorded.</p>
+    </div>
+  </div>
+
+  <div class="hx-card co">
+    <span class="hx-lbl" style="color:var(--purple-ink)">Where it lives</span>
+    <h2>Hindalco keeps its systems. Agents work in the gaps between them.</h2>
+    <div class="eq">
+      <div class="b"><span class="hx-lbl">Proven systems of record</span><h4>Your ERP &amp; plant systems</h4><p>Orders, payments, stock, equipment — stay exactly as they are</p></div>
+      <div class="op">+</div>
+      <div class="b ag"><span class="hx-lbl" style="color:var(--green-ink)">Targeted help in the gaps</span><h4>Specialised agents</h4><p>Each prepares one kind of decision</p></div>
+      <div class="op">=</div>
+      <div class="b org"><span class="hx-lbl" style="color:var(--purple-ink)">The operating model</span><h4>An agentic organisation</h4><p>People decide with full facts; every step is on record</p></div>
+    </div>
+  </div>
+</div>
+</div></section>
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> An agent is a small piece of software with one job. It captures the facts, thinks about what they mean, and reasons through the options — the preparation your buyers do in spreadsheets today. Then it acts, with a human in the loop: a named person decides, and everything is recorded. Nothing is ripped out: your ERP and plant systems stay.</p>
+  <p><b>Example (shown on the next page):</b> before a coal auction it reads the notice, six months of grade reports and the rake plan; spots that a mine delivered 4.2% less heat than declared; works out a bid ceiling; the Coal Head approves; the record is saved.</p>
+  <p><b>The rules, if asked:</b> an agent never approves its own work, never writes to the ERP before a person approves, never guesses a number (exact code does the maths), and never sends data outside agreed boundaries. Strategic trade-offs and negotiations stay human-led (Bain &amp; Company, Apr 2026).</p>
+</aside>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where people meet the agent | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .hx-lede { margin-bottom: 16px; max-width: none; }
+  .sf-grid { display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 22px; align-items: stretch; }
+  .sf-core { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow-sm); }
+  .sf-core .ag { width: 44px; height: 44px; border-radius: 13px; border: 2px solid var(--g-blue); display: flex; align-items: center; justify-content: center; font: 600 15px var(--font-display); color: var(--blue-ink); flex: none; }
+  .sf-core b { display: block; font: 600 16px var(--font-display); color: var(--text); }
+  .sf-core small { font: 500 12px var(--font-mono); color: var(--text-muted); }
+  .av-i { width: 38px; height: 38px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; font: 600 13px var(--font-display); color: #FFF; background: linear-gradient(135deg, var(--g-green), var(--g-cyan)); }
+  .sf-core .av-i { margin-left: auto; }
+  .sf-list { position: relative; margin-top: 10px; padding-left: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .sf-list::before { content: ""; position: absolute; left: 10px; top: -10px; bottom: 44px; width: 2px; background: var(--border-subtle); }
+  .sf-s { position: relative; text-align: left; background: var(--surface); border: 1.5px solid var(--border-subtle); border-radius: 16px; padding: 11px 14px; cursor: pointer; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; font: inherit; color: inherit; transition: border-color .25s, box-shadow .25s, transform .25s; }
+  .sf-s::before { content: ""; position: absolute; left: -17px; top: 50%; width: 16px; height: 2px; background: var(--border-subtle); transition: background .25s; }
+  .sf-s::after { content: ""; position: absolute; left: -21px; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border-strong); transition: all .25s; }
+  .sf-s img { width: 34px; height: 34px; }
+  .sf-s .n { font: 600 12px var(--font-mono); letter-spacing: 1.2px; color: var(--text-dim); }
+  .sf-s b { display: block; font: 600 15.5px var(--font-display); color: var(--text); margin: 1px 0 2px; }
+  .sf-s p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+  .sf-s:hover { border-color: var(--border-strong); }
+  .sf-s.on { border-color: var(--sc); box-shadow: 0 10px 28px rgba(18,19,23,.10); transform: translateX(4px); }
+  .sf-s.on::before { background: var(--sc); } .sf-s.on::after { background: var(--sc); border-color: var(--sc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--sc) 20%, transparent); }
+  .sf-s.on .n { color: var(--st); }
+  .sf-stage { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; min-height: 470px; }
+  .sf-bar { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-bottom: 1px solid var(--border-subtle); }
+  .sf-bar .dots { display: flex; gap: 5px; } .sf-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
+  .sf-bar .t { font: 500 13.5px var(--font-display); color: var(--text-muted); }
+  .sf-bar .rt { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--font-mono); color: var(--text-muted); }
+  .sf-bar .rt img { width: 18px; height: 18px; }
+  .sf-body { position: relative; flex: 1; padding: 18px 20px; }
+  .sf-v { display: none; height: 100%; } .sf-v.on { display: block; animation: sfIn .45s ease; }
+  @keyframes sfIn { from { opacity: 0; transform: translateY(8px); } }
+  .rv { opacity: 0; transform: translateY(6px); transition: opacity .45s, transform .45s; } .rv.in { opacity: 1; transform: none; }
+  /* shared bill-check card */
+  .ho { border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px 14px; background: var(--surface); }
+  .ho .hd { display: flex; align-items: center; gap: 8px; font: 600 14px var(--font-display); color: var(--text); margin-bottom: 6px; }
+  .ho .hd .ag { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--g-blue); display: inline-flex; align-items: center; justify-content: center; font: 600 10px var(--font-display); color: var(--blue-ink); flex: none; }
+  .ho .hd small { margin-left: auto; font: 500 12px var(--font-mono); color: var(--text-dim); white-space: nowrap; }
+  .ho ol { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; color: var(--text); } .ho li { margin: 1px 0; }
+  .ho li.f { color: var(--red-ink); } .ho li.r { font-weight: 600; }
+  .ho .src { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .ho .src span { font: 500 12px var(--font-mono); color: var(--blue-ink); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 2px 8px; }
+  .ho .act { margin-top: 10px; display: flex; gap: 8px; }
+  .btn { font: 500 13px var(--font-display); border-radius: 999px; padding: 6px 14px; border: 1px solid var(--border-subtle); color: var(--text); background: var(--surface); }
+  .btn.p { background: var(--g-blue); border-color: var(--g-blue); color: #FFF; }
+  /* 1 · Gemini Enterprise chat */
+  .ge { display: grid; grid-template-columns: 160px 1fr; gap: 18px; height: 100%; }
+  .ge-rail { background: var(--surface-sunk); border-radius: 14px; padding: 12px 10px; font: 500 13px var(--font-display); color: var(--text-muted); }
+  .ge-rail div { padding: 7px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ge-rail .on { background: rgba(49,134,255,.14); color: var(--blue-ink); }
+  .ge-rail .l { font: 600 12px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); margin-top: 12px; padding: 4px 10px; }
+  .msg-u { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .msg-u span { background: var(--surface-sunk); border-radius: 16px 16px 4px 16px; padding: 9px 14px; font-size: 14px; color: var(--text); }
+  .msg-u .av-i { width: 30px; height: 30px; font-size: 11px; }
+  .msg-a { display: grid; grid-template-columns: 30px 1fr; gap: 10px; }
+  .msg-a > img { width: 26px; height: 26px; margin-top: 4px; }
+  /* 2 · custom app */
+  .ck { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; height: 100%; }
+  .ck-h { font: 600 14px var(--font-display); color: var(--text); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .ck-h small { font: 500 12px var(--font-mono); color: var(--text-dim); }
+  .ck-tr { border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; }
+  .ck-tr .lb { display: flex; justify-content: space-between; font: 500 12px var(--font-mono); color: var(--text-muted); }
+  .ck-tr svg { width: 100%; height: 120px; display: block; margin-top: 6px; }
+  .ck-tr polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .ck-al { font-size: 13px; } .ck-al div { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--border-subtle); color: var(--text); }
+  .ck-al i { width: 8px; height: 8px; border-radius: 50%; flex: none; } .ck-al small { margin-left: auto; font: 500 12px var(--font-mono); color: var(--text-dim); }
+  /* 3 · inside the ERP */
+  .ex { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 0; height: calc(100% + 36px); margin: -18px -20px; }
+  .ex-l { padding: 14px 18px; background: var(--canvas); min-width: 0; }
+  .ex-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .ex-top b { font: 600 14px var(--font-display); color: var(--text); } .ex-top small { font: 500 12px var(--font-mono); color: var(--text-dim); }
+  .ex-top .btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border-color: var(--g-blue); color: var(--blue-ink); transition: box-shadow .3s; white-space: nowrap; }
+  .ex-top .btn img { width: 14px; height: 14px; } .ex-top .btn.hot { box-shadow: 0 0 0 4px rgba(49,134,255,.25); }
+  .ex table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border: 1px solid var(--border-subtle); }
+  .ex th { text-align: left; font: 600 12px var(--font-mono); letter-spacing: .6px; text-transform: uppercase; color: var(--text-dim); padding: 7px 8px; border-bottom: 1px solid var(--border-subtle); background: var(--surface-sunk); }
+  .ex td { padding: 7px 8px; border-bottom: 1px solid var(--border-subtle); color: var(--text); white-space: nowrap; }
+  .ex tr.mk td { background: rgba(49,134,255,.08); }
+  .ex-r { border-left: 1px solid var(--border-subtle); padding: 14px 16px; background: var(--surface); transform: translateX(100%); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .ex-r.in { transform: none; }
+  .ex-r .k { font: 600 12px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+  /* 4 · inside the monthly process */
+  .bg-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 4px 0 14px; position: relative; }
+  .bg-st { position: relative; border: 1.5px solid var(--border-subtle); border-radius: 14px; padding: 10px 12px; text-align: center; transition: border-color .3s, box-shadow .3s; background: var(--surface); }
+  .bg-st .tm { font: 500 12px var(--font-mono); color: var(--text-dim); }
+  .bg-st b { display: block; font: 600 14px var(--font-display); color: var(--text); margin: 4px 0 2px; }
+  .bg-st small { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; display: block; }
+  .bg-st.on { border-color: var(--g-yellow); box-shadow: 0 0 0 4px rgba(254,199,0,.18); }
+  .bg-st.done { border-color: var(--g-green); }
+  .bg-st:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translate(50%, -50%); color: var(--text-dim); font-size: 14px; }
+  .bg-out { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .bg-note { font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+  .bg-note b { color: var(--text); font-weight: 500; }
+  .inbox { border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; }
+  .inbox .ih { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--surface-sunk); font: 500 13px var(--font-display); color: var(--text-muted); }
+  .inbox .ih .av-i { width: 24px; height: 24px; font-size: 10px; }
+  .inbox .it { padding: 10px 12px; font-size: 13.5px; color: var(--text); }
+  .inbox .it b { font-weight: 600; } .inbox .it small { display: block; color: var(--text-muted); margin-top: 2px; font-size: 13px; }
+  /* constant strip */
+  .sf-same { margin-top: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 12px 18px; box-shadow: var(--shadow-sm); position: relative; }
+  .sf-same::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: var(--gemini-spark); }
+  .sf-same .k { font: 600 14.5px var(--font-display); color: var(--text); white-space: nowrap; }
+  .sf-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sf-chips span { display: inline-flex; align-items: center; gap: 6px; font: 500 13px var(--font-display); color: var(--text); background: var(--surface-sunk); border-radius: 999px; padding: 5px 11px 5px 7px; }
+  .sf-chips img { width: 18px; height: 18px; }
+  .sf-log { font: 500 12px var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+  .sf-log b { color: var(--green-ink); font-weight: 500; } .sf-log em { font-style: normal; color: var(--blue-ink); }
+  .src-line { margin-top: 10px; }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>ACT V · BUILD &amp; GOVERN // WHERE PEOPLE MEET THE AGENT</div>
+  <h1 class="hx-h1">Build an agent once — <span class="au-display-grad">use it wherever people work</span></h1>
+  <p class="hx-lede">The same bill &amp; settlement checker works <b>in Gemini Enterprise, a custom app, the ERP approval screen and the monthly bill cycle</b> — same controls, one audit trail.</p>
+  <div class="sf-grid">
+    <div>
+      <div class="sf-core"><span class="ag">BS</span><div><b>Bill &amp; settlement checker</b><small>HIN-A12 · built once, in code</small></div><span class="av-i" title="Engineer-in-Charge">EC</span></div>
+      <div class="sf-list" id="sfList"></div>
+    </div>
+    <div class="sf-stage">
+      <div class="sf-bar"><span class="dots"><i></i><i></i><i></i></span><span class="t" id="sfTitle"></span><span class="rt" id="sfRt"></span></div>
+      <div class="sf-body">
+        <!-- 1 · Gemini Enterprise -->
+        <div class="sf-v" id="sv-ge"><div class="ge">
+          <div class="ge-rail"><div>New chat</div><div class="on">Agents</div><div>Notebooks</div><div class="l">My agents</div><div class="on">Bill checker</div><div>Spares Finder</div><div>Deep Research</div></div>
+          <div>
+            <div class="msg-u rv"><span>Check the May bill for the potline maintenance contract.</span><span class="av-i">EC</span></div>
+            <div class="msg-a rv"><img src="../assets/media/models/gemini-color.svg" alt=""><div class="ho" data-ho></div></div>
+          </div>
+        </div></div>
+        <!-- 2 · custom app -->
+        <div class="sf-v" id="sv-app"><div class="ck">
+          <div>
+            <div class="ck-h">Bill-certification workbench · smelter <small>May</small></div>
+            <div class="ck-tr rv"><div class="lb"><span>Workers billed vs present, per day</span><span style="color:var(--red-ink)">gap on 9 days</span></div>
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="0,12 10,12 20,12 30,12 40,12 50,12 60,12 70,12 80,12 90,12 100,12" stroke="var(--g-red)"/><polyline points="0,13 10,14 20,18 30,15 40,13 50,19 60,17 70,14 80,18 90,16 100,15" stroke="var(--g-blue)"/></svg></div>
+            <div class="ck-al rv"><div><i style="background:var(--g-red)"></i>Potline maintenance · 2 gaps<small>hold 2 lines</small></div><div><i style="background:var(--g-yellow)"></i>Bauxite haulage · 1 gap<small>hold 1 line</small></div><div><i style="background:var(--g-green)"></i>Rodding shop cleaning · clean<small>ready to certify</small></div><div><i style="background:var(--g-green)"></i>Canteen services · clean<small>ready to certify</small></div></div>
+          </div>
+          <div class="ho rv" data-ho></div>
+        </div></div>
+        <!-- 3 · inside the ERP -->
+        <div class="sf-v" id="sv-sys"><div class="ex">
+          <div class="ex-l">
+            <div class="ex-top"><b>ERP · Invoices awaiting approval</b><small>your existing system</small><span class="btn" id="sfDraft"><img src="../assets/media/models/gemini-color.svg" alt="">Check this bill</span></div>
+            <table><thead><tr><th>Invoice</th><th>Contract</th><th>Period</th><th>Status</th></tr></thead><tbody>
+              <tr class="mk"><td>INV-0518</td><td>Potline maintenance</td><td>May</td><td>Awaiting approval</td></tr>
+              <tr><td>INV-0517</td><td>Rodding shop cleaning</td><td>May</td><td>Awaiting approval</td></tr>
+              <tr><td>INV-0512</td><td>Bauxite haulage</td><td>May</td><td>On hold</td></tr>
+              <tr><td>INV-0509</td><td>Canteen services</td><td>May</td><td>Approved</td></tr>
+              <tr><td>INV-0503</td><td>Security services</td><td>April</td><td>Paid</td></tr>
+              <tr><td>INV-0498</td><td>Ash handling</td><td>April</td><td>Paid</td></tr>
+            </tbody></table>
+          </div>
+          <div class="ex-r" id="sfPanel"><div class="k">Agent panel · inside this screen</div><div class="ho" data-ho></div></div>
+        </div></div>
+        <!-- 4 · inside the monthly process -->
+        <div class="sf-v" id="sv-bg">
+          <div class="bg-flow" id="sfFlow">
+            <div class="bg-st"><span class="tm">Day 1</span><b>Bills arrive</b><small>from every contractor</small></div>
+            <div class="bg-st"><span class="tm">Day 1</span><b>Reads</b><small>contract, attendance, store issues, invoice</small></div>
+            <div class="bg-st"><span class="tm">Day 1</span><b>Recomputes</b><small>every line, flags gaps</small></div>
+            <div class="bg-st"><span class="tm">Day 1</span><b>Checks</b><small>Model Armor, policy, tests</small></div>
+            <div class="bg-st"><span class="tm">Day 2</span><b>Hands over</b><small>to the Engineer-in-Charge</small></div>
+          </div>
+          <div class="bg-out">
+            <div><div class="bg-note rv"><b>No screen, no prompt.</b> Each month the agent checks every contractor bill as it arrives and hands a ready-to-sign pack to the person who certifies it. It never pays anything.</div><div class="ho rv" data-ho style="margin-top:12px"></div></div>
+            <div class="inbox rv"><div class="ih"><span class="av-i">EC</span>Engineer-in-Charge · inbox · Day 2</div>
+              <div class="it"><b>Potline maintenance · May bill checked</b><small>By HIN-A12 · 2 gaps found · certify the rest, hold the gap</small>
+                <div class="act" style="margin-top:8px"><span class="btn p">Certify</span><span class="btn">Hold gap</span><span class="btn">Edit</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sf-same">
+    <span class="k">Same agent on every surface</span>
+    <div class="sf-chips">
+      <span><img src="../assets/media/gcp/Agents.svg" alt="">One registry entry</span>
+      <span><img src="../assets/media/gcp/VertexAI.svg" alt="">Agent Runtime</span>
+      <span><img src="../assets/media/gcp/SecurityCommandCenter.svg" alt="">Model Armor</span>
+      <span><img src="../assets/media/gcp/SecurityIdentity.svg" alt="">The approver's own permissions</span>
+      <span><img src="../assets/media/gcp/BigQuery.svg" alt="">One audit log</span>
+    </div>
+    <span class="sf-log" id="sfLog"></span>
+  </div>
+  <div class="src-line">Bill, contract and amounts shown are an illustrative example, not Hindalco data. Hindalco's India Aluminium business works with about 40,765 contract workers (FY26 Integrated Annual Report).</div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches, G = "../assets/media/gcp/", M = "../assets/media/models/";
+  var HO = [["", "Billed: 212 workers a day; attendance shows 204 on average."],
+            ["f", "8 workers billed without attendance or welfare-fund receipts."],
+            ["", "Overtime on 3 holidays at 2× — matches the contract."],
+            ["f", "Welding rods billed 2.1 t; store issued 1.4 t."],
+            ["r", "Suggest: certify the rest, hold the two gaps for proof."]];
+  var S = [
+    { k: "ge", n: "01", t: "Gemini Enterprise", p: "Ask for it by name, in chat, with your company's data.", img: M + "gemini-color.svg", c: "var(--g-blue)", tc: "var(--blue-ink)",
+      title: "Gemini Enterprise · Bill checker", rt: ["Agents.svg", "published to Gemini Enterprise"], surface: "gemini_enterprise", act: ["Copy", "Send to approver"] },
+    { k: "app", n: "02", t: "A custom app", p: "A bill-certification workbench, when a chat window is not enough.", img: G + "CloudRun.svg", c: "var(--g-purple)", tc: "var(--purple-ink)",
+      title: "Bill-certification workbench · custom app", rt: ["CloudRun.svg", "app on Cloud Run"], surface: "workbench_app", act: ["Certify", "Edit"] },
+    { k: "sys", n: "03", t: "Inside the ERP approval screen", p: "A button and panel in the screen approvers already use.", img: G + "Apigee.svg", c: "var(--g-green)", tc: "var(--green-ink)",
+      title: "Your ERP · invoice approval", rt: ["Apigee.svg", "via API"], surface: "erp_approval_panel", act: ["Approve in ERP", "Hold"] },
+    { k: "bg", n: "04", t: "Inside the monthly process", p: "No screen at all: checks every bill as it arrives, hands over a pack.", img: G + "IntegrationServices.svg", c: "var(--g-yellow)", tc: "var(--amber-ink)",
+      title: "Background · monthly bill certification", rt: ["IntegrationServices.svg", "event and schedule triggers"], surface: "monthly_certification", act: null }
+  ];
+  $("sfList").innerHTML = S.map(function (s) {
+    return '<button class="sf-s" data-k="' + s.k + '" style="--sc:' + s.c + ';--st:' + s.tc + '"><img src="' + s.img + '" alt=""><span><span class="n">' + s.n + '</span><b>' + s.t + '</b><p>' + s.p + '</p></span></button>';
+  }).join("");
+  function ho(act) {
+    return '<div class="hd"><span class="ag">BS</span>Potline maintenance · May bill<small>illustrative</small></div><ol>' + HO.map(function (l) { return '<li class="' + l[0] + '">' + l[1] + "</li>"; }).join("") + '</ol>' +
+      '<div class="src"><span>Contract</span><span>Attendance</span><span>Store issues</span><span>ERP invoice</span></div>' +
+      (act ? '<div class="act"><span class="btn p">' + act[0] + '</span><span class="btn">' + act[1] + '</span></div>' : "");
+  }
+  var timers = [];
+  function T(fn, ms) { timers.push(setTimeout(fn, RM ? 0 : ms)); }
+  function show(k) {
+    timers.forEach(clearTimeout); timers = [];
+    var s = S.filter(function (x) { return x.k === k; })[0];
+    document.querySelectorAll(".sf-s").forEach(function (b) { b.classList.toggle("on", b.dataset.k === k); });
+    document.querySelectorAll(".sf-v").forEach(function (v) { v.classList.toggle("on", v.id === "sv-" + k); });
+    $("sfTitle").textContent = s.title; $("sfRt").innerHTML = '<img src="' + G + s.rt[0] + '" alt="">' + s.rt[1];
+    var v = $("sv-" + k);
+    v.querySelectorAll("[data-ho]").forEach(function (h) { h.innerHTML = ho(s.act); });
+    var rv = v.querySelectorAll(".rv"); rv.forEach(function (e) { e.classList.remove("in"); });
+    rv.forEach(function (e, i) { T(function () { e.classList.add("in"); }, 250 + i * 450); });
+    if (k === "sys") { $("sfPanel").classList.remove("in"); $("sfDraft").classList.remove("hot");
+      T(function () { $("sfDraft").classList.add("hot"); }, 600); T(function () { $("sfDraft").classList.remove("hot"); $("sfPanel").classList.add("in"); }, 1400); }
+    if (k === "bg") { var st = $("sfFlow").children; [].forEach.call(st, function (e) { e.classList.remove("on", "done"); });
+      [].forEach.call(st, function (e, i) { T(function () { if (i) st[i - 1].classList.replace("on", "done"); e.classList.add("on"); }, 300 + i * 700); });
+      T(function () { st[st.length - 1].classList.replace("on", "done"); }, 300 + st.length * 700); }
+    $("sfLog").innerHTML = 'agent=HIN-A12 surface=<em>' + s.surface + '</em> <b>✓ logged</b>';
+  }
+  document.querySelectorAll(".sf-s").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.k); }); });
+  show("ge");
+})();
+</script>
+</section>
+<aside class="notes"><h4>Speaker notes</h4>
+<p><b>Say:</b> "Where an agent runs was the architecture page. This is where people meet it. The bill and settlement checker is built once, and then it shows up where each person already works: in Gemini Enterprise for a quick question, in a workbench for the contracts team, as a panel inside the ERP approval screen, and with no screen at all inside the monthly bill-certification cycle."</p>
+<p><b>Click each surface:</b> the result is identical every time — same findings, same sources, same named person who certifies. Only the doorway changes.</p>
+<p><b>If asked "is this real Hindalco data?":</b> no — the bill is an illustrative example. In the first 100 days we would run it in shadow mode on real bills.</p>
+<p><b>If asked about the ERP:</b> the panel connects through governed APIs; the ERP stays the system of record and posts only after approval. We would confirm the exact integration pattern with your ERP team.</p>
+</aside>
+</body>
+</html>

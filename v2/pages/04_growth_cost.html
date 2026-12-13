@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth vs input cost | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .gc-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+  .gc-card { padding: 20px 24px 14px; }
+  .gc-card h3 { margin: 6px 0 2px; font: 600 19px var(--font-display); color: var(--text); }
+  .gc-card .hx-body { margin: 0 0 6px; font-size: 14px; }
+  .gc-svg { width: 100%; height: auto; display: block; }
+  .gc-svg text { font-family: var(--font-mono); font-size: 12.5px; }
+  .gc-svg .end { font: 700 15px var(--font-display); }
+  .gc-legend { display: flex; gap: 18px; flex-wrap: wrap; font: 500 13px var(--font-body); color: var(--text-muted); margin-top: 4px; }
+  .gc-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .gc-take { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; margin-top: 18px; border-top: 1px solid var(--border-subtle); }
+  .gc-take > div { padding: 12px 20px 0; border-left: 1px solid var(--border-subtle); }
+  .gc-take > div:first-child { border-left: 0; padding-left: 0; }
+  .gc-take p { margin: 4px 0 0; font: 400 14px/1.45 var(--font-body); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>ACT I · WHY PROCUREMENT // TEN YEARS OF AUDITED ACCOUNTS · FY17–FY26</div>
+  <h1 class="hx-h1">Revenue grew 2.7× in ten years — <span class="au-display-grad">raw materials grew faster</span></h1>
+  <p class="hx-lede">Hindalco has grown well: revenue and EBITDA both reached records in FY26. But every year a bigger share of each rupee goes to suppliers — so <b>buying better is now the cheapest way to grow profit</b>, and it needs no new plant.</p>
+
+  <div class="gc-grid">
+    <div class="hx-card gc-card">
+      <span class="hx-lbl">Growth since FY17 (FY17 = 100)</span>
+      <h3>Materials outgrew revenue and EBITDA</h3>
+      <svg class="gc-svg" id="gc-idx" viewBox="0 0 760 330" role="img" aria-label="Indexed growth of revenue, raw materials and EBITDA, FY17 to FY26"></svg>
+      <div class="gc-legend"><span><i style="background:#4B31E3"></i>Raw materials</span><span><i style="background:#12B5CB"></i>EBITDA</span><span><i style="background:#3186FF"></i>Revenue</span></div>
+    </div>
+    <div class="hx-card gc-card">
+      <span class="hx-lbl">Raw materials as a share of revenue</span>
+      <h3>From 57% to 69% of every rupee</h3>
+      <svg class="gc-svg" id="gc-pct" viewBox="0 0 640 330" role="img" aria-label="Raw materials as a percentage of revenue, FY17 to FY26"></svg>
+      <div class="gc-legend"><span>Axis starts at 50% to show the change clearly.</span></div>
+    </div>
+  </div>
+
+  <div class="gc-take">
+    <div><span class="hx-lbl">Revenue</span><div class="hx-stat" style="color:var(--blue-ink);font-size:30px">2.68×</div><p>₹1,02,631 cr → ₹2,74,944 cr (11.6% a year)</p></div>
+    <div><span class="hx-lbl">EBITDA</span><div class="hx-stat" style="color:var(--cyan-ink);font-size:30px">2.81×</div><p>₹13,558 cr → ₹38,097 cr, a record (12.2% a year)</p></div>
+    <div><span class="hx-lbl">Raw materials</span><div class="hx-stat" style="color:var(--purple-ink);font-size:30px">3.25×</div><p>₹58,401 cr → ₹1,89,642 cr (14.0% a year)</p></div>
+  </div>
+  <div class="src-line">Source: Hindalco Annual Reports FY18–FY26, consolidated statements of profit and loss (continuing operations); EBITDA as reported in MD&amp;A. FY17 revenue includes excise duty (pre-GST). <a href="../data_tables.html#ten-year-materials" target="_blank" rel="noopener">10-year table ↗</a></div>
+</div></section>
+
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> This is a company that is growing well — revenue 2.7×, EBITDA 2.8×, the share price has followed. That is not the problem.</p>
+  <p><b>The point:</b> What Hindalco pays for raw materials grew 3.25× — faster than both. Ten years ago 57 paise of every rupee went on raw materials; today it is 69 paise. So the procurement lever keeps getting bigger, and it needs no new plant or capex.</p>
+  <p><b>If asked about FY26's jump:</b> Metal prices (aluminium and copper on the LME) and copper smelting fees falling to zero drove most of it — that is exactly the volatility the later agents help manage.</p>
+</aside>
+
+<script>
+(function () {
+  var Y = ["FY17","FY18","FY19","FY20","FY21","FY22","FY23","FY24","FY25","FY26"];
+  var REV = [102631,115809,130542,118144,132008,195059,223202,215962,238496,274944];
+  var MAT = [58401,70866,78068,68032,77484,125335,135976,130768,148244,189642];
+  var EBD = [13558,15025,16627,15536,18896,30056,24131,25728,35496,38097];
+  var NS = "http://www.w3.org/2000/svg";
+  function el(svg, t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  function tx(svg, x, y, s, cls, anchor, fill) { var t = el(svg, "text", { x: x, y: y, "class": cls || "t-mut", "text-anchor": anchor || "middle" }); if (fill) t.setAttribute("fill", fill); t.textContent = s; return t; }
+
+  /* Indexed lines */
+  var s1 = document.getElementById("gc-idx"), L = 54, R = 680, T = 14, B = 290;
+  var ix = function (a) { return a.map(function (v) { return v / a[0] * 100; }); };
+  var max = 350, min = 50;
+  var X = function (i) { return L + i * (R - L) / 9; }, Yv = function (v) { return B - (v - min) / (max - min) * (B - T); };
+  [100, 150, 200, 250, 300, 350].forEach(function (g) {
+    el(s1, "line", { x1: L, x2: R, y1: Yv(g), y2: Yv(g), "class": "s-grid", "stroke-width": 1 });
+    tx(s1, L - 10, Yv(g) + 4, g, "t-dim", "end");
+  });
+  Y.forEach(function (y, i) { tx(s1, X(i), B + 24, y, "t-dim"); });
+  [[ix(MAT), "#4B31E3", "3.25×"], [ix(EBD), "#12B5CB", "2.81×"], [ix(REV), "#3186FF", "2.68×"]].forEach(function (s, j) {
+    el(s1, "polyline", { points: s[0].map(function (v, i) { return X(i) + "," + Yv(v); }).join(" "), fill: "none", stroke: s[1], "stroke-width": j === 0 ? 3 : 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    el(s1, "circle", { cx: X(9), cy: Yv(s[0][9]), r: 4.5, fill: s[1] });
+    tx(s1, X(9) + 12, Yv(s[0][9]) + 5 + (j === 1 ? -4 : j === 2 ? 8 : 0), s[2], "end", "start", s[1]);
+  });
+
+  /* Materials % of revenue */
+  var s2 = document.getElementById("gc-pct"), L2 = 46, R2 = 620, T2 = 24, B2 = 290;
+  var pct = MAT.map(function (m, i) { return m / REV[i] * 100; });
+  var Y2 = function (v) { return B2 - (v - 50) / (72 - 50) * (B2 - T2); }, bw = (R2 - L2) / 10;
+  [50, 55, 60, 65, 70].forEach(function (g) {
+    el(s2, "line", { x1: L2, x2: R2, y1: Y2(g), y2: Y2(g), "class": "s-grid", "stroke-width": 1 });
+    tx(s2, L2 - 8, Y2(g) + 4, g + "%", "t-dim", "end");
+  });
+  pct.forEach(function (p, i) {
+    var last = i === 9, x = L2 + i * bw + bw * .18;
+    el(s2, "rect", { x: x, y: Y2(p), width: bw * .64, height: B2 - Y2(p), rx: 4, fill: last ? "#4B31E3" : "#C9C2F7" });
+    var t = tx(s2, x + bw * .32, Y2(p) - 8, p.toFixed(1) + "%", last ? "end" : "t-mut", "middle", last ? "#4B31E3" : null);
+    if (!last) t.style.fontSize = "11.5px";
+    tx(s2, x + bw * .32, B2 + 24, Y[i], "t-dim");
+  });
+})();
+</script>
+</body>
+</html>

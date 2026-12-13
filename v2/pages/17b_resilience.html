@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structural resilience | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .jg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 4px; }
+  .jg-card { border-radius: 18px; padding: 18px 20px 18px; display: flex; flex-direction: column; border: 1px solid var(--border-subtle); transition: transform .3s ease, box-shadow .3s ease, border-color .3s; }
+  .jg-fragile { background: var(--surface-sunk); border-top: 3px solid var(--border-strong); }
+  .jg-strong { background: var(--surface); border-top: 3px solid var(--g-blue); box-shadow: var(--shadow-sm); }
+  .jg-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(18,19,23,.10); }
+  .jg-strong:hover { border-color: var(--g-blue); box-shadow: 0 12px 32px rgba(49,134,255,.16); }
+  .jg-img { height: 360px; border-radius: 12px; overflow: hidden; background: var(--canvas); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .jg-img img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; transition: transform .3s ease; }
+  .jg-card:hover .jg-img img { transform: scale(1.02); }
+  .jg-img .im-dark { display: none; }
+  html.theme-dark .jg-img .im-dark { display: block; }
+  html.theme-dark .jg-img .im-light { display: none; }
+  .jg-tags { display: flex; justify-content: space-between; gap: 12px; }
+  .jg-card h3 { margin: 6px 0 6px; font: 700 21px var(--font-display); color: var(--text); }
+  .jg-card p { margin: 0; font: 400 15px/1.5 var(--font-body); color: var(--text-muted); }
+  .jg-card p b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>ACT V · BUILD &amp; GOVERN // STRUCTURAL RESILIENCE</div>
+  <h1 class="hx-h1">Agents brace the gaps — <span class="au-display-grad">a sturdier way to buy</span></h1>
+  <p class="hx-lede">Weak spots sit in both the <b>workflows</b> (facts joined by hand between systems) and the <b>workforce</b> (stretched teams, many contractors). Agents fill those gaps so one slip doesn't bring the tower down.</p>
+
+  <div class="jg-grid">
+    <div class="jg-card jg-fragile">
+      <div class="jg-img">
+        <img class="im-light" src="../assets/media/wip/image74_left_light.jpg" alt="A leaning Jenga tower with missing blocks: buying without agents">
+        <img class="im-dark" src="../assets/media/wip/image74_left.jpg" alt="A leaning Jenga tower with missing blocks: buying without agents">
+      </div>
+      <div class="jg-tags"><span class="hx-lbl">Today</span><span class="hx-lbl">Fragile</span></div>
+      <h3>Without agents</h3>
+      <p>Each coal bid, copper settlement or contractor bill depends on someone joining the ERP, plant data, market prices and email by hand. <b>Remove one block — a busy week, a missed clause — and value falls out.</b></p>
+    </div>
+    <div class="jg-card jg-strong">
+      <div class="jg-img">
+        <img class="im-light" src="../assets/media/wip/image74_right_light.jpg" alt="A straight Jenga tower braced with glowing blue links: buying with agents">
+        <img class="im-dark" src="../assets/media/wip/image74_right.jpg" alt="A straight Jenga tower braced with glowing blue links: buying with agents">
+      </div>
+      <div class="jg-tags"><span class="hx-lbl" style="color:var(--blue-ink)">With agents</span><span class="hx-lbl" style="color:var(--blue-ink)">Braced</span></div>
+      <h3>With agents in the gaps</h3>
+      <p>Agents check every bill, bid and certificate around the clock and flag what doesn't match. <b>Named people still decide</b> — they just start from a checked, complete picture.</p>
+    </div>
+  </div>
+</div></section>
+
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> Think of the buying organisation as a Jenga tower. Every block is a person or a step joining facts by hand. Take out a block — someone on leave, a clause nobody re-read, a price date entered wrong — and the tower leans.</p>
+  <p><b>Then:</b> Agents are the blue bracing. They don't replace the blocks; they hold them together by checking every bill, bid and certificate continuously and flagging gaps early. People still make the call.</p>
+  <p><b>If asked "is this just a metaphor?":</b> yes — the concrete version is the seams page (page 7) and the 100-day plan, where we prove it on Hindalco's own records.</p>
+</aside>
+</body>
+</html>

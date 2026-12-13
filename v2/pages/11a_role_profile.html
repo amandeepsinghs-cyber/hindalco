@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role profile | Hindalco × Google Cloud</title>
+
+<!-- Role profile: a faithful port of the agentic deck's persona dossier, for Hindalco's 15 roles.
+     Data: ../data/hindalco_roles.js + ../data/hindalco_dossier.js. No rupee value per role is claimed. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap">
+
+<style>
+  :root {
+    /* Google Cloud core */
+    --g-blue:        #3186FF;
+    --g-purple:      #4B31E3;
+    --g-green:       #00AF57;
+    /* AA companion. #00AF57 is 2.89:1 on white and fails even the 3:1 graphic
+       floor, so the 500 is for rails/fills and this is for any text. */
+    --green-ink:     #007F3F;
+    --g-cyan:        #12B5CB;   /* Recovery. Google data-viz cyan: the only
+                                   remaining brand hue once red and yellow are
+                                   reserved for the chessboard. */
+    --g-yellow:      #FEC700;   /* defined, deliberately unused here */
+    --g-red:         #FC413D;   /* defined, deliberately unused here */
+    --g-grey-10:     #F8F9FC;
+    --g-grey-1200:   #121317;
+
+    /* Light theme — the default. "Build from white." */
+    /* Repointed from var(--g-grey-10) #F8F9FC to #F0F5FE -- the Cloud Console
+       CM3 backdrop token -- so persona pages sit on the same ground as the deck. */
+    --canvas:        #F0F5FE;
+    --surface:       #FFFFFF;
+    --surface-sunk:  #F1F3F9;
+    --border:        #E1E5EE;
+    --border-strong: #CBD2E0;
+    --text:          #1F2430;
+    --text-muted:    #5A6275;
+    --text-dim:      #8A92A6;
+    --accent:        var(--g-blue);
+    --accent-soft:   rgba(49, 134, 255, 0.10);
+    --purple-soft:   rgba(75, 49, 227, 0.10);
+    --green-soft:    rgba(0, 175, 87, 0.12);
+    --shadow-sm:     0 1px 2px rgba(18, 19, 23, 0.06);
+    --shadow-md:     0 2px 8px rgba(18, 19, 23, 0.08);
+    --shadow-lg:     0 8px 28px rgba(18, 19, 23, 0.12);
+    --ring:          0 0 0 3px rgba(49, 134, 255, 0.28);
+
+    --font: "Google Sans", "Google Sans Text", -apple-system, BlinkMacSystemFont,
+            "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+    /* One type scale. Nine sizes, no more. */
+    --fs-10: 10px; --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px;
+    --fs-16: 16px; --fs-20: 20px; --fs-28: 28px; --fs-40: 40px;
+
+    --radius:   14px;
+    --radius-s: 10px;
+    --wrap:     1560px;
+  }
+
+  html.theme-dark {
+    --canvas:        var(--g-grey-1200);
+    --surface:       #1A1C22;
+    --surface-sunk:  #15171C;
+    --border:        #2A2D36;
+    --border-strong: #3A3E4A;
+    --text:          #ECEEF3;
+    --text-muted:    #A8AFC0;
+    --text-dim:      #757D91;
+    --accent:        #6BA6FF;
+    --accent-soft:   rgba(107, 166, 255, 0.14);
+    --purple-soft:   rgba(139, 120, 255, 0.16);
+    --green-soft:    rgba(0, 175, 87, 0.20);
+    /* dark-mode companion: #007F3F is unreadable on #1A1C22, this is 7.0:1 */
+    --green-ink:     #5BB974;
+    --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.40);
+    --shadow-md:     0 2px 8px rgba(0, 0, 0, 0.45);
+    --shadow-lg:     0 8px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-14);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); }
+
+  :focus-visible { outline: none; box-shadow: var(--ring); border-radius: 6px; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 max(20px, 2.5vw); }
+
+  /* ── Masthead ─────────────────────────────────────────────────────
+     Institutional chrome. This page is a drill-down from the deck, so it
+     carries the deck's identity rather than its own product-style header. */
+
+  .masthead {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .masthead-in {
+    max-width: var(--wrap); margin: 0 auto;
+    padding: 0 max(20px, 2.5vw);
+    height: 56px;
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .mast-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .mast-logo  { height: 26px; width: auto; display: block; }
+  .mast-div   { width: 1px; height: 18px; background: var(--border-strong); }
+
+  .mast-kicker {
+    font-family: var(--mono); font-size: var(--fs-11); font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+  }
+
+  .mast-spacer { flex: 1; }
+
+  .mast-nav { display: flex; align-items: center; gap: 12px; }
+
+  .mast-btn {
+    font-size: var(--fs-12); font-weight: 600;
+    color: var(--text-muted); text-decoration: none;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    cursor: pointer; font-family: inherit;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+  .mast-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .mast-count {
+    font-family: var(--mono); font-size: var(--fs-13); font-weight: 700;
+    color: var(--accent);
+  }
+
+  .mast-cta {
+    font-size: var(--fs-12); font-weight: 600; text-decoration: none;
+    color: var(--surface); background: var(--text);
+    padding: 7px 16px; border-radius: 999px;
+  }
+  .mast-cta:hover { opacity: 0.88; }
+
+  /* ── Topline ──────────────────────────────────────────────────────
+     Outside the persona root, so it survives every in-place switch: the
+     argument does not change when the role does. */
+
+  .topline { padding: 34px 0 22px; border-bottom: 1px solid var(--border); }
+
+  .topline-eyebrow {
+    font-family: var(--mono); font-size: var(--fs-11); font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+
+  .topline-title {
+    font-size: clamp(28px, 3.4vw, 40px); font-weight: 600;
+    letter-spacing: -0.02em; line-height: 1.16;
+    margin: 0; color: var(--text);
+  }
+
+  /* The estate-level standfirst and the four-lever method note used to live
+     here. Removed: the argument is estate-wide, so repeating it on all 33
+     dossiers buried the person the page is actually about. The board (slide
+     09) carries the estate strip; each dossier still argues the four levers
+     in its own numbers, which is the same case made concretely. */
+
+  /* ── Roster: filter chips over a scrolling face strip ─────────────
+     33 roles in a flat strip is five screens of blind dragging. The filter
+     defaults to the open persona's own segment, so you land among peers with
+     nothing to scroll; the "All" chip stays one click away. */
+
+  .roster {
+    position: sticky; top: 56px; z-index: 50;
+    background: color-mix(in srgb, var(--canvas) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0 10px;
+  }
+
+  .roster-in { max-width: var(--wrap); margin: 0 auto; padding: 0 max(20px, 2.5vw); }
+
+  .domain-row {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+    margin-bottom: 8px; padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .filter-row {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .fchip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-muted); cursor: pointer;
+    font: inherit; font-size: var(--fs-12); font-weight: 500;
+    transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+  }
+  .fchip:hover { border-color: var(--accent); color: var(--accent); }
+  .fchip .fn { font-family: var(--mono); font-size: var(--fs-10); color: var(--text-dim); }
+  .fchip.active { background: var(--text); border-color: var(--text); color: var(--canvas); }
+  .fchip.active .fn { color: var(--canvas); opacity: 0.65; }
+
+  .fsearch {
+    margin-left: auto;
+    width: 200px; height: 30px; padding: 0 12px;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--surface); color: var(--text);
+    font: inherit; font-size: var(--fs-12);
+  }
+  .fsearch::placeholder { color: var(--text-dim); }
+  .fsearch:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+
+  .strip {
+    display: flex; gap: 7px; overflow-x: auto;
+    padding: 3px 2px 8px;
+    scroll-behavior: smooth; scroll-snap-type: x proximity;
+  }
+  .strip::-webkit-scrollbar { height: 5px; }
+  .strip::-webkit-scrollbar-track { background: transparent; }
+  .strip::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+  .strip:hover::-webkit-scrollbar-thumb { background: var(--text-dim); }
+
+  .chip {
+    position: relative; scroll-snap-align: center;
+    display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto;
+    padding: 5px 14px 5px 5px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer; text-align: left; font: inherit;
+    transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+  }
+  .chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .chip-thumb {
+    width: 30px; height: 30px; border-radius: 999px; flex: none;
+    object-fit: cover; object-position: center top;
+    background: var(--surface-sunk);
+  }
+
+  .chip-mono {
+    display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 999px; flex: none;
+    background: linear-gradient(135deg, var(--g-blue) 0%, var(--g-purple) 100%);
+    color: #FFFFFF; font-size: var(--fs-11); font-weight: 600;
+  }
+
+  .chip-text  { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .chip-name  { font-size: var(--fs-13); font-weight: 600; color: var(--text); white-space: nowrap; }
+  .chip-role  { font-size: var(--fs-10); color: var(--text-muted); white-space: nowrap; }
+
+  .chip.active { background: var(--accent); border-color: var(--accent); }
+  .chip.active .chip-name,
+  .chip.active .chip-role { color: #FFFFFF; }
+  .chip.active .chip-role { opacity: 0.82; }
+
+  /* ── Identity card ────────────────────────────────────────────────
+     One row, two cells. The portrait column also carries the value figure so
+     the photo, the number and the card's own left rule share a left edge. */
+
+  .idcard {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 26px;
+    align-items: start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin: 24px 0 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .portrait-col { grid-column: 1; }
+
+  .portrait {
+    width: 116px; height: 116px; display: block;
+    border-radius: 18px; object-fit: cover; object-position: center top;
+    box-shadow: var(--shadow-md);
+  }
+
+  .portrait-mono {
+    display: grid; place-items: center;
+    width: 116px; height: 116px; border-radius: 18px;
+    background: linear-gradient(135deg, var(--g-blue) 0%, var(--g-purple) 100%);
+    color: #FFFFFF; font-size: var(--fs-28); font-weight: 600;
+    box-shadow: var(--shadow-md);
+  }
+
+  .figure { margin-top: 12px; }
+  .figure-key {
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim);
+  }
+  .figure-val {
+    font-size: var(--fs-28); font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.01em; color: var(--green-ink);
+  }
+  .figure-sub { font-size: var(--fs-11); color: var(--text-dim); line-height: 1.35; }
+  .figure-shared { font-size: var(--fs-11); color: var(--text-dim); line-height: 1.35; margin-top: 3px; }
+
+  .idhead { grid-column: 2; min-width: 0; }
+
+  .idmeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+
+  .tag {
+    display: inline-flex; align-items: center; height: 20px; padding: 0 8px;
+    border-radius: 999px; font-size: var(--fs-10); font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .tag-id      { background: var(--surface-sunk); color: var(--text-muted); font-family: var(--mono); }
+  .tag-core    { background: var(--accent-soft);  color: var(--accent); }
+  .tag-live    { background: var(--green-soft);   color: var(--green-ink); }
+  .tag-segment {
+    background: transparent; color: var(--text-dim);
+    text-transform: none; letter-spacing: 0; font-weight: 400; font-size: var(--fs-12);
+  }
+
+  /* The person leads. Three steps of hierarchy, separated by size AND weight
+     so they never blur: 40/600 name, 20/500 role, 16/400 description. */
+  h1 { margin: 0 0 2px; font-size: var(--fs-40); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+
+  .id-role {
+    margin: 0 0 10px; font-size: var(--fs-20); line-height: 1.25;
+    font-weight: 500; letter-spacing: -0.01em; color: var(--text);
+  }
+
+  .id-line { margin: 0; max-width: 84ch; font-size: var(--fs-16); color: var(--text-muted); }
+
+  .id-mandate { margin-top: 16px; }
+  .id-mandate p { margin: 0; max-width: 96ch; font-size: var(--fs-14); line-height: 1.62; color: var(--text); }
+
+  /* ── Blocks ───────────────────────────────────────────────────────── */
+
+  .block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .block-h {
+    margin: 0 0 14px;
+    font-family: var(--mono); font-size: var(--fs-11); font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  }
+
+  .section-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+  h2 { margin: 0; font-size: var(--fs-20); font-weight: 600; letter-spacing: -0.01em; }
+  .section-note { font-size: var(--fs-12); color: var(--text-dim); }
+
+  /* ── Live agents (data/live_agents.js) ─────────────────────────────── */
+  .block.live { border: 1.5px solid #00AF57; box-shadow: 0 0 0 4px rgba(0, 175, 87, .10), var(--shadow-sm); scroll-margin-top: 90px; }
+  .live-badge { display: inline-flex; align-items: center; gap: 6px; font: 700 10.5px/1 var(--mono); letter-spacing: .08em;
+                text-transform: uppercase; color: #FFF; background: #00AF57; border-radius: 999px; padding: 5px 10px; }
+  .live-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FFF; }
+  .live-badge::before, .live-dot { animation: livePulse 1.6s ease-in-out infinite; }
+  .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #00AF57; margin-right: 6px; vertical-align: 1px; }
+  @keyframes livePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(0,175,87,.55); } 50% { box-shadow: 0 0 0 5px rgba(0,175,87,0); } }
+  @media (prefers-reduced-motion: reduce) { .live-badge::before, .live-dot { animation: none; } }
+  .live-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .live-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: var(--surface-sunk, transparent); }
+  .live-item h3 { margin: 0 0 4px; font-size: var(--fs-15, 15px); font-weight: 600; }
+  .live-item p { margin: 0 0 10px; font-size: var(--fs-12); color: var(--text-dim); line-height: 1.45; }
+  .live-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .live-links a { font: 600 12px/1 var(--font-display, inherit); padding: 7px 12px; border-radius: 999px; text-decoration: none;
+                  border: 1px solid #00AF57; color: #0A6E3C; background: rgba(0, 175, 87, .08); }
+  html.theme-dark .live-links a { color: #35D68A; }
+  .live-links a:hover { background: #00AF57; color: #FFF; }
+  .live-note { margin-top: 10px; font-size: var(--fs-11, 11px); color: var(--text-dim); }
+
+  /* ── Today vs with the agent ──────────────────────────────────────
+     The contrast IS the argument, so the halves are placed against each other
+     rather than in sequence. Neutral versus green: red is reserved for the
+     chessboard, and "today" is not an alarm, it is just the status quo. */
+
+  .scene-title { margin: 0 0 14px; font-size: var(--fs-16); font-weight: 600; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+
+  .half { border-radius: var(--radius-s); padding: 16px 18px; }
+  .half p { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--text); }
+  .half p + p { margin-top: 10px; }
+
+  .h-today {
+    background: var(--surface-sunk);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--border-strong);
+  }
+  .h-agent {
+    background: color-mix(in srgb, var(--g-green) 5%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--g-green) 26%, var(--border));
+    border-top: 3px solid var(--g-green);
+  }
+
+  .half-label {
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 9px;
+  }
+  .h-today .half-label { color: var(--text-dim); }
+  .h-agent .half-label { color: var(--green-ink); }
+
+  .half-foot {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    font-size: var(--fs-12); color: var(--text-dim);
+  }
+  .half-foot b { color: var(--text-muted); font-weight: 600; }
+
+  /* ── Friction points ──────────────────────────────────────────────── */
+
+  .fold > summary {
+    cursor: pointer; list-style: none;
+    font-size: var(--fs-14); font-weight: 600; color: var(--text);
+    padding: 4px 0;
+  }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::before {
+    content: "\25B8"; display: inline-block; width: 16px;
+    color: var(--text-dim); transition: transform 150ms ease;
+  }
+  .fold[open] > summary::before { transform: rotate(90deg); }
+  .fold > summary:hover { color: var(--accent); }
+
+  .friction { margin-top: 14px; display: grid; gap: 10px; }
+
+  .fpoint {
+    border-left: 3px solid var(--border-strong);
+    background: var(--surface-sunk);
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    padding: 13px 18px;
+  }
+  .fpoint .fp-act {
+    font-size: var(--fs-12); font-weight: 600; color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .fpoint .fp-today { font-size: var(--fs-14); line-height: 1.55; color: var(--text); }
+  .fpoint .fp-fail  { font-size: var(--fs-12); line-height: 1.5; color: var(--text-muted); margin-top: 6px; }
+  .fpoint .fp-meta  {
+    font-family: var(--mono); font-size: var(--fs-10); letter-spacing: 0.05em;
+    color: var(--text-dim); margin-top: 7px;
+  }
+
+  /* ── Bucket colours ───────────────────────────────────────────────
+     A green to grey ramp, reading as "how much of this is ours" -- not a
+     warning scale, so no yellow. These once drove a proportional bar at the
+     top of the work section; that bar moved to the board. All that is left
+     here is the chip on each workflow row. */
+
+  .seg-B1 { background: var(--g-green); }
+  .seg-B2 { background: var(--border-strong); }
+  .seg-B3 { background: var(--text-dim); }
+
+
+  .work-list { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 96px 108px 72px;
+    gap: 12px; align-items: center;
+    padding: 8px 2px; border-bottom: 1px solid var(--border);
+    font-size: var(--fs-13);
+  }
+  .work-code  { font-family: var(--mono); font-size: var(--fs-11); color: var(--text-dim); }
+  .work-act   { color: var(--text); }
+  .work-freq  { font-size: var(--fs-11); color: var(--text-dim); }
+  .work-agent { font-size: var(--fs-11); color: var(--accent); text-align: right; }
+
+  .bucket-chip {
+    justify-self: start; padding: 2px 8px; border-radius: 999px;
+    font-size: var(--fs-10); font-weight: 600; letter-spacing: 0.04em; color: #FFFFFF;
+  }
+  .bucket-chip.seg-B2 { color: var(--text-muted); }
+
+  /* ── Squad ────────────────────────────────────────────────────────── */
+
+  /* Cards stretch to a common height per row so their footers land on one
+     line -- mining's arrangement, and the reason its grids read as a set
+     rather than as a pile. An open card is pulled out of the flow instead
+     (grid-column: 1/-1), which is what stops the neighbours being dragged
+     tall and leaving a dead column beside the detail. */
+  .squad {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+
+  .agent {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 200ms ease, border-color 200ms ease, transform 200ms ease;
+  }
+  /* Border colour is the hover signal, not a bigger shadow. */
+  .agent:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .agent.is-open {
+    grid-column: 1 / -1;
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+    transform: none;
+  }
+
+  .agent-head {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    flex: 1; width: 100%; padding: 14px 16px; border: 0; border-radius: var(--radius);
+    background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+
+  .agent-badges { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+
+  /* Open, the card is the full width of the grid, and space-between would
+     strand the hours pill on the far edge, metres from the ID it qualifies.
+     Pair them at the left instead. */
+  .agent.is-open .agent-badges { justify-content: flex-start; gap: 12px; }
+
+  /* The registry ID leads. It was previously the last thing on the card, in
+     grey, under the launch button -- the wrong end for the one string an
+     operator would ever quote back at you.
+
+     It carries the page's blue-to-purple identity gradient, not a near-black
+     slab: black is spent on the Gemini Enterprise button, which needs a dark
+     ground because the supplied wordmark is white with a blue-gradient spark.
+     Two black objects on one card made the ID compete with the launch. */
+  .badge-id {
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 700;
+    letter-spacing: 0.03em; padding: 3px 9px; border-radius: 5px;
+    background: linear-gradient(135deg, var(--g-blue) 0%, var(--g-purple) 100%);
+    color: #FFFFFF; white-space: nowrap;
+  }
+
+  .agent-title { margin: 0 0 6px; font-size: var(--fs-16); font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
+  .agent-one-line { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--text-muted); }
+
+  .agent-saved {
+    display: inline-flex; align-items: baseline; gap: 3px;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--green-soft); color: var(--green-ink);
+    font-size: var(--fs-12); font-weight: 700; white-space: nowrap;
+  }
+  .agent-saved small { font-size: var(--fs-10); font-weight: 600; }
+
+  /* ── The value layer ───────────────────────────────────────────────────
+     Money leads on the collapsed card because it is the number that travels;
+     hours live inside the open card because they are the number that is
+     defensible. Every dossier's own value rule says "never multiply into
+     enterprise totals -- the customer supplies their own multiplier", so the
+     rupee figure is OURS, not the research's, and the page says so out loud
+     in .assumptions rather than smuggling it in.
+
+     --money-ink is a darkened companion to --g-green: the brand green reads
+     2.89:1 on white and fails AA, this reads 5.11:1 on white and 4.61:1 on
+     the sunk panel. Both grounds had to be tested; the obvious mid-greys pass
+     one and fail the other. */
+  .agent-money {
+    --money-ink: #007F3F;
+    display: inline-flex; align-items: baseline; gap: 3px;
+    font-size: var(--fs-16); font-weight: 700; letter-spacing: -0.01em;
+    color: var(--money-ink); white-space: nowrap;
+  }
+  .agent-money small {
+    font-size: var(--fs-10); font-weight: 600; letter-spacing: 0;
+    color: var(--text-dim);
+  }
+  html.theme-dark .agent-money { --money-ink: #35D68A; }
+
+  /* ── The bifurcation ──────────────────────────────────────────────────
+     Three terms, one per row, each with a 3px left rule in its own colour
+     so the proportions read at a glance without a chart. Zeros are SHOWN,
+     greyed, never hidden: a role that legitimately recovers no asset time
+     is the evidence that the roles which do are not being inflated. */
+  .vbreak {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .vbreak-h {
+    font-size: var(--fs-10); font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px;
+  }
+
+  .vrow {
+    display: grid; grid-template-columns: 118px 88px minmax(0, 1fr);
+    align-items: baseline; gap: 12px;
+    padding: 7px 0 7px 11px; border-left: 3px solid var(--border-strong);
+  }
+  .vrow + .vrow { margin-top: 3px; }
+  .vrow-key   { font-size: var(--fs-12); font-weight: 600; color: var(--text); }
+  .vrow-val   { font-family: var(--mono); font-size: var(--fs-13); font-weight: 700;
+                color: var(--text); text-align: right; }
+  .vrow-basis { font-size: var(--fs-11); line-height: 1.5; color: var(--text-dim); }
+
+  .v-human { border-left-color: var(--g-blue); }
+  .v-asset { border-left-color: var(--g-green); }
+  .v-risk  { border-left-color: var(--g-purple); }
+  .v-recov { border-left-color: var(--g-cyan); }
+
+  /* An honest zero, rendered as one. */
+  .v-zero               { border-left-color: var(--border); }
+  .v-zero .vrow-key,
+  .v-zero .vrow-val     { color: var(--text-dim); font-weight: 500; }
+  .v-zero .vrow-basis   { font-style: italic; }
+
+  .vrow-total {
+    margin-top: 8px; padding-top: 10px; padding-left: 11px;
+    border-left: 3px solid transparent;
+    border-top: 1px solid var(--border-strong);
+  }
+  .vrow-total .vrow-key { font-weight: 700; }
+  .vrow-total .vrow-val { font-size: var(--fs-16); letter-spacing: -0.01em; }
+
+  .vbreak-note {
+    margin: 10px 0 0; font-size: var(--fs-11); line-height: 1.6;
+    color: var(--text-dim);
+  }
+  .vbreak-note b { color: var(--text-muted); font-weight: 600; }
+
+  /* ── Squad bucket strip ───────────────────────────────────────────────
+     The framework, stated once per persona, above the assumptions and below
+     the cards. Same blue/green/purple coding as the in-card breakdown, so
+     the eye learns it once and reads it everywhere. */
+  .bstrip {
+    margin: 26px 0 0; padding: 18px 20px;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface);
+  }
+  .bstrip-h {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 12px;
+    font-size: var(--fs-11); font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-dim);
+  }
+  .bstrip-total {
+    font-family: var(--mono); font-size: var(--fs-13); font-weight: 700;
+    letter-spacing: 0; text-transform: none; color: var(--text);
+  }
+
+  /* One bar, three lengths. The reader's real question is which of the three
+     a role is actually about, and that is a length comparison -- not three
+     numbers in a row and certainly not a pie. */
+  .bstrip-bar {
+    display: flex; height: 8px; border-radius: 4px; overflow: hidden;
+    background: var(--border); margin-bottom: 16px;
+  }
+  .bstrip-seg { display: block; height: 100%; }
+  .bstrip-seg.b-human { background: var(--g-blue); }
+  .bstrip-seg.b-asset { background: var(--g-green); }
+  .bstrip-seg.b-risk  { background: var(--g-purple); }
+  .bstrip-seg.b-recov { background: var(--g-cyan); }
+
+  .bstrip-cells {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+  }
+  .bcell {
+    display: grid; grid-template-columns: auto 1fr; gap: 0 8px;
+    align-items: baseline;
+  }
+  .bcell-dot {
+    width: 8px; height: 8px; border-radius: 2px; align-self: center;
+  }
+  .bcell-dot.b-human { background: var(--g-blue); }
+  .bcell-dot.b-asset { background: var(--g-green); }
+  .bcell-dot.b-risk  { background: var(--g-purple); }
+  .bcell-dot.b-recov { background: var(--g-cyan); }
+  .bcell-key { font-size: var(--fs-12); font-weight: 600; color: var(--text); }
+  .bcell-val {
+    grid-column: 2; font-family: var(--mono); font-size: var(--fs-20);
+    font-weight: 700; letter-spacing: -0.01em; color: var(--text);
+    margin: 2px 0 1px;
+  }
+  .bcell-sub { grid-column: 2; font-size: var(--fs-11); line-height: 1.45; color: var(--text-dim); }
+
+  /* Zeros stay on the page. A role that legitimately recovers no asset time
+     is the evidence that the roles which do are not being inflated. */
+  .bcell-zero .bcell-key,
+  .bcell-zero .bcell-val { color: var(--text-dim); font-weight: 500; }
+  .bcell-zero .bcell-dot { background: var(--border-strong); }
+  .bcell-zero .bcell-sub { font-style: italic; }
+
+  @media (max-width: 860px) {
+    .bstrip-cells { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+
+  /* ── Agent portfolio ──────────────────────────────────────────────────
+     The squad strip above answers "what kind of value is this role".
+     This answers "which agent should we build first" -- the same rupees,
+     ranked. It is the yardstick, not a forecast: the ordering is the point,
+     and the ordering is the thing that survives the operator swapping in
+     their own rate, seat count and asset multipliers.
+
+     Segment colours are deliberately the same four as .bstrip-seg. Every
+     bar carries the same proportions, because the three role-level levers
+     are apportioned by hours-share -- that visual repetition is honest,
+     and the note under the chart says so rather than letting a reader
+     assume each agent was priced separately. */
+  .portfolio { margin: 26px 0 0; }
+  .pf-h {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
+    font-size: var(--fs-11); font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-dim);
+  }
+  .pf-total {
+    font-family: var(--mono); font-size: var(--fs-13); font-weight: 700;
+    letter-spacing: 0; text-transform: none; color: var(--text);
+  }
+
+  /* Columns are FIXED, not auto. Each .pf-row is its own grid, so an `auto`
+     value column would be sized by its own text -- "₹111.6 Cr" and "₹9.9 Cr"
+     would produce different column widths, the bars would be measured against
+     different track lengths, and the chart would silently stop being a fair
+     comparison. This is the whole reason the chart exists, so it is pinned. */
+  .pf-row {
+    display: grid; grid-template-columns: 22px minmax(0, 1fr) 86px;
+    gap: 2px 10px; align-items: baseline;
+    padding: 10px 0; border-top: 1px solid var(--border);
+  }
+  .pf-row:last-of-type { border-bottom: 1px solid var(--border); }
+
+  .pf-rank {
+    grid-row: 1 / span 3; align-self: start; margin-top: 1px;
+    font-family: var(--mono); font-size: var(--fs-12); font-weight: 700;
+    color: var(--text-dim); text-align: right;
+  }
+  .pf-name {
+    font-size: var(--fs-12); font-weight: 600; color: var(--text);
+    line-height: 1.4;
+  }
+  .pf-val {
+    font-family: var(--mono); font-size: var(--fs-13); font-weight: 700;
+    color: var(--text); white-space: nowrap; text-align: right;
+  }
+
+  /* Track is always full width; the fill carries the length. The exposed
+     track doubles as the "headroom to the leading agent" reading. */
+  .pf-bar {
+    grid-column: 2 / span 2; display: block; width: 100%; height: 7px;
+    margin: 5px 0 3px; border-radius: 4px; overflow: hidden;
+    background: var(--border);
+  }
+  .pf-fill { display: flex; height: 100%; border-radius: 4px; overflow: hidden; }
+  .pf-seg { display: block; height: 100%; }
+  .pf-seg.b-human { background: var(--g-blue); }
+  .pf-seg.b-asset { background: var(--g-green); }
+  .pf-seg.b-risk  { background: var(--g-purple); }
+  .pf-seg.b-recov { background: var(--g-cyan); }
+
+  .pf-sub {
+    grid-column: 2 / span 2;
+    font-size: var(--fs-11); line-height: 1.45; color: var(--text-dim);
+  }
+  .pf-sub b { color: var(--text-muted); font-weight: 600; }
+
+  .pf-note {
+    margin: 12px 0 0; font-size: var(--fs-11); line-height: 1.55;
+    color: var(--text-dim);
+  }
+  .pf-note b { color: var(--text-muted); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .pf-row { grid-template-columns: 20px minmax(0, 1fr) 78px; }
+    .pf-name { font-size: var(--fs-11); }
+  }
+
+
+
+  /* ── Assumptions ──────────────────────────────────────────────────────
+     Dashed, like every other "not real yet" object on this page. */
+  .assumptions {
+    margin: 26px 0 0; padding: 16px 18px;
+    border: 1px dashed var(--border-strong); border-radius: 10px;
+    background: var(--surface);
+  }
+  .assumptions h4 {
+    margin: 0 0 8px; font-size: var(--fs-11); font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim);
+  }
+  .assumptions p { margin: 0 0 8px; font-size: var(--fs-12); line-height: 1.6; color: var(--text-muted); }
+  .assumptions p:last-child { margin-bottom: 0; }
+  .assumptions b { color: var(--text); font-weight: 600; }
+  .assumptions code {
+    font-family: var(--mono); font-size: var(--fs-11);
+    color: var(--text-muted); background: var(--green-soft);
+    padding: 1px 5px; border-radius: 4px;
+  }
+
+  /* Dashed, because the footer separates the claim from the evidence rather
+     than closing the card off. */
+  .agent-foot-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 10px; border-top: 1px dashed var(--border-strong);
+  }
+
+  .agent-value {
+    font-size: var(--fs-11); font-weight: 600; line-height: 1.35;
+    color: var(--green-ink); min-width: 0;
+  }
+
+  .agent-open { font-size: var(--fs-12); font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .agent-open::after { content: "Open \203A"; }
+  .agent.is-open .agent-open::after { content: "Close \203A"; }
+
+  /* Open, the card owns the full row, so the detail can run in two columns:
+     the mechanism on the left, the governance and the launch on the right. */
+  .agent-detail { display: none; padding: 0 16px 16px; }
+  .agent.is-open .agent-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 0 28px;
+    align-items: start;
+  }
+  .detail-main, .detail-side { min-width: 0; }
+
+  @media (max-width: 900px) {
+    .agent.is-open .agent-detail { grid-template-columns: 1fr; gap: 18px; }
+  }
+
+  .agent-friction {
+    margin: 0 0 14px; padding-left: 11px;
+    border-left: 2px solid var(--g-green);
+    font-size: var(--fs-13); line-height: 1.5; color: var(--text);
+  }
+
+  .spec { border-top: 1px solid var(--border); padding-top: 12px; }
+  .spec-row { display: grid; grid-template-columns: 74px 1fr; gap: 12px; padding: 6px 0; font-size: var(--fs-13); }
+  .spec-key {
+    font-size: var(--fs-10); font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--text-dim); padding-top: 3px;
+  }
+  .spec-val { color: var(--text-muted); min-width: 0; }
+
+  /* The two blocks that make an agent governable rather than merely useful.
+     Dashed, not coloured: this is a boundary, and none of these agents is
+     deployed yet. Yellow and red belong to the chessboard. */
+  .guard {
+    margin-top: 12px; padding: 11px 13px;
+    border-radius: var(--radius-s);
+    border: 1px dashed var(--border-strong);
+    background: var(--surface-sunk);
+  }
+
+  .guard-key {
+    display: block; margin-bottom: 3px;
+    font-size: var(--fs-10); font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .guard-val { font-size: var(--fs-13); color: var(--text); }
+
+  .hours-line { margin-top: 12px; font-size: var(--fs-12); color: var(--text-dim); }
+  .hours-line b { color: var(--text-muted); font-weight: 600; }
+
+  .agent-foot { margin-top: 14px; }
+
+  /* The official wordmark is drawn in white -- it was authored for a dark
+     hero. So the button carries a Grey 1200 surface and the mark is used
+     exactly as supplied, rather than recoloured. */
+  .ge-launch {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border: 1px solid transparent; border-radius: 10px;
+    background: var(--g-grey-1200); text-decoration: none;
+    transition: box-shadow 150ms ease, transform 150ms ease, background 150ms ease;
+  }
+  .ge-launch:hover { background: #1D1F26; box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+  .ge-mark  { height: 14px; width: auto; flex: none; display: block; }
+  .ge-cta   { flex: 1; text-align: right; font-size: var(--fs-12); font-weight: 600; color: #FFFFFF; white-space: nowrap; }
+  .ge-arrow { font-size: var(--fs-14); color: #FFFFFF; flex: none; }
+
+  /* The button opens the workspace the estate is published into, not a
+     per-agent endpoint. Say so, quietly, rather than implying a deployment
+     that does not exist yet. */
+  .ge-note {
+    display: block; margin-top: 7px;
+    font-size: var(--fs-10); line-height: 1.4; color: var(--text-dim);
+  }
+
+  html.theme-dark .ge-launch { background: #1D1F26; border-color: rgba(255, 255, 255, 0.14); }
+  html.theme-dark .ge-launch:hover { background: #262932; }
+
+  /* ── Limits ───────────────────────────────────────────────────────── */
+
+  .limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+
+  .narr-h3 {
+    margin: 0 0 9px; font-size: var(--fs-12); font-weight: 600;
+    letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-dim);
+  }
+
+  .no-list { margin: 0; padding: 0; list-style: none; }
+  .no-list li {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px;
+    padding: 7px 0; border-bottom: 1px solid var(--border); font-size: var(--fs-13);
+  }
+  .no-list li:last-child { border-bottom: 0; }
+  .no-list span { color: var(--text-muted); }
+  .no-list b    { color: var(--text); font-weight: 600; text-align: right; }
+
+  .the-line p { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--text); }
+
+  /* ── Footer ───────────────────────────────────────────────────────── */
+
+  .provenance {
+    margin: 30px 0 70px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-12); color: var(--text-dim);
+  }
+  .provenance b { color: var(--text-muted); font-weight: 600; }
+
+  .empty { padding: 60px 0; color: var(--text-dim); font-size: var(--fs-16); }
+
+  /* ── Responsive ───────────────────────────────────────────────────── */
+
+  @media (max-width: 1000px) {
+    .split { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .idcard { grid-template-columns: 1fr; row-gap: 16px; }
+    .portrait-col, .idhead { grid-column: 1; }
+    .portrait, .portrait-mono { width: 88px; height: 88px; }
+    h1 { font-size: var(--fs-28); }
+    .id-role { font-size: var(--fs-16); }
+    .mast-kicker, .mast-cta { display: none; }
+    .fsearch { margin-left: 0; width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  /* ── Hindalco port: counts instead of rupees ─────────────────────── */
+  .work-row { grid-template-columns: 42px minmax(0, 1fr) 96px 118px 210px; font-size: var(--fs-14); }
+  .work-agent { font-size: var(--fs-12); }
+  .work-shared { color: var(--text-dim); }
+  .work-freq { font-size: var(--fs-12); }
+  .work-crit {
+    display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px;
+    font-size: var(--fs-10); font-weight: 600; letter-spacing: 0.03em;
+    color: var(--purple-ink, #4B31E3); background: var(--purple-soft); vertical-align: 1px;
+  }
+  html.theme-dark .work-crit { color: #B4A7FF; }
+  .bucket-chip { font-size: var(--fs-11); }
+  .agent-saved-mute { background: var(--surface-sunk); color: var(--text-dim); }
+  .portrait-col { max-width: 168px; }
+  .vrow-wf { grid-template-columns: minmax(0, 1fr); }
+  .vrow-wf .vrow-key { font-weight: 500; }
+  .bstrip-seg.b-cash, .pf-seg.b-cash { background: var(--text-dim); }
+  .bcell-val { font-family: var(--font); font-size: var(--fs-20); }
+  .pf-val { font-family: var(--font); }
+  .the-rule { margin-top: 12px !important; padding: 11px 13px; border: 1px dashed var(--border-strong);
+              border-radius: var(--radius-s); background: var(--surface-sunk); font-size: var(--fs-13) !important; }
+  .fp-fail b { color: var(--text-muted); font-weight: 600; }
+  .agent-one-line, .spec-row, .guard-val, .agent-friction { font-size: var(--fs-14); }
+  .pf-name { font-size: var(--fs-13); }
+  .pf-sub, .bcell-sub, .figure-sub, .figure-shared, .vrow-basis, .vbreak-note, .pf-note,
+  .assumptions p, .section-note, .half-foot, .provenance { font-size: var(--fs-13); }
+  .chip-role { font-size: var(--fs-11); }
+  .agent-value { font-size: var(--fs-12); }
+
+  /* ── Hindalco port: the money layer ──────────────────────────────── */
+  .figure-label { font-style: italic; margin-top: 6px; }
+  .vrow-basis .dial, .assumptions .dial {
+    display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px;
+    background: var(--purple-soft); color: var(--purple-ink, #4B31E3); font-style: normal;
+    font-size: var(--fs-11); font-weight: 600; white-space: normal;
+  }
+  html.theme-dark .vrow-basis .dial, html.theme-dark .assumptions .dial { color: #B4A7FF; }
+  .calc-list { margin: -2px 0 10px; padding-left: 18px; }
+  .calc-list li { margin: 0 0 6px; font-size: var(--fs-13); line-height: 1.55; color: var(--text-muted); }
+  .calc-list .src { color: var(--text-dim); }
+  .assumptions p.low-case { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong); color: var(--text-dim); }
+  .assumptions p.low-case b { color: var(--text-muted); }
+  .nb-list { margin: 0; padding: 0; list-style: none; }
+  .nb-list li { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: var(--fs-13); line-height: 1.5; color: var(--text-muted); }
+  .disc-list { margin: 0; padding-left: 20px; }
+  .disc-list li { padding: 5px 0; font-size: var(--fs-13); line-height: 1.5; color: var(--text-muted); }
+  .src-list li { font-size: var(--fs-12); color: var(--text-dim); }
+  .vrow { grid-template-columns: 104px 76px minmax(0, 1fr); }
+  .vrow.vrow-wf { grid-template-columns: minmax(0, 1fr); }
+
+  /* ── Six-Decision spine badges & Capex tag ───────────────────────── */
+  .tag-dec {
+    background: var(--accent-soft); color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    font-family: var(--mono); text-transform: none; letter-spacing: 0.02em;
+  }
+  .tag-dec-sec {
+    background: var(--surface-sunk); color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-family: var(--mono); text-transform: none; letter-spacing: 0.02em; font-weight: 500;
+  }
+  .agent-badges-left {
+    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0;
+  }
+  .badge-dec {
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 700;
+    letter-spacing: 0.03em; padding: 2px 7px; border-radius: 5px;
+    background: var(--accent-soft); color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    white-space: nowrap;
+  }
+  .badge-capex {
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 700;
+    letter-spacing: 0.03em; padding: 2px 7px; border-radius: 5px;
+    background: var(--purple-soft); color: #4B31E3;
+    border: 1px solid color-mix(in srgb, #4B31E3 28%, transparent);
+    white-space: nowrap;
+  }
+  html.theme-dark .badge-capex { color: #B4A7FF; border-color: rgba(180, 167, 255, 0.35); }
+  .work-dec {
+    display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 4px;
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 700;
+    background: var(--accent-soft); color: var(--accent); vertical-align: 1px;
+  }
+  .low-inline {
+    display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+    background: var(--surface-sunk); border: 1px solid var(--border);
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 600;
+    color: var(--text-muted); white-space: nowrap;
+  }
+  .capex-inline {
+    display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+    background: var(--purple-soft); color: #4B31E3;
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 700; white-space: nowrap;
+  }
+  html.theme-dark .capex-inline { color: #B4A7FF; }
+  .figure-split {
+    font-family: var(--mono); font-size: var(--fs-11); color: var(--text-muted);
+    margin-top: 3px; line-height: 1.35;
+  }
+
+  /* ── Wave 2.5 multi-lever chips & per-lever breakdown ────────────── */
+  .lever-chips {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    margin-top: 10px;
+  }
+  .badge-lev {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--mono); font-size: var(--fs-10); font-weight: 700;
+    letter-spacing: 0.03em; padding: 2px 7px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-lev::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.85;
+  }
+  .lev-productivity { background: rgba(49, 134, 255, 0.11); color: #1967D2; border: 1px solid rgba(49, 134, 255, 0.28); }
+  .lev-uptime       { background: rgba(0, 175, 87, 0.11);   color: #007F3F; border: 1px solid rgba(0, 175, 87, 0.28); }
+  .lev-integrity    { background: rgba(75, 49, 227, 0.10);  color: #4B31E3; border: 1px solid rgba(75, 49, 227, 0.26); }
+  .lev-recovery     { background: rgba(18, 181, 203, 0.11); color: #007B8A; border: 1px solid rgba(18, 181, 203, 0.30); }
+  html.theme-dark .lev-productivity { background: rgba(107, 166, 255, 0.16); color: #8AB4F8; border-color: rgba(107, 166, 255, 0.34); }
+  html.theme-dark .lev-uptime       { background: rgba(0, 175, 87, 0.18);   color: #5BB974; border-color: rgba(91, 185, 116, 0.36); }
+  html.theme-dark .lev-integrity    { background: rgba(139, 120, 255, 0.18); color: #B4A7FF; border-color: rgba(180, 167, 255, 0.36); }
+  html.theme-dark .lev-recovery     { background: rgba(18, 181, 203, 0.18); color: #4DD0E1; border-color: rgba(77, 208, 225, 0.36); }
+  .agent-lev-break {
+    margin: 7px 0 0;
+    font-family: var(--mono); font-size: var(--fs-11); line-height: 1.45;
+    color: var(--text-muted);
+  }
+  .agent-lev-break b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+
+<body>
+
+<!-- ===================== Masthead ===================== -->
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="mast-brand" href="01_cover.html">
+      <img class="mast-logo" src="../assets/media/wip/image25.png" alt="Google Cloud">
+      <span style="font:500 14px 'Google Sans',sans-serif;color:#80868B;margin:0 2px">×</span>
+      <span style="display:inline-flex;align-items:center;gap:7px;font:700 14px 'Google Sans',sans-serif;letter-spacing:1.6px;color:var(--text)"><i style="width:9px;height:9px;border-radius:2px;background:#DC2626;display:inline-block"></i>HINDALCO</span>
+      <span class="mast-div"></span>
+      <span class="mast-kicker" id="mast-kicker">Role profile</span>
+    </a>
+    <span class="mast-spacer"></span>
+    <nav class="mast-nav" aria-label="Deck navigation">
+      <button class="mast-btn" id="theme-btn" type="button">Dark</button>
+      <a class="mast-btn" id="back-board" href="11_persona_map.html">&larr; Back to persona map</a>
+      <span class="mast-count" id="counter">&mdash;</span>
+      <a class="mast-cta" href="../index.html">All pages &#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== Topline =====================
+     Deliberately outside the persona root: the argument does not change when
+     the role does. -->
+<div class="wrap">
+  <div class="topline">
+    <div class="topline-eyebrow">Agentic Transformation &nbsp;//&nbsp; Hindalco workforce &amp; workflows</div>
+    <h1 class="topline-title">An agentic taskforce that prepares the work,<br>so Hindalco's people can decide faster and better.</h1>
+  </div>
+</div>
+
+<!-- ===================== Roster ===================== -->
+<div class="roster">
+  <div class="roster-in">
+    <div class="domain-row" id="domain-row"></div>
+    <div class="filter-row" id="filter-row"></div>
+    <div class="strip" id="strip"></div>
+  </div>
+</div>
+
+<!-- ===================== Persona ===================== -->
+<main class="wrap" id="root">
+  <p class="empty">Loading&hellip;</p>
+</main>
+
+<!-- Data: portfolio agents, the 15 role studies and the value model (all shared with the persona map), then the dossier adapter. -->
+<script src="../data/hindalco_roles.js"></script>
+<script src="../data/hindalco_research.js"></script>
+<script src="../data/hindalco_value_model.js"></script>
+<script src="../data/hindalco_dossier.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* Port of the agentic deck's persona dossier, re-pointed at Hindalco's 15 roles.
+     Same money anatomy as the O&G page: ₹ per agent, the four levers in ₹, and how
+     the numbers are built. Every ₹ comes from data/hindalco_value_model.js (base case;
+     low case in a note) via the adapter, so it matches the persona map exactly.
+     Modelled estimate, to be validated in discovery. */
+  var REG          = window.PERSONA_REGISTRY || { domains: {}, domainOrder: [], groupOrder: {}, personas: {} };
+  var DOMAIN_ORDER = REG.domainOrder && REG.domainOrder.length ? REG.domainOrder : ["novelis", "india_copper", "india_aluminium"];
+  var DOMAIN_LABEL = REG.domains || {};
+  var LEVERS       = window.VALUE_LEVERS || {};
+
+  var DATA   = window.PERSONA_INDEX || [];
+  var DETAIL = window.PERSONA_DETAIL || {};
+  var BY_ID  = DATA.reduce(function (acc, p) { acc[p.id] = p; return acc; }, {});
+
+  var rootEl   = document.getElementById("root");
+  var stripEl  = document.getElementById("strip");
+  var domainEl = document.getElementById("domain-row");
+  var filterEl = document.getElementById("filter-row");
+  var countEl  = document.getElementById("counter");
+  var backEl   = document.getElementById("back-board");
+  var kickEl   = document.getElementById("mast-kicker");
+  var pendingOpenAgent = null;          // ?a=<n>, applied on first paint only
+
+  function resolveDomain() {
+    var q = new URLSearchParams(window.location.search);
+    var d = (q.get("domain") || "").toLowerCase();
+    if (DOMAIN_ORDER.indexOf(d) >= 0 || d === "all") return d;
+    var stored = "";
+    try { stored = (localStorage.getItem("deck-domain") || "").toLowerCase(); } catch (e) {}
+    if (DOMAIN_ORDER.indexOf(stored) >= 0) return stored;
+    return "all";
+  }
+  var activeDomain = resolveDomain();
+
+  function getDomainPersonas() {
+    if (activeDomain === "all") return DATA;
+    return DATA.filter(function (p) { return (p.domains || []).indexOf(activeDomain) >= 0; });
+  }
+
+  /* The Gemini Enterprise workspace the agents will be published into. None of the
+     twelve Hindalco agents is deployed yet, so the card says "see", never "invoke". */
+  var GEMINI_ENTERPRISE_URL = window.GEMINI_ENTERPRISE_URL ||
+    "https://vertexaisearch.cloud.google.com/home/cid/7dab71a6-8f69-48ba-841f-492144d75c05?hl=en_US&authuser=admin@amandeepsinghs.altostrat.com";
+
+  function wcode(c) { return "W" + String(c || "").replace(/^A/, ""); }
+
+  /* Lever of an agent, as one of the four (cash timing sits outside them). */
+  var LEVER_CLS = { Productivity: "b-human", Uptime: "b-asset", Integrity: "b-risk", Recovery: "b-recov" };
+  function leverKey(l) { return LEVER_CLS[l] ? l : "Cash"; }
+
+  var current = null;
+  var filter  = null;
+  var query   = "";
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // ── Routing: ?role=R02, ?r=R02 (persona map links) or ?p=R02 (dossier convention) ──
+  function resolveId() {
+    var q = new URLSearchParams(window.location.search);
+    var pid = q.get("role") || q.get("r") || q.get("p");
+    if (pid && BY_ID[pid.trim().toUpperCase()]) return pid.trim().toUpperCase();
+    return BY_ID.R02 ? "R02" : (DATA[0] && DATA[0].id);
+  }
+
+  // ── Roster ───────────────────────────────────────────────────────────
+  var GROUPS = window.PERSONA_GROUPS || [];
+
+  function groupOf(p) {
+    if (!p) return "Other";
+    return p.segment || "Other";
+  }
+
+  function matches(p, q) {
+    if (!q) return true;
+    var hay = [p.id, p.title, p.segment, p.person, p.agentFocus, p.bu]
+      .concat(p.aliases || []).concat(p.agentNames || [])
+      .join(" ").toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  function thumbNode(p, cls, monoCls) {
+    var src = p.thumb || p.avatar;
+    if (src) {
+      return '<img class="' + cls + '" src="' + esc(src) + '" alt="" loading="lazy" ' +
+             'onerror="this.outerHTML=\'<span class=&quot;' + monoCls + '&quot;>' +
+             esc(p.initials) + '</span>\'">';
+    }
+    return '<span class="' + monoCls + '">' + esc(p.initials) + "</span>";
+  }
+
+  function renderDomainTabs() {
+    if (!domainEl) return;
+    var keys = DOMAIN_ORDER.concat(["all"]);
+    domainEl.innerHTML = keys.map(function (k) {
+      var label = k === "all" ? "Whole of Hindalco" : (DOMAIN_LABEL[k] || k);
+      var count = k === "all"
+        ? DATA.length
+        : DATA.filter(function (p) { return (p.domains || []).indexOf(k) >= 0; }).length;
+      return '<button class="fchip' + (k === activeDomain ? " active" : "") + '" type="button" data-domain="' + esc(k) + '">' +
+             esc(label) + ' <span class="fn">' + count + "</span></button>";
+    }).join("");
+  }
+
+  function renderFilters() {
+    var domList = getDomainPersonas();
+    var counts = {};
+    domList.forEach(function (p) { var g = groupOf(p); counts[g] = (counts[g] || 0) + 1; });
+
+    var chips = '<button class="fchip' + (filter === null ? " active" : "") +
+                '" type="button" data-group="">All <span class="fn">' + domList.length + "</span></button>";
+    GROUPS.forEach(function (g) {
+      if (!counts[g]) return;
+      chips += '<button class="fchip' + (filter === g ? " active" : "") +
+               '" type="button" data-group="' + esc(g) + '">' + esc(g) +
+               ' <span class="fn">' + counts[g] + "</span></button>";
+    });
+    filterEl.innerHTML = chips +
+      '<input class="fsearch" id="search" type="search" placeholder="Search roles or agents" ' +
+      'aria-label="Search roles or agents" value="' + esc(query) + '">';
+  }
+
+  function renderStrip() {
+    var shown = getDomainPersonas().filter(function (p) {
+      if (query) return matches(p, query);
+      return filter === null || groupOf(p) === filter;
+    });
+    if (!shown.length) {
+      stripEl.innerHTML = '<span class="chip-role" style="padding:8px 2px">No match</span>';
+      return;
+    }
+    stripEl.innerHTML = shown.map(function (p) {
+      return '<button class="chip' + (p.id === current ? " active" : "") +
+             '" type="button" data-id="' + esc(p.id) + '">' +
+               thumbNode(p, "chip-thumb", "chip-mono") +
+               '<span class="chip-text">' +
+                 '<span class="chip-name">' + esc(p.person || p.title) + "</span>" +
+                 '<span class="chip-role">' + esc(p.title) + "</span>" +
+               "</span>" +
+             "</button>";
+    }).join("");
+    var active = stripEl.querySelector(".chip.active");
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  // ── Money ────────────────────────────────────────────────────────────
+  /* Every ₹ here is read from window.HINDALCO_VALUE through the adapter -- the
+     same numbers the persona map shows. Role totals and lever cells use the
+     persona map's own format (₹9.4 Cr, ₹45 Cr) so the two pages read identically;
+     agent figures under a crore read in lakh, as in the agentic deck. */
+  var VM = (window.HINDALCO_VALUE && window.HINDALCO_VALUE.model) || {};
+  var DEC = window.HINDALCO_DECISIONS || (window.HINDALCO_VALUE && window.HINDALCO_VALUE.decisions) || {};
+  var MODEL_LABEL = VM.label || "Modelled estimate, to be validated in discovery";
+  function decName(d) {
+    var obj = DEC[d];
+    return obj ? d + " \u00b7 " + obj.name : d;
+  }
+  function crOf(n) { return Math.round((n / 1e7) * 10) / 10; }
+  function crCell(n) {
+    if (!n) return "\u2014";
+    var c = crOf(n);
+    if (c < 0.1) return "\u20B9" + (n / 1e5).toFixed(1) + " L";
+    return "\u20B9" + c + " Cr";
+  }
+  function inrA(n) {
+    if (!n) return "\u2014";
+    if (n >= 1e7) return crCell(n);
+    return "\u20B9" + (n / 1e5).toFixed(n >= 1e6 ? 0 : 1) + " L";
+  }
+  function hrs(n) {
+    n = Number(n) || 0;
+    var d = n > 0 && n < 1 ? 100 : 10;      // 0.05 h stays 0.05 h, never "0 h"
+    return (Math.round(n * d) / d).toLocaleString("en-IN");
+  }
+  function pct(x) { return Math.round(x * 100) + "%"; }
+  var LEVER_KEY = { Productivity: "human", Uptime: "asset", Integrity: "risk", Recovery: "recov" };
+
+  /* Formula display: Base formula, with Low case shown cleanly alongside. */
+  function formulaHtml(v) {
+    var out = esc(v.baseFormula || v.how || "");
+    if (v.lowInr && v.lowInr !== v.inr) {
+      out += ' <span class="low-inline">Low: ' + esc(inrA(v.lowInr)) + "</span>";
+    }
+    if (v.isCapex) {
+      out += ' <span class="capex-inline">' + (v.pnl > 0 ? "P&amp;L + Capex" : "Capex") + "</span>";
+    }
+    return out;
+  }
+
+  // ── Agent card ───────────────────────────────────────────────────────
+
+  function specRow(key, val) {
+    if (!val) return "";
+    return '<div class="spec-row"><span class="spec-key">' + esc(key) + "</span>" +
+           '<span class="spec-val">' + esc(val) + "</span></div>";
+  }
+
+  var WAVE_NOTE = { "Quick win": "first 100 days", "Strategic": "months 4\u201312", "Fast follower": "after the quick wins" };
+  var LEVER_ORDER = ["Productivity", "Uptime", "Integrity", "Recovery"];
+  var LEVER_SHORT = { Productivity: "Prod", Uptime: "Uptime", Integrity: "Integrity", Recovery: "Recovery" };
+  var LEVER_VCLS  = { Productivity: "v-human", Uptime: "v-asset", Integrity: "v-risk", Recovery: "v-recov" };
+
+  function crFmt(n) {
+    if (!n) return "\u20B90";
+    var c = n / 1e7;
+    if (c >= 10) return "\u20B9" + (Math.round(c * 10) / 10).toFixed(1) + " cr";
+    return "\u20B9" + c.toFixed(2) + " cr";
+  }
+
+  function leverChipHtml(lev) {
+    var cls = "lev-" + String(lev || "").toLowerCase();
+    return '<span class="badge-lev ' + esc(cls) + '">' + esc(lev) + "</span>";
+  }
+
+  function agentCard(a, p) {
+    var v = a.value || {};
+    var first = p.first || (p.person || "").split(" ")[0];
+    var lk = leverKey(a.lever);
+    var actLevs = Array.isArray(a.activeLevers) && a.activeLevers.length ? a.activeLevers : [a.lever || "Productivity"];
+    var levVals = v.levers || { productivity: 0, uptime: 0, integrity: 0, recovery: 0 };
+    var lowVals = v.lowLevers || { productivity: 0, uptime: 0, integrity: 0, recovery: 0 };
+    var levDets = v.leverDetails || a.leverDetails || {};
+
+    var pill;
+    if (v.inr) pill = '<span class="agent-money">' + inrA(v.inr) + "<small>/yr</small></span>";
+    else if (v.defersTo) pill = '<span class="agent-saved agent-saved-mute"><small>Counted in ' + esc(v.defersTo) + "</small></span>";
+    else if (v.cashNote) pill = '<span class="agent-saved agent-saved-mute"><small>Cash memo · outside P&amp;L</small></span>';
+    else pill = '<span class="agent-saved agent-saved-mute"><small>supports</small></span>';
+
+    var hoursLine = (a.hBefore || a.hAfter)
+      ? '<p class="hours-line"><b>' + hrs(a.hBefore) + " h</b> today &rarr; <b>" + hrs(a.hAfter) + " h</b> with the agent" +
+          (a.unit ? " &middot; per " + esc(a.unit) : "") +
+          (a.occPerYear ? " &middot; " + hrs(a.occPerYear) + " a year = <b>" + hrs(a.hoursYear) + " h</b> returned" : "") + "</p>"
+      : "";
+
+    /* Wave 2.5 symmetric 4-lever breakdown: every active lever is shown with its own formula & Low case. */
+    function row(cls, key, val, basis) {
+      return '<div class="vrow ' + cls + '">' +
+               '<span class="vrow-key">' + key + "</span>" +
+               '<span class="vrow-val">' + (val ? inrA(val) : "\u2014") + "</span>" +
+               '<span class="vrow-basis">' + basis + "</span>" +
+             "</div>";
+    }
+    var lowFormulaNotes = [];
+    var rows = LEVER_ORDER.map(function (L) {
+      var k = L.toLowerCase();
+      var val = levVals[k] || 0;
+      var lval = lowVals[k] || 0;
+      var det = levDets[k] || null;
+      if (val > 0) {
+        var basis = "";
+        if (k === "productivity") {
+          basis = (det && det.baseFormula)
+            ? esc(det.baseFormula) + " (capacity freed, not cash)"
+            : hrs(a.hoursYear) + " h/yr desk hours freed (capacity freed, not cash)";
+        } else {
+          var poolTag = (det && det.subPool) ? "<b>[" + esc(det.subPool) + "]</b> " : "";
+          basis = poolTag + esc((det && det.baseFormula) || v.baseFormula || v.how || "");
+          if (lval && Math.abs(lval - val) > 1e4) {
+            basis += ' <span class="low-inline">Low: ' + esc(inrA(lval)) + "</span>";
+          }
+          if (det && det.capexBase_cr > 0) {
+            basis += ' <span class="capex-inline">' + (det.capexBase_cr < det.base_cr ? "P&amp;L + Capex" : "Capex") + "</span>";
+          }
+          if (det && det.lowFormula && det.lowFormula !== det.baseFormula) {
+            lowFormulaNotes.push(L + ": " + det.lowFormula);
+          }
+        }
+        return row(LEVER_VCLS[L], L, val, basis);
+      }
+      return row("v-zero", L, 0, "not active for this agent");
+    }).join("");
+    if (v.cashNote) rows += row("v-zero", "Cash memo", 0, esc(v.cashNote) + " \u2014 Cash, never added to P&amp;L/Capex.");
+
+    var totalBasis = "a year, base case";
+    if (v.lowInr && Math.abs(v.lowInr - v.inr) > 1e4) totalBasis += " \u00b7 Low: " + inrA(v.lowInr);
+    if (v.capex > 0 && v.pnl > 0) totalBasis += " \u00b7 P&amp;L " + inrA(v.pnl) + " + Capex " + inrA(v.capex);
+    else if (v.capex > 0) totalBasis += " \u00b7 Capex";
+
+    var derivation =
+      '<div class="vbreak">' +
+        '<div class="vbreak-h">' + (v.inr ? "Where the " + inrA(v.inr) + " comes from" : "How this agent is counted") + "</div>" +
+        rows +
+        '<div class="vrow vrow-total">' +
+          '<span class="vrow-key">Total</span>' +
+          '<span class="vrow-val">' + (v.inr ? inrA(v.inr) : "\u2014") + "</span>" +
+          '<span class="vrow-basis">' + totalBasis + "</span>" +
+        "</div>" +
+        '<p class="vbreak-note"><b>' + esc(MODEL_LABEL) + ".</b> " +
+          (lowFormulaNotes.length ? "<b>Low formula:</b> " + esc(lowFormulaNotes.join(" · ")) + ". " : "") +
+          (v.source ? "<b>Source:</b> " + esc(v.source) + "." : "The hours are from the role research; the rupees are modelled.") +
+          (v.cashNote ? " <b>Cash, never added to P&amp;L/Capex:</b> " + esc(v.cashNote) + "." : "") +
+        "</p>" +
+      "</div>";
+
+    var prepares = (a.workflows || []).length
+      ? '<div class="vbreak"><div class="vbreak-h">What it prepares for ' + esc(first) + "</div>" +
+          a.workflows.map(function (w) {
+            return '<div class="vrow ' + (LEVER_CLS[lk] ? "v-" + LEVER_CLS[lk].slice(2) : "v-zero") + ' vrow-wf"><span class="vrow-key">' + esc(w) + "</span></div>";
+          }).join("") + "</div>"
+      : "";
+
+    var chipsHtml = '<div class="lever-chips">' + actLevs.map(leverChipHtml).join("") + "</div>";
+    var breakdownHtml = "";
+    if (actLevs.length > 1 && v.inr > 0) {
+      var segs = actLevs.map(function (L) {
+        var val = levVals[L.toLowerCase()] || 0;
+        return val > 0 ? esc(LEVER_SHORT[L] || L) + " <b>" + esc(crFmt(val)) + "</b>" : "";
+      }).filter(Boolean);
+      if (segs.length > 1) {
+        breakdownHtml = '<p class="agent-lev-break">' + segs.join(" &middot; ") + "</p>";
+      }
+    }
+
+    var footParts = [];
+    if (v.lowInr && Math.abs(v.lowInr - v.inr) > 1e4) footParts.push("Low " + esc(inrA(v.lowInr)));
+    if (a.portfolioNote) footParts.push(esc(a.portfolioNote.toLowerCase()));
+    if (!footParts.length) footParts.push(esc(actLevs.join(" + ")));
+    var foot = footParts.join(" \u00b7 ");
+
+    var decBadge = a.decision
+      ? '<span class="badge-dec" title="' + esc(decName(a.decision)) + '">' + esc(a.decision) + "</span>"
+      : "";
+    var capexBadge = a.isCapex
+      ? '<span class="badge-capex" title="' + (v.pnl > 0 ? "Mixed P&L + Capex" : "Capex pool") + '">Capex</span>'
+      : "";
+
+    return (
+      '<article class="agent" data-agent="' + a.n + '">' +
+        '<button class="agent-head" type="button" aria-expanded="false">' +
+          "<span>" +
+            '<span class="agent-badges">' +
+              '<span class="agent-badges-left">' +
+                '<span class="badge-id">' + esc(a.agentId) + "</span>" +
+                decBadge + capexBadge +
+              "</span>" +
+              pill +
+            "</span>" +
+            '<h3 class="agent-title">' + esc(a.name) + "</h3>" +
+            '<p class="agent-one-line">' + esc(a.oneLine) + "</p>" +
+            chipsHtml +
+            breakdownHtml +
+          "</span>" +
+          '<span class="agent-foot-row">' +
+            '<span class="agent-value">' + foot + "</span>" +
+            '<span class="agent-open"></span>' +
+          "</span>" +
+        "</button>" +
+        '<div class="agent-detail">' +
+          '<div class="detail-main">' +
+            '<div class="spec">' +
+              specRow("Reads", a.reads) +
+              specRow("Does", a.does) +
+              specRow("Returns", a.returns) +
+            "</div>" +
+            hoursLine +
+            derivation +
+            prepares +
+          "</div>" +
+          '<div class="detail-side">' +
+            (a.stopsAt ? '<div class="guard"><span class="guard-key">Stops at</span><span class="guard-val">' + esc(a.stopsAt) + "</span></div>" : "") +
+            (a.portfolio
+              ? '<div class="guard"><span class="guard-key">Portfolio</span><span class="guard-val">' + esc(a.portfolioNote) +
+                  ", one of the twelve agents on the priorities page" +
+                  (a.portfolio.wave ? " (" + esc(a.portfolio.wave) + (WAVE_NOTE[a.portfolio.wave] ? ", " + WAVE_NOTE[a.portfolio.wave] : "") + ")" : "") +
+                  ". Built once, configured for " + esc(first) + ".</span></div>"
+              : '<div class="guard"><span class="guard-key">Portfolio</span><span class="guard-val">Specific to this role; not one of the twelve portfolio agents.</span></div>') +
+            '<div class="agent-foot">' +
+              '<a class="ge-launch" href="' + esc(GEMINI_ENTERPRISE_URL) + '" target="_blank" rel="noopener noreferrer" ' +
+                 'title="Opens the Gemini Enterprise workspace the agents will be published into">' +
+                '<img class="ge-mark" src="../assets/media/gemini_enterprise_logo.svg" alt="Gemini Enterprise">' +
+                '<span class="ge-cta">See this agent</span>' +
+                '<span class="ge-arrow" aria-hidden="true">&#8599;</span>' +
+              "</a>" +
+              '<span class="ge-note">Opens the workspace today; becomes a direct link to this agent once it is built for Hindalco.</span>' +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  // ── Narrative blocks ─────────────────────────────────────────────────
+
+  var BUCKETS = {
+    B1: { label: "Agent prepares" },
+    B2: { label: "System runs it" },
+    B3: { label: "Stays human" }
+  };
+
+  function sceneBlock(p) {
+    var d = p.day;
+    if (!d) return "";
+    return '<section class="block">' +
+             '<h2 class="block-h">A day in the life</h2>' +
+             '<p class="scene-title">' + esc(d.title) + "</p>" +
+             '<div class="split">' +
+               '<div class="half h-today">' +
+                 '<div class="half-label">Today</div>' +
+                 (d.today || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+               "</div>" +
+               '<div class="half h-agent">' +
+                 '<div class="half-label">With the squad</div>' +
+                 (d.agent || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+                 '<div class="half-foot"><b>Decides:</b> ' + esc(p.decider) +
+                   " &middot; nothing is posted to the ERP before approval</div>" +
+               "</div>" +
+             "</div>" +
+           "</section>";
+  }
+
+  function frictionBlock(p) {
+    var pts = (p.actions || []).filter(function (a) { return a.today && a.bucket === "B1"; });
+    if (!pts.length) return "";
+    return '<section class="block">' +
+             '<details class="fold">' +
+               "<summary>Where the day actually goes &mdash; " + pts.length +
+                 " friction points the squad takes on</summary>" +
+               '<div class="friction">' +
+                 pts.map(function (a) {
+                   return '<div class="fpoint">' +
+                            '<div class="fp-act">' + esc(a.action) + "</div>" +
+                            '<div class="fp-today">' + esc(a.today) + "</div>" +
+                            (a.failureMode ? '<div class="fp-fail"><b>What goes wrong:</b> ' + esc(a.failureMode) + "</div>" : "") +
+                            '<div class="fp-meta">' + esc(wcode(a.code)) +
+                              (a.freq ? " &middot; " + esc(a.freq) : "") +
+                              (a.timeEach ? " &middot; " + esc(a.timeEach) + " each" : "") +
+                              (a.agentName ? " &middot; Agent: " + esc(a.agentName) : "") +
+                            "</div>" +
+                          "</div>";
+                 }).join("") +
+               "</div>" +
+             "</details>" +
+           "</section>";
+  }
+
+  function mandateBlock(p) {
+    var why = p.role && p.role.whyItMatters;
+    if (!why) return "";
+    return '<div class="id-mandate"><p>' + esc(why) + "</p></div>";
+  }
+
+  /* The four levers in ₹, exactly the persona map's figures for this role. */
+  function bucketStrip(p) {
+    var vm = p.valueModel;
+    if (!vm) return "";
+    var agents = p.agents || [];
+    function names(L) {
+      var k = L.toLowerCase();
+      return agents.filter(function (a) { return a.value && a.value.levers && a.value.levers[k] > 0; })
+        .map(function (a) { return esc(a.name).toLowerCase(); }).join(" \u00b7 ");
+    }
+    var SUB = {
+      Productivity: "no hours priced in this role",
+      Uptime: "no plant waits on this role\u2019s work",
+      Integrity: "no loss event this role governs",
+      Recovery: "no metal or margin turns on this role"
+    };
+    var parts = ["Productivity", "Uptime", "Integrity", "Recovery"].map(function (k) {
+      var val = vm[LEVER_KEY[k]] || 0;
+      return { cls: LEVER_CLS[k], key: k, v: val,
+               sub: val ? (k === "Productivity"
+                            ? hrs(vm.hours) + " h a year across " + vm.seats + " people"
+                            : names(k)) : SUB[k] };
+    });
+    var tot = vm.total || 1;
+    var bar = parts.map(function (x) {
+      return x.v > 0 ? '<span class="bstrip-seg ' + x.cls + '" style="width:' + (x.v / tot * 100).toFixed(2) + '%"></span>' : "";
+    }).join("");
+    var cells = parts.map(function (x) {
+      return '<div class="bcell' + (x.v ? "" : " bcell-zero") + '">' +
+               '<span class="bcell-dot ' + x.cls + '"></span>' +
+               '<span class="bcell-key">' + x.key + "</span>" +
+               '<span class="bcell-val">' + crCell(x.v) + "</span>" +
+               '<span class="bcell-sub">' + x.sub + "</span>" +
+             "</div>";
+    }).join("");
+    var cash = [];
+    if (vm.cashNote) cash.push(esc(vm.cashNote));
+    else agents.forEach(function (a) { if (a.value && a.value.cashNote) cash.push(esc(a.value.cashNote)); });
+    var splitNote = vm.capex > 0
+      ? " (" + (vm.pnl > 0 ? crCell(vm.pnl) + " P&amp;L + " : "") + crCell(vm.capex) + " Capex)"
+      : "";
+    return '<div class="bstrip">' +
+             '<div class="bstrip-h">' +
+               "<span>How this squad creates value</span>" +
+               '<span class="bstrip-total">' + crCell(vm.total) + " a year" + splitNote + "</span>" +
+             "</div>" +
+             '<div class="bstrip-bar">' + bar + "</div>" +
+             '<div class="bstrip-cells">' + cells + "</div>" +
+             '<p class="pf-note" style="margin-top:14px"><b>' + esc(MODEL_LABEL) + ".</b> Base case " + crCell(vm.total) +
+               " \u00b7 Low case " + crCell(vm.low) + ". " +
+               "Never a saving: each lever counts a distinct P&amp;L or capacity line, Productivity is capacity freed (not cash), and every spend pool and plant-outage pool is booked once." +
+               (cash.length ? " <b>Cash, never added to P&amp;L/Capex:</b> " + cash.join("; ") + "." : "") + "</p>" +
+           "</div>";
+  }
+
+  /* Build order by ₹ -- the same per-agent figures as the cards above. */
+  function portfolioBlock(p) {
+    var vm = p.valueModel;
+    var agents = (p.agents || []).slice();
+    if (!vm || agents.length < 2) return "";
+    agents.sort(function (x, y) { return (y.value.inr - x.value.inr) || (y.hoursYear - x.hoursYear); });
+    var top = agents[0].value.inr || 1;
+    var rows = agents.map(function (a, i) {
+      var v = a.value, actLevs = Array.isArray(a.activeLevers) && a.activeLevers.length ? a.activeLevers : [a.lever || "Productivity"];
+      var levVals = v.levers || {};
+      var val = v.inr ? inrA(v.inr) : (v.defersTo ? "in " + esc(v.defersTo) : (v.cashNote ? "cash" : "\u2014"));
+      var segs = v.inr > 0
+        ? LEVER_ORDER.map(function (L) {
+            var lv = levVals[L.toLowerCase()] || 0;
+            return lv > 0 ? '<span class="pf-seg ' + LEVER_CLS[L] + '" style="width:' + (lv / v.inr * 100).toFixed(2) + '%"></span>' : "";
+          }).join("")
+        : '<span class="pf-seg b-cash" style="width:100%"></span>';
+      var sub = "<b>" + hrs(a.hBefore) + " h</b> today &rarr; <b>" + hrs(a.hAfter) + " h</b>" +
+                (a.unit ? " &middot; per " + esc(a.unit) : "") + " &middot; " + esc(a.decision || "") + " &middot; " + esc(actLevs.join(" + ")) +
+                (a.isCapex ? " &middot; Capex" : "") +
+                (v.inr ? " &middot; " + pct(v.inr / (vm.total || 1)) + " of the squad" : "") +
+                (v.lowInr && Math.abs(v.lowInr - v.inr) > 1e4 ? " &middot; Low " + inrA(v.lowInr) : "") +
+                (v.defersTo ? " &middot; Counted in " + esc(v.defersTo) : "") +
+                (v.cashNote ? " &middot; Cash, never added to P&amp;L/Capex" : "");
+      return '<div class="pf-row">' +
+               '<span class="pf-rank">' + (i + 1) + "</span>" +
+               '<span class="pf-name">' + esc(a.name) + "</span>" +
+               '<span class="pf-val">' + val + "</span>" +
+               '<span class="pf-bar"><span class="pf-fill" style="width:' + (v.inr ? Math.max(2, v.inr / top * 100) : 0).toFixed(2) + '%">' +
+                 segs +
+               "</span></span>" +
+               '<span class="pf-sub">' + sub + "</span>" +
+             "</div>";
+    }).join("");
+    return '<div class="portfolio">' +
+             '<div class="pf-h">' +
+               "<span>Which agent to build first</span>" +
+               '<span class="pf-total">' + agents.length + " agents \u00b7 " + crCell(vm.total) + " a year</span>" +
+             "</div>" +
+             rows +
+             '<p class="pf-note"><b>Read this as an order, not a quotation.</b> Each agent is evaluated symmetrically across all four levers ' +
+               "(Productivity capacity freed, Uptime critical-path hours, Integrity leakage avoided, Recovery margin captured) with zero spend-pool or plant-outage overlap.</p>" +
+           "</div>";
+  }
+
+  function assumptionsBlock(p) {
+    var vm = p.valueModel;
+    if (!vm) return "";
+    var agents = p.agents || [];
+    var rate = vm.rate || VM.rate || 2222;
+    var out = '<div class="assumptions">' +
+      "<h4>How the four numbers are built</h4>" +
+      "<p><b>" + esc(MODEL_LABEL) + ".</b> Base case shown alongside Low case. Every agent is evaluated symmetrically across all four orthogonal levers " +
+        "(Productivity capacity freed, Uptime plant hours, Integrity leakage avoided, Recovery margin captured) with zero spend-pool or plant-outage overlap; " +
+        "all multipliers are stated so they can be replaced with Hindalco\u2019s own in discovery.</p>";
+
+    out += "<p><b>Productivity (capacity freed, not cash).</b> <b>" + vm.seats.toLocaleString("en-IN") + "</b> seats &times; <b>" +
+      hrs(vm.savedPerSeat) + " h</b> saved/seat/yr (mapped workflows across all " + agents.length + " agents: " + hrs(vm.touchedBefore) + " h &rarr; " +
+      hrs(vm.touchedAfter) + " h = " + hrs(vm.hours) + " h/yr total) &times; <b>\u20B9" +
+      rate.toLocaleString("en-IN") + "</b>/h &times; seniority <b>" + vm.seniority + "</b> = <b>" + crCell(vm.human) +
+      "</b>/yr (identical in Low and Base; non-cash capacity freed, orthogonal to P&amp;L spend/outage levers)." +
+      (vm.seatsBasis ? " Seats: " + esc(vm.seatsBasis) + "." : "") + "</p>";
+
+    var LEX = {
+      Uptime: { nil: "Nothing on a smelter\u2019s or mill\u2019s critical path waits on this role\u2019s agents, so no plant hour is counted.",
+                tail: "Critical-path hours only (Plant Uptime Pools U1a\u2013U4b; each plant-outage cause booked once)." },
+      Integrity: { nil: "No loss event turns on this role\u2019s decisions in a way we are willing to price.",
+                   tail: "Leakage avoided before it is paid; improvement rates and agent shares to be validated in discovery." },
+      Recovery: { nil: "This role does not change how much metal or margin is captured per tonne bought.",
+                  tail: "The only lever that counts upward." }
+    };
+    ["Uptime", "Integrity", "Recovery"].forEach(function (L) {
+      var k = L.toLowerCase();
+      var list = agents.filter(function (a) { return a.value && a.value.levers && a.value.levers[k] > 0; });
+      var sum = vm[LEVER_KEY[L]] || 0;
+      if (!list.length) { out += "<p><b>" + L + ": nil.</b> " + LEX[L].nil + "</p>"; return; }
+      var items = list.map(function (a) {
+        var v = a.value || {};
+        var det = (v.leverDetails && v.leverDetails[k]) || {};
+        var valInr = (v.levers && v.levers[k]) || 0;
+        var lowInr = (v.lowLevers && v.lowLevers[k]) || 0;
+        var subP = det.subPool || a.subPool || "";
+        var tag = a.decision ? "[" + esc(a.decision) + (subP ? " / " + esc(subP) : "") + "] " : "";
+        var capTag = det.capexBase_cr > 0
+          ? ' <span class="capex-inline">' + (det.capexBase_cr < det.base_cr ? "P&amp;L + Capex" : "Capex") + "</span>"
+          : "";
+        var lowPart = lowInr && Math.abs(lowInr - valInr) > 1e4
+          ? " (Low: <b>" + inrA(lowInr) + "</b>" + (det.lowFormula ? " \u2014 " + esc(det.lowFormula) : "") + ")"
+          : "";
+        return tag + "<b>" + esc(a.name) + "</b>" + capTag + " \u2014 Base: " + esc(det.baseFormula || v.baseFormula || v.how || "") +
+          " &rarr; <b>" + inrA(valInr) + "</b>" + lowPart + "." +
+          (det.source ? ' <span class="src">Source: ' + esc(det.source) + ".</span>" : "");
+      });
+      out += "<p><b>" + L + (sum ? " " + crCell(sum) : ": nil") + ".</b> " + (sum ? LEX[L].tail : LEX[L].nil) + "</p>" +
+             '<ul class="calc-list">' + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
+    });
+
+    var cash = [];
+    if (vm.cashNote) cash.push(esc(vm.cashNote));
+    else agents.forEach(function (a) { if (a.value && a.value.cashNote) cash.push(esc(a.value.cashNote)); });
+    if (cash.length) out += "<p><b>Cash, never added to P&amp;L/Capex.</b> " + cash.join("; ") + ".</p>";
+
+    var splitTail = vm.capex > 0
+      ? " (" + (vm.pnl > 0 ? crCell(vm.pnl) + " P&amp;L + " : "") + crCell(vm.capex) + " Capex)"
+      : " (100% P&amp;L)";
+    out += '<p class="low-case">Low case (floor improvement rates &amp; conservative attribution): <b>' + crCell(vm.low) +
+      "</b> a year, against <b>" + crCell(vm.total) + "</b> a year in the base case" + splitTail + ".</p>";
+    return out + "</div>";
+  }
+
+  function workBlock(p) {
+    var actions = p.actions || [];
+    if (!actions.length) return "";
+    var counts = { B1: 0, B2: 0, B3: 0 };
+    actions.forEach(function (a) { if (counts[a.bucket] != null) counts[a.bucket]++; });
+    var rows = actions.map(function (a) {
+      return '<li class="work-row">' +
+               '<span class="work-code">' + esc(wcode(a.code)) + "</span>" +
+               '<span class="work-act">' +
+                 (a.decision ? '<span class="work-dec" title="' + esc(decName(a.decision)) + '">' + esc(a.decision) + "</span>" : "") +
+                 esc(a.action) + (a.crit && a.bucket === "B1" ? ' <span class="work-crit" title="A mistake here costs money or compliance">costly if wrong</span>' : "") + "</span>" +
+               '<span class="work-freq">' + esc(a.freq || "") + "</span>" +
+               '<span class="bucket-chip seg-' + esc(a.bucket) + '">' + esc((BUCKETS[a.bucket] || {}).label || "\u2014") + "</span>" +
+               '<span class="work-agent">' + esc(a.agentName || "") + "</span>" +
+             "</li>";
+    }).join("");
+    return '<section class="block">' +
+             '<div class="section-head">' +
+               "<h2>The work this role owns</h2>" +
+               '<span class="section-note">' + actions.length + " workflows. <b>" + counts.B1 + "</b> an agent prepares, " +
+                 "<b>" + counts.B2 + "</b> already run in Hindalco\u2019s systems, <b>" + counts.B3 + "</b> stay with people.</span>" +
+             "</div>" +
+             '<details class="fold"><summary>All ' + actions.length + " workflows</summary>" +
+               '<ol class="work-list">' + rows + "</ol>" +
+             "</details>" +
+           "</section>";
+  }
+
+  function limitsBlock(p) {
+    var notOwned = (p.role && p.role.notOwned) || [];
+    var nb = p.notBuilding || [];
+    if (!notOwned.length && !nb.length) return "";
+    var owned = notOwned.length
+      ? '<div><h3 class="narr-h3">Not the squad\u2019s call</h3><ul class="no-list">' +
+          notOwned.map(function (n) { return "<li><span>" + esc(n.task) + "</span><b>" + esc(n.owner) + "</b></li>"; }).join("") +
+        "</ul></div>"
+      : "";
+    var notB = '<div class="the-line"><h3 class="narr-h3">What we are deliberately not building</h3>' +
+      (nb.length ? '<ul class="nb-list">' + nb.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+      '<p class="the-rule"><b>The rule for every agent:</b> it prepares, checks and calculates; ' + esc(p.decider) +
+      " decides, within Hindalco\u2019s limits of authority. Nothing is posted to the ERP before approval, and every step is logged.</p></div>";
+    return '<section class="block">' +
+             '<div class="section-head"><h2>Where the squad stops</h2>' +
+               '<span class="section-note">Every agent hands back. These are the calls it never makes.</span>' +
+             "</div>" +
+             '<div class="limits">' + owned + notB + "</div>" +
+           "</section>";
+  }
+
+  /* What discovery has to answer, and where every figure on the page comes from. */
+  function discoveryBlock(p) {
+    var q = p.openQs || [], s = p.sources || [];
+    if (!q.length && !s.length) return "";
+    return '<section class="block">' +
+             '<div class="section-head"><h2>To validate in discovery</h2>' +
+               '<span class="section-note">The questions that move these numbers most, and the sources behind them.</span>' +
+             "</div>" +
+             '<div class="limits">' +
+               (q.length ? '<div><h3 class="narr-h3">Open questions \u00b7 ' + q.length + '</h3><ol class="disc-list">' +
+                 q.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol></div>" : "") +
+               (s.length ? '<div><h3 class="narr-h3">Sources \u00b7 ' + s.length + '</h3><ul class="disc-list src-list">' +
+                 s.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" : "") +
+             "</div>" +
+           "</section>";
+  }
+
+  // ── Persona ──────────────────────────────────────────────────────────
+
+  function renderPersona(id) {
+    if (!BY_ID[id]) {
+      rootEl.innerHTML = '<p class="empty">No profile for that role yet.</p>';
+      return;
+    }
+    current = id;
+    var domList = getDomainPersonas();
+    var idx = domList.findIndex(function (p) { return p.id === id; });
+    countEl.textContent = (idx >= 0 ? String(idx + 1).padStart(2, "0") : "\u2014") + " / " + domList.length;
+
+    backEl.href = "11_persona_map.html?p=" + encodeURIComponent(id);
+    backEl.title = "Show " + BY_ID[id].title + " on the persona map";
+    if (kickEl) kickEl.innerHTML = "Role profile &nbsp;//&nbsp; " + esc(BY_ID[id].person);
+
+    if (filter !== null && groupOf(BY_ID[id]) !== filter) filter = groupOf(BY_ID[id]);
+    renderDomainTabs();
+    renderFilters();
+    renderStrip();
+
+    document.title = BY_ID[id].person + " \u00b7 " + BY_ID[id].title + " | Hindalco \u00d7 Google Cloud";
+    var p = DETAIL[id];
+    if (!p) { rootEl.innerHTML = '<p class="empty">Could not load ' + esc(id) + ".</p>"; return; }
+    paintPersona(p);
+  }
+
+  function paintPersona(p) {
+    var agents  = p.agents || [];
+    var actions = p.actions || [];
+    var nA = actions.filter(function (a) { return a.bucket === "B1"; }).length;
+
+    var vs = p.valueSplit || {};
+    var vsKeys = Object.keys(vs);
+    var sharedLine = "";
+    if (vsKeys.length > 1) {
+      vsKeys.sort(function (a, b) { return DOMAIN_ORDER.indexOf(a) - DOMAIN_ORDER.indexOf(b); });
+      sharedLine = '<div class="figure-shared">Works across ' +
+        vsKeys.map(function (k) { return esc(DOMAIN_LABEL[k] || k); }).join(" \u00b7 ") + "</div>";
+    } else if (vsKeys.length === 1) {
+      sharedLine = '<div class="figure-shared">' + esc(DOMAIN_LABEL[vsKeys[0]] || vsKeys[0]) + "</div>";
+    }
+
+    /* The face of the profile is the money, as on the O&G dossier. */
+    var vm = p.valueModel || null;
+    var splitLine = (vm && vm.capex > 0)
+      ? '<div class="figure-split">' + (vm.pnl > 0 ? "P&amp;L " + crCell(vm.pnl) + " + " : "") + "Capex " + crCell(vm.capex) + "</div>"
+      : "";
+    var figure = '<div class="figure">' +
+        '<div class="figure-key">Annual value</div>' +
+        '<div class="figure-val">' + (vm ? crCell(vm.total) : "\u2014") + "</div>" +
+        '<div class="figure-sub">base case' + (vm ? " \u00b7 Low " + crCell(vm.low) : "") + '<br>' + nA + " of " + actions.length + " workflows agent-prepared</div>" +
+        splitLine +
+        '<div class="figure-shared figure-label">' + esc(MODEL_LABEL) + "</div>" +
+        sharedLine +
+      "</div>";
+
+    var pDec = p.primaryDecision || "D6";
+    var secDecs = (p.secondaryDecisions || []).filter(function (d) { return d && d !== pDec; });
+
+    rootEl.innerHTML =
+      '<section class="idcard">' +
+        '<div class="portrait-col">' +
+          (p.avatar
+            ? '<img class="portrait" src="' + esc(p.avatar) + '" alt="" ' +
+              'onerror="this.outerHTML=\'<span class=&quot;portrait-mono&quot;>' + esc(p.initials) + '</span>\'">'
+            : '<span class="portrait-mono">' + esc(p.initials) + "</span>") +
+          figure +
+        "</div>" +
+        '<div class="idhead">' +
+          '<div class="idmeta">' +
+            '<span class="tag tag-id">' + esc(p.id) + "</span>" +
+            '<span class="tag tag-dec" title="Primary procurement decision">' + esc(decName(pDec)) + "</span>" +
+            (secDecs.length ? '<span class="tag tag-dec-sec" title="Secondary procurement decisions">Also: ' + esc(secDecs.join(", ")) + "</span>" : "") +
+            '<span class="tag tag-core">Lever \u00b7 ' + esc(p.lever) + "</span>" +
+            '<span class="tag tag-live">' + agents.length + " agents in the squad</span>" +
+            '<span class="tag tag-segment">' + esc(p.segmentLong) + "</span>" +
+          "</div>" +
+          "<h1>" + esc(p.person) + "</h1>" +
+          '<p class="id-role">' + esc(p.title) + "</p>" +
+          '<p class="id-line">' + esc(p.role && p.role.oneLine) + "</p>" +
+          mandateBlock(p) +
+        "</div>" +
+      "</section>" +
+
+      (function () {
+        var live = window.liveAgentsFor ? window.liveAgentsFor(p.id) : [];
+        if (!live.length) return "";
+        var LBL = { agent: '<span class="live-dot"></span>Live in Gemini Enterprise \u2197', app: "Open live app \u2197", repo: "Code repository \u2197" };
+        return '<section class="block live" id="live-agents">' +
+          '<div class="section-head"><span class="live-badge">Live agent' + (live.length > 1 ? "s" : "") + "</span>" +
+            "<h2>Built and running for this role</h2></div>" +
+          '<div class="live-list">' +
+            live.map(function (a) {
+              return '<div class="live-item"><h3>' + esc(a.name) + "</h3><p>" + esc(a.oneLine) + "</p>" +
+                '<div class="live-links">' +
+                  ["agent", "app", "repo"].filter(function (k) { return a.links && a.links[k]; }).map(function (k) {
+                    return '<a href="' + esc(a.links[k]) + '" target="_blank" rel="noopener noreferrer">' + LBL[k] + "</a>";
+                  }).join("") +
+                "</div></div>";
+            }).join("") +
+          "</div>" +
+        "</section>";
+      })() +
+
+      workBlock(p) +
+
+      '<section class="block">' +
+        '<div class="section-head">' +
+          "<h2>The squad</h2>" +
+          '<span class="section-note">' + (vm ? "<b>" + crCell(vm.total) + "</b> a year, base case. " : "") +
+            "Open a card for the hours and the formula behind each figure, and where the agent stops.</span>" +
+        "</div>" +
+        '<div class="squad">' + agents.map(function (a) { return agentCard(a, p); }).join("") + "</div>" +
+        bucketStrip(p) +
+        portfolioBlock(p) +
+        assumptionsBlock(p) +
+      "</section>" +
+
+      sceneBlock(p) +
+      frictionBlock(p) +
+      limitsBlock(p) +
+      discoveryBlock(p) +
+
+      '<p class="provenance"><b>' + esc(p.person) + "</b> \u00b7 " + esc(p.title) + " \u00b7 " +
+        agents.length + " agents \u00b7 " + actions.length + " workflows \u00b7 " + esc(p.provenance) + "</p>";
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+    /* ?expand=1 opens the folded lists (handy when presenting or printing). */
+    if (/[?&]expand=1/.test(location.search)) {
+      rootEl.querySelectorAll("details.fold").forEach(function (d) { d.open = true; });
+    }
+
+    if (pendingOpenAgent) {
+      var card = rootEl.querySelector('.agent[data-agent="' + pendingOpenAgent + '"]');
+      pendingOpenAgent = null;
+      if (card) {
+        card.classList.add("is-open");
+        card.querySelector(".agent-head").setAttribute("aria-expanded", "true");
+      }
+    }
+  }
+
+  // ── Events ───────────────────────────────────────────────────────────
+
+  function pushId(id) {
+    var sp = new URLSearchParams(window.location.search);
+    sp.delete("p"); sp.set("r", id);
+    if (activeDomain && activeDomain !== "all") sp.set("domain", activeDomain); else sp.delete("domain");
+    history.pushState({ id: id, domain: activeDomain }, "", "?" + sp.toString());
+  }
+
+  stripEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".chip");
+    if (!btn) return;
+    var id = btn.getAttribute("data-id");
+    pushId(id);
+    renderPersona(id);
+  });
+
+  domainEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".fchip");
+    if (!btn) return;
+    var dom = btn.getAttribute("data-domain");
+    if (!dom || dom === activeDomain) return;
+    activeDomain = dom;
+    try {
+      if (activeDomain === "all") localStorage.removeItem("deck-domain");
+      else localStorage.setItem("deck-domain", activeDomain);
+    } catch (err) {}
+    var domList = getDomainPersonas();
+    if (!domList.some(function (p) { return p.id === current; }) && domList.length) current = domList[0].id;
+    filter = null; query = "";
+    pushId(current);
+    renderDomainTabs();
+    renderPersona(current);
+  });
+
+  filterEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".fchip");
+    if (!btn) return;
+    filter = btn.getAttribute("data-group") || null;
+    query = "";
+    renderFilters();
+    renderStrip();
+  });
+
+  filterEl.addEventListener("input", function (e) {
+    if (e.target.id !== "search") return;
+    query = (e.target.value || "").trim().toLowerCase();
+    renderStrip();
+  });
+
+  rootEl.addEventListener("click", function (e) {
+    if (e.target.closest(".ge-launch")) return;
+    var head = e.target.closest(".agent-head");
+    if (!head) return;
+    var card = head.closest(".agent");
+    var open = card.classList.toggle("is-open");
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  window.addEventListener("popstate", function () {
+    var nextDomain = resolveDomain();
+    if (nextDomain !== activeDomain) { activeDomain = nextDomain; renderDomainTabs(); }
+    renderPersona(resolveId());
+  });
+
+  document.getElementById("theme-btn").addEventListener("click", function () {
+    var dark = document.documentElement.classList.toggle("theme-dark");
+    document.documentElement.classList.toggle("theme-light", !dark);
+    this.textContent = dark ? "Light" : "Dark";
+    try { localStorage.setItem("deck-theme", dark ? "dark" : "light"); } catch (err) {}
+  });
+
+  /* Theme: ?theme=dark|light wins over the stored preference (deck-wide key). */
+  (function () {
+    var forced = new URLSearchParams(location.search).get("theme");
+    var stored = null;
+    try { stored = localStorage.getItem("deck-theme"); } catch (err) {}
+    var dark = forced ? forced === "dark" : stored === "dark";
+    document.documentElement.classList.toggle("theme-dark", dark);
+    document.documentElement.classList.toggle("theme-light", !dark);
+    document.getElementById("theme-btn").textContent = dark ? "Light" : "Dark";
+  })();
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "t" || e.key === "T") document.getElementById("theme-btn").click();
+    else if (e.key === "Escape") location.href = backEl.href;
+  });
+
+  // ── Boot ─────────────────────────────────────────────────────────────
+
+  if (!DATA.length) {
+    rootEl.innerHTML = '<p class="empty">Role data unavailable.</p>';
+  } else {
+    var want = new URLSearchParams(location.search).get("a");
+    if (want) pendingOpenAgent = String(Number(want));
+    var first = resolveId();
+    var hasFirst = getDomainPersonas().some(function (p) { return p.id === first; });
+    if (!hasFirst) {
+      var qd = new URLSearchParams(location.search).get("domain");
+      if (!qd) activeDomain = "all";
+      else { var dl = getDomainPersonas(); if (dl.length) first = dl[0].id; }
+    }
+    filter = groupOf(BY_ID[first]);      // land among peers
+    renderDomainTabs();
+    renderPersona(first);
+  }
+})();
+</script>
+
+</body>
+</html>

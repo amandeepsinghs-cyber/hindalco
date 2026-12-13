@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Google Cloud: the full AI stack, first party | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .ld-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, .84fr); gap: 18px; align-items: stretch; }
+  /* left: the official six-layer animation on a flat dark panel (same in both themes) */
+  .ld-stack { position: relative; background: var(--g-grey-1200, #121317); border-radius: 22px; padding: 18px 22px 14px; color: #E3E3E3; overflow: hidden; }
+  .ld-stack .k, .ld-mq .k, .ld-hz .k { font: 600 12px var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .ld-stack .k { color: #9AA0A6; }
+  .ld-stack .k i { width: 22px; height: 3px; border-radius: 2px; background: var(--gemini-spark, linear-gradient(90deg,#3186FF,#4B31E3)); }
+  .ld-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+  .ld-vid { position: relative; width: 240px; height: 442px; }
+  .ld-vid video { width: 100%; height: 100%; display: block; mix-blend-mode: screen; }
+  .ld-labels { position: relative; height: 442px; }
+  .ld-l { position: absolute; left: 0; right: 0; transform: translateY(-50%); display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 6px; opacity: 0; transition: opacity .5s; }
+  .ld-l.in { opacity: 1; }
+  .ld-l::before { content: ""; height: 1px; background: linear-gradient(90deg, rgba(138,180,248,0), rgba(138,180,248,.55)); }
+  .ld-l .t { border-left: 2px solid rgba(255,255,255,.14); padding: 2px 0 2px 10px; transition: border-color .25s; }
+  .ld-l b { display: block; font: 600 14.5px var(--font-display); color: #FFF; }
+  .ld-l small { display: block; font-size: 12.5px; line-height: 1.35; color: #BDC1C6; }
+  .ld-l a { font: 500 12px var(--font-mono); color: #8AB4F8; text-decoration: none; margin-right: 8px; }
+  .ld-l a:hover { text-decoration: underline; }
+  .ld-l:hover .t { border-color: #8AB4F8; }
+  /* middle: Gartner */
+  .ld-mq { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 22px; box-shadow: var(--shadow-sm); padding: 18px 20px 14px; display: flex; flex-direction: column; }
+  .ld-mq .k { color: var(--text-dim); }
+  .ld-mq .k img { height: 17px; width: auto; margin-left: auto; }
+  html.theme-dark .ld-mq .k img { background: #fff; border-radius: 5px; padding: 3px 6px; height: 22px; }
+  .ld-mq figure { margin: 8px 0 0; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .ld-mq figure img { max-height: 392px; max-width: 100%; width: auto; display: block; border-radius: 6px; }
+  .ld-cite { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--text-muted); }
+  /* right: what it means for Hindalco */
+  .ld-hz { display: flex; flex-direction: column; padding: 18px 4px 6px 6px; }
+  .ld-hz .k { color: var(--blue-ink); margin-bottom: 6px; }
+  .ld-hz .k i { width: 22px; height: 3px; border-radius: 2px; background: var(--g-blue); }
+  .hz-i { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border-subtle); }
+  .hz-i:last-child { border-bottom: 0; }
+  .hz-ic { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, currentColor 12%, transparent); }
+  .hz-ic svg { width: 18px; height: 18px; }
+  .hz-i b { display: block; font: 600 15.5px/1.3 var(--font-display); color: var(--text); margin-bottom: 3px; }
+  .hz-i span { display: block; font: 400 14px/1.45 var(--font-body); color: var(--text-muted); }
+  .ld-disc { margin-top: 12px; font-size: 12px; line-height: 1.4; color: var(--text-dim); }
+  html.theme-dark .ld-stack { border: 1px solid var(--border-subtle); background: #0B0C0F; }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>ACT V · BUILD &amp; GOVERN // WHY GOOGLE CLOUD</div>
+  <h1 class="hx-h1">Why Google Cloud — <span class="au-display-grad">the full AI stack, built in-house</span></h1>
+  <p class="hx-lede">Google Cloud is the only provider to offer first-party solutions across the entire AI stack. And independent analysts agree: <b>Google is a Leader in the 2026 Gartner® Magic Quadrant™ for Enterprise AI Assistants.</b></p>
+
+  <div class="ld-grid">
+    <div class="ld-stack">
+      <div class="k"><i></i>Six layers · all first-party</div>
+      <div class="ld-body">
+        <div class="ld-vid">
+          <video id="ldVideo" muted playsinline preload="auto" poster="../assets/media/brand/ai_stack_layers_poster.png" aria-label="The six layers of the Google Cloud AI stack">
+            <source src="../assets/media/brand/ai_stack_layers.webm" type="video/webm">
+            <source src="../assets/media/brand/ai_stack_layers.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="ld-labels" id="ldLabels"></div>
+      </div>
+    </div>
+
+    <div class="ld-mq">
+      <div class="k">Leader · 2026 Gartner® Magic Quadrant™<img src="../assets/media/gartner/image13.png" alt="Gartner"></div>
+      <figure><img src="../assets/media/gartner/image7_cropped.png" alt="2026 Gartner Magic Quadrant for Enterprise AI Assistants, with Google in the Leaders quadrant"></figure>
+      <div class="ld-cite">Gartner, Magic Quadrant for Enterprise AI Assistants, Max Goss, Jason Wong, Olga Martí, Justin Tung, Cory Decker, 2 September 2026.</div>
+    </div>
+
+    <div class="ld-hz">
+      <div class="k"><i></i>What this means for Hindalco</div>
+      <div class="hz-i" style="color:var(--g-blue)">
+        <div class="hz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 9h8M10 5h4"/></svg></div>
+        <div><b>Agents sit above your ERP</b><span>No rip-and-replace. Your ERP stays the system of record; agents read from it and hand back approved results.</span></div>
+      </div>
+      <div class="hz-i" style="color:var(--g-green)">
+        <div class="hz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <div><b>Your data stays in India</b><span>Google Cloud runs regions in Mumbai and Delhi, so records and models can be kept in the country.</span></div>
+      </div>
+      <div class="hz-i" style="color:var(--g-purple)">
+        <div class="hz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg></div>
+        <div><b>Every decision is logged</b><span>What the agent read, what it proposed and who approved it — kept for audit.</span></div>
+      </div>
+      <div class="hz-i" style="color:var(--g-cyan)">
+        <div class="hz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+        <div><b>One stack, one partner</b><span>Gemini, Vertex AI, ADK, BigQuery and Gemini Enterprise are built to work together.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ld-disc">Gartner does not endorse any vendor, product or service depicted in its research publications, and does not advise technology users to select only those vendors with the highest ratings or other designation. Gartner research publications consist of the opinions of Gartner's research organization and should not be construed as statements of fact. Gartner disclaims all warranties, expressed or implied, with respect to this research, including any warranties of merchantability or fitness for a particular purpose. This graphic was published by Gartner, Inc. as part of a larger research document and should be evaluated in the context of the entire document. The Gartner document is available upon request from Google. GARTNER is a registered trademark and service mark of Gartner, Inc. and/or its affiliates in the U.S. and internationally, and MAGIC QUADRANT is a registered trademark of Gartner, Inc. and/or its affiliates and are used herein with permission. All rights reserved.</div>
+</div></section>
+
+<script>
+(function () {
+  /* Label rows line up with the plates of the official animation (percent of the cropped frame height). */
+  var L = [
+    [11.7, "Agents & Applications", "Gemini Enterprise, where people work.", [["Build", "13_build.html"], ["Surface", "17_surface.html"]]],
+    [26.2, "Agent Platform", "Build, scale and govern agents.", [["Build", "13_build.html"], ["Architecture", "14_architecture.html"]]],
+    [41.3, "Agentic Defense", "Zero-trust protection, code to cloud.", [["Govern", "16_govern.html"]]],
+    [56.8, "Agentic Data Cloud", "Grounds agents in your business data.", [["Architecture", "14_architecture.html"]]],
+    [70.9, "Research & Frontier Models", "Gemini, plus open and partner models.", [["Models", "15_models.html"]]],
+    [86.9, "AI Hypercomputer", "Purpose-built TPUs and GPUs.", [["Architecture", "14_architecture.html"]]]
+  ];
+  var box = document.getElementById("ldLabels");
+  box.innerHTML = L.map(function (l) {
+    return '<div class="ld-l" style="top:' + l[0] + '%"><div class="t"><b>' + l[1].replace("&", "&amp;") + '</b><small>' + l[2] + '</small>' +
+      l[3].map(function (a) { return '<a href="' + a[1] + '">→ ' + a[0] + '</a>'; }).join("") + '</div></div>';
+  }).join("");
+  var rows = box.querySelectorAll(".ld-l"), v = document.getElementById("ldVideo");
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function reveal(step) { rows.forEach(function (r, i) { setTimeout(function () { r.classList.add("in"); }, i * step); }); }
+  if (RM) { reveal(0); return; }
+  /* Play the build once, then keep looping the idle part so the stack stays alive without rebuilding. */
+  v.addEventListener("ended", function () { v.currentTime = 1.6; v.play(); });
+  v.addEventListener("playing", function once() { v.removeEventListener("playing", once); reveal(170); });
+  var p = v.play(); if (p && p.catch) p.catch(function () { reveal(0); });
+  setTimeout(function () { if (!rows[0].classList.contains("in")) reveal(0); }, 2500);
+})();
+</script>
+
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> To move AI into production across a business like Hindalco, you need to remove the friction of joining many tools together. Google Cloud is the only provider with a complete, first-party AI stack — researched, engineered and run in-house — from the chips up to the agents your buyers use. Every layer is designed to work as one system.</p>
+  <p><b>Then:</b> And independent analysts agree — Gartner named Google a Leader in the 2026 Magic Quadrant for Enterprise AI Assistants. (Point to the Leaders quadrant; do not paraphrase beyond the citation.)</p>
+  <p><b>Bring it home:</b> For Hindalco this means four things — the agents sit on top of your ERP, nothing is ripped out; data can stay in India in our Mumbai and Delhi regions; every recommendation and approval is logged; and the whole thing is one stack from one partner.</p>
+  <p><b>If asked for customer results:</b> we will share named, public case studies separately; we are not quoting unnamed figures here. The proof that matters is the Week 6 test on Hindalco's own records.</p>
+  <p><b>Note:</b> the Gartner disclaimer must stay on the page whenever the graphic is shown.</p>
+</aside>
+</body>
+</html>

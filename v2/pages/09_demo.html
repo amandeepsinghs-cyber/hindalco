@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One agent, one decision | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .dm-top { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 28px; align-items: start; }
+  .dm-tabs { display: flex; gap: 8px; margin: 2px 0 14px; flex-wrap: wrap; }
+  .dm-tabs button { font: 600 14px var(--font-display); color: var(--text-muted); background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .dm-tabs button[aria-pressed="true"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .sim { font: 600 11.5px var(--font-mono); letter-spacing: 1px; color: #8A6200; background: color-mix(in srgb, var(--g-yellow) 22%, transparent); border-radius: 999px; padding: 4px 10px; }
+  html.theme-dark .sim { color: #FDD663; }
+  .ev { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: 0 14px 34px rgba(18,19,23,.10); transform: rotate(-1deg); overflow: hidden; }
+  .ev-h { background: var(--text); color: var(--surface); font: 700 14px var(--font-mono); letter-spacing: 1px; padding: 10px 16px; }
+  .ev-b { padding: 14px 18px 12px; }
+  .ev-b h3 { margin: 0 0 6px; font: 700 21px/1.25 var(--font-display); color: var(--text); }
+  .ev-b p { margin: 0; font: 400 13.5px/1.45 var(--font-body); color: var(--text-muted); }
+  .ev-b .meta { margin-top: 8px; font: 500 12px var(--font-mono); color: var(--text-dim); }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+  .col { position: relative; padding: 14px 14px 12px; margin-right: 26px; border-top: 3px solid var(--c); display: flex; flex-direction: column; gap: 8px; }
+  .col:last-child { margin-right: 0; }
+  .col:not(:last-child)::after { content: "→"; position: absolute; right: -21px; top: 50%; font: 400 18px var(--font-display); color: var(--text-dim); }
+  .col-h { display: flex; justify-content: space-between; font: 700 12.5px var(--font-mono); letter-spacing: 1.3px; color: var(--ci); }
+  .col-h span:last-child { font: 600 12.5px var(--font-display); letter-spacing: 0; color: var(--text); }
+  .q { border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+  .q .qt { display: grid; grid-template-columns: 26px 1fr; font: 500 14px/1.38 var(--font-body); color: var(--text); }
+  .q .qt b { font: 600 12px var(--font-mono); color: var(--text-dim); padding-top: 2px; }
+  .q .src { margin: 5px 0 0 26px; font: 400 12px var(--font-mono); color: var(--text-muted); }
+  .q .res { margin: 6px 0 0 26px; font: 600 13px/1.4 var(--font-body); color: var(--green-ink); }
+  .q .res.flag { color: #B45309; }
+  html.theme-dark .q .res.flag { color: #FDD663; }
+  .end { display: block; margin-top: 16px; }
+  .end-b { padding: 14px 20px; display: flex; align-items: center; gap: 16px; }
+  .end-b img { width: 32px; height: 32px; }
+  .end-b .tt { flex: 1; font: 600 16px var(--font-display); color: var(--text); }
+  .end-b .tt small { display: block; font: 400 12.5px var(--font-mono); color: var(--text-muted); margin-top: 2px; }
+  .btn-ok { display: inline-flex; align-items: center; gap: 8px; font: 600 14.5px var(--font-display); color: #FFF; background: linear-gradient(90deg, var(--g-blue), var(--g-purple)); border: 0; border-radius: 999px; padding: 11px 22px; cursor: pointer; white-space: nowrap; text-decoration: none; box-shadow: 0 6px 18px rgba(49,134,255,.25); }
+  .btn-ok:hover { filter: brightness(1.06); }
+  .toast { display: none; margin-top: 8px; font: 500 12.5px var(--font-mono); color: var(--blue-ink); }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="dm-top">
+    <div>
+      <div class="bx-kick"><i></i>ACT III · WHAT AN AGENT IS // CAPTURE → THINK → REASON → ACT</div>
+      <h1 class="hx-h1" id="dm-h1"></h1>
+      <p class="hx-lede" id="dm-lede" style="margin-bottom:12px"></p>
+      <div class="dm-tabs" role="group" aria-label="Choose a demo">
+        <button type="button" data-k="coal" aria-pressed="true">Coal bid advisor</button>
+        <button type="button" data-k="capex" aria-pressed="false">Capex bid checker</button>
+        <button type="button" data-k="bill" aria-pressed="false">Bill &amp; settlement checker</button>
+        <span class="sim" style="align-self:center">SIMULATION · ILLUSTRATIVE FIGURES</span>
+      </div>
+    </div>
+    <div class="ev" aria-label="The trigger"><div class="ev-h" id="ev-h"></div><div class="ev-b"><h3 id="ev-t"></h3><p id="ev-p"></p><div class="meta" id="ev-m"></div></div></div>
+  </div>
+
+  <div class="cols" id="cols"></div>
+
+  <div class="end">
+    <div class="hx-card end-b">
+      <img src="../assets/media/brand/gemini_spark_fullcolor_768.png" alt="">
+      <div class="tt" id="end-n"><small>Prepared in Gemini Enterprise · every source attached</small></div>
+      <a class="btn-ok" id="btn-ok" href="#demo" target="_blank" rel="noopener">Demo link ↗</a>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="src-line" style="margin-top:10px">Simulated walk-through on illustrative figures shaped by Hindalco disclosures (FY26 IAR; Q1–Q2 FY27). Not live Hindalco data. In a proof of value this runs on Hindalco's own past records first.</div>
+</div></section>
+
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> This is one agent, one decision. Tomorrow there is a coal auction. Today a buyer spends the evening pulling the notice, six months of lab reports, the rake plan and stock levels into a spreadsheet. The agent asks the same seven questions a good buyer asks — and answers each one with the source attached.</p>
+  <p><b>Point at Q4:</b> the maths is exact and visible — ₹2,840 a tonne delivered, divided by about 2.05 million kilocalories per tonne, is about ₹1,385 per million kilocalories.</p>
+  <p><b>Land it:</b> it ends with a recommendation. The Coal Head decides. The agent never places a bid. Click Approve to show the audit record.</p>
+  <p><b>Honesty:</b> this is a simulation on illustrative numbers. In the first six weeks we would back-test it on Hindalco's past auctions.</p>
+</aside>
+
+<script>
+(function () {
+  var C = [
+    { k: "01 CAPTURE", v: "Fetches", c: "var(--g-blue)", ci: "var(--blue-ink)" },
+    { k: "02 THINK", v: "Understands", c: "var(--g-purple)", ci: "var(--purple-ink)" },
+    { k: "03 REASON", v: "Recommends", c: "var(--cat-6)", ci: "#B45309" },
+    { k: "04 ACT", v: "Human-in-the-loop", c: "var(--g-green)", ci: "var(--green-ink)" }
+  ];
+  var D = {
+    coal: {
+      h: 'Coal bid advisor: <span class="au-display-grad">how much should we bid?</span>',
+      l: 'A coal lot comes up at auction tomorrow for the smelter. Auction prices usually rise before the monsoon. <b>Bid now, and at what ceiling?</b>',
+      eh: "COAL AUCTION NOTICE", et: "Lot NCL-408 · 45,000 tonnes · grade G9", ep: "Bidding closes tomorrow 11:00. Delivery to the smelter by rail over six weeks.", em: "Trigger: auction portal notice (illustrative)",
+      q: [
+        [{ t: "What is this lot, and when does bidding close?", s: "auction notice" }, { t: "What did this mine actually deliver over the last six months?", s: "lab reports · coal tracking system", r: "4.2% less heat than declared, on average", f: 1 }, { t: "How much coal do we hold, and are rail rakes available?", s: "plant stock · rail plan", r: "18 days of stock · 12 rakes free" }],
+        [{ t: "What does it cost delivered, per unit of heat?", s: "mine price · rail freight", r: "₹2,180 + ₹660 = ₹2,840/t ÷ 2.05 Mkcal/t ≈ ₹1,385 per million kcal" }, { t: "Where are auction prices heading?", s: "past auction results · season", r: "+6% expected within 18 days", f: 1 }],
+        [{ t: "What is the highest price we should bid?", s: "grade history · budget · stock", r: "Ceiling ₹2,040/t (₹2,180 less ₹140 for the grade shortfall). Buy 45 kt now — ≈ ₹5.9 cr lower than after the expected rise" }],
+        [{ t: "Prepare the bid-ceiling memo for the Coal Head; once approved, send it to the auction desk.", s: "approval memo · ERP" }]
+      ],
+      end: "A bid ceiling with every source attached. <b>The Coal Head decides.</b> The agent never places a bid.",
+      n: "Coal bid advisor", b: "Approve ceiling → auction desk", ok: "✓ Approved by Coal Head · recorded in the audit log (BigQuery) · auction desk notified" },
+    capex: {
+      h: 'Capex bid checker: <span class="au-display-grad">is this bid really the cheapest?</span>',
+      l: 'Three contractors have bid for a smelter-expansion package. The lowest price often hides missing scope that comes back later as extra claims. <b>Which bid is really best?</b>',
+      eh: "BID OPENING", et: "Package EPC-114 · smelter expansion · 3 bids", ep: "Lowest bid ₹640 cr. Each bid is 200+ pages with annexes and price-escalation formulas.", em: "Trigger: technical bid opening (illustrative)",
+      q: [
+        [{ t: "What does each bid include — and leave out?", s: "3 bids · 200+ pages each" }, { t: "What should this package cost, built from the bottom up?", s: "past projects · steel & cement prices", r: "Fair-cost estimate ₹588 cr (±3%)" }],
+        [{ t: "Are all 318 line items comparable across bids?", s: "bill of quantities", r: "318 of 318 items aligned" }, { t: "Is any scope quietly missing?", s: "bid annexes", r: "Bid A leaves out piling tie-ins (annex G, p. 142) ≈ ₹38 cr later", f: 1 }, { t: "Is the price-escalation formula fair?", s: "steel price index", r: "Over-weights steel by 14% ≈ ₹14 cr risk", f: 1 }],
+        [{ t: "What should we ask each bidder to clarify before award?", s: "scope gaps · fair cost", r: "Clarification pack · target ≈ ₹52 cr lower before award" }],
+        [{ t: "Send the clarification pack to the Capex Committee for approval.", s: "approval memo · contract tool" }]
+      ],
+      end: "A levelled comparison with page references. <b>The Capex Committee decides</b> and negotiates.",
+      n: "Capex bid checker", b: "Approve pack → Capex Committee", ok: "✓ Approved · recorded in the audit log (BigQuery) · pack sent to bidders" },
+    bill: {
+      h: 'Bill &amp; settlement checker: <span class="au-display-grad">pay exactly what is due</span>',
+      l: 'A monthly maintenance bill has arrived from a site contractor. It must match the contract rates, the work done and the workers\' statutory payments. <b>Release, deduct or hold?</b>',
+      eh: "CONTRACTOR BILL", et: "Bill INV-88412 · mechanical maintenance · ₹48.6 lakh", ep: "142 service lines, 148 workers, measurement sheets and wage proofs attached as PDFs.", em: "Trigger: bill received for certification (illustrative)",
+      q: [
+        [{ t: "What does the contract say?", s: "contract · rate schedule", r: "₹1,280 per hour, clause 4.2" }, { t: "What was billed and what was done?", s: "bill · measurement sheets", r: "142 of 142 lines match the work orders" }, { t: "Were the workers paid correctly?", s: "provident-fund & insurance receipts" }],
+        [{ t: "Does the bill match the contract?", s: "exact calculation", r: "Billed ₹1,420/hr × 3,100 hrs → ₹4.34 lakh over", f: 1 }, { t: "Any compliance gaps?", s: "statutory receipts", r: "12 of 148 workers missing a provident-fund receipt", f: 1 }],
+        [{ t: "Release, deduct or hold?", s: "contract · company policy", r: "Release ₹42.16 lakh · deduct ₹4.34 lakh · hold ₹2.10 lakh until receipts arrive" }],
+        [{ t: "After the engineer-in-charge approves, post the split payment to the ERP.", s: "ERP · audit log" }]
+      ],
+      end: "A split payment with the clause and page behind every rupee. <b>The engineer-in-charge decides.</b>",
+      n: "Bill & settlement checker", b: "Approve split → ERP", ok: "✓ Approved · posted to ERP after approval · recorded in the audit log (BigQuery)" }
+  };
+  var cur = "coal";
+  function load(k) {
+    cur = k; var d = D[k];
+    document.querySelectorAll(".dm-tabs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k); });
+    document.getElementById("dm-h1").innerHTML = d.h;
+    document.getElementById("dm-lede").innerHTML = d.l;
+    document.getElementById("ev-h").textContent = d.eh;
+    document.getElementById("ev-t").textContent = d.et;
+    document.getElementById("ev-p").textContent = d.ep;
+    document.getElementById("ev-m").textContent = d.em;
+    var n = 0;
+    document.getElementById("cols").innerHTML = C.map(function (c, i) {
+      return '<div class="hx-card col" style="--c:' + c.c + ';--ci:' + c.ci + '"><div class="col-h"><span>' + c.k + '</span><span>' + c.v + '</span></div>' +
+        d.q[i].map(function (q) { n++; return '<div class="q"><div class="qt"><b>Q' + n + '</b><span>' + q.t + '</span></div><div class="src">' + q.s + '</div>' + (q.r ? '<div class="res' + (q.f ? ' flag' : '') + '">' + q.r + '</div>' : '') + '</div>'; }).join("") + '</div>';
+    }).join("");
+    document.getElementById("end-n").innerHTML = d.n + "<small>Prepared in Gemini Enterprise · every source attached</small>";
+    var b = document.getElementById("btn-ok"); b.textContent = "Demo link ↗"; b.href = d.url || "#demo";
+    var t = document.getElementById("toast"); t.classList.remove("show"); t.textContent = "Demo link placeholder — paste the live Gemini Enterprise demo URL for " + d.n + " when ready.";
+  }
+  document.querySelectorAll(".dm-tabs button").forEach(function (b) { b.onclick = function () { load(b.dataset.k); }; });
+  document.getElementById("btn-ok").onclick = function (e) { if (this.getAttribute("href") === "#demo") { e.preventDefault(); document.getElementById("toast").classList.add("show"); } };
+  var h = (location.hash || "").slice(1); load(D[h] ? h : "coal");
+})();
+</script>
+</body>
+</html>

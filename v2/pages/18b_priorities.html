@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which agents first | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<script src="../data/hindalco_roles.js"></script>
+<script src="../data/hindalco_research.js"></script>
+<script src="../data/hindalco_value_model.js"></script>
+<style>
+  .pr { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; }
+  .pr-plot { padding: 12px 16px 6px; }
+  #m22 { width: 100%; height: auto; display: block; }
+  #m22 text { font-family: var(--font-body); }
+  #m22 .pt { cursor: pointer; }
+  #m22 .pt:hover circle.dot, #m22 .pt.on circle.dot { stroke: var(--text); stroke-width: 2.5; }
+  .insp { padding: 16px 20px; display: flex; flex-direction: column; gap: 9px; }
+  .insp .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .insp .wave { font: 600 12px var(--font-mono); letter-spacing: 1px; }
+  .insp h3 { margin: 0; font: 700 24px/1.15 var(--font-display); color: var(--text); }
+  .insp .code { font: 400 12px var(--font-mono); color: var(--text-muted); margin-top: -3px; }
+  .insp .valbox { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 12px; border-radius: 10px;
+    background: color-mix(in srgb, var(--g-green) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--g-green) 26%, var(--border-subtle)); }
+  .insp .valbox .vb-main { font: 700 20px/1.15 var(--font-display); color: var(--green-ink); }
+  .insp .valbox .vb-sub { font: 500 12px/1.3 var(--font-mono); color: var(--text-muted); text-align: right; }
+  .sc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 8px 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+  .sc .row { display: flex; justify-content: space-between; font: 600 12px var(--font-mono); color: var(--text-muted); margin-bottom: 4px; }
+  .sc .tr { height: 6px; border-radius: 3px; background: var(--surface-sunk); overflow: hidden; }
+  .sc .tr i { display: block; height: 100%; border-radius: 3px; }
+  .insp p { margin: 0; font: 400 14px/1.45 var(--font-body); color: var(--text); }
+  .insp .lbl2 { font: 600 11px var(--font-mono); letter-spacing: 1.1px; color: var(--text-muted); display: block; margin-bottom: 2px; }
+  .insp .pool { padding: 9px 12px; border-radius: 10px; background: var(--surface-sunk); }
+  .insp .who { display: flex; gap: 5px; flex-wrap: wrap; }
+  .insp .who a { font: 500 12px var(--font-display); color: var(--blue-ink); background: color-mix(in srgb, var(--g-blue) 8%, var(--surface)); border-radius: 999px; padding: 3px 9px; text-decoration: none; }
+  .insp .ft { display: flex; justify-content: space-between; font: 500 12.5px var(--font-body); color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border-subtle); margin-top: auto; }
+  .insp .ft b { color: var(--text); }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>ACT VI · THE ASK // TWELVE AGENTS, SCORED ON IMPACT AND EASE</div>
+  <h1 class="hx-h1">Twelve agents ranked — <span class="au-display-grad">four to start with</span></h1>
+  <p class="hx-lede">Impact is driven by each agent's <b>live modelled ₹/yr</b> from the Six-Decision value map; ease reflects data readiness and systems touched. The four quick wins (dashed ring) cover <b>~₹583 cr/yr (54% of the estate)</b>. Hover any agent.</p>
+  <div class="pr">
+    <div class="hx-card pr-plot"><svg id="m22" viewBox="0 0 760 450" role="img" aria-label="Impact versus ease of twelve agents"></svg></div>
+    <div class="hx-card insp" id="insp"></div>
+  </div>
+  <div class="src-line">Modelled estimates from the 15-role Six-Decision value map (<a href="a5_how_numbers_built.html">A5</a>, <a href="a6_agent_catalogue.html">A6</a>), anchored to FY26 IAR &amp; Novelis 10-K — to be validated in discovery. Axes show scored range (ease 3–10, impact 5–10).</div>
+</div></section>
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> We scored all twelve agents on two questions: modelled ₹/yr impact from the Six-Decision value map, and ease of build with Hindalco's existing data. Top right are the four quick wins — Capex bid checker (#7, ₹227 cr), Bill &amp; settlement checker (#12, ₹152 cr), Spares de-duplicator (#8, ₹124 cr + ₹119 cr one-off cash), and Coal bid advisor (#1, ₹79 cr) — together covering ~₹583 cr/yr, 54% of the ₹1,079 cr modelled estate (Low ₹314 cr, 54%).</p>
+  <p><b>Why #8 replaced #5 in Quick Wins:</b> EU CBAM ramps slowly in 2027 (5% phase-in) and stays a mandatory Strategic compliance track (#5, ₹17 cr near-term), whereas #8 Spares de-duplicator runs directly on Hindalco's own item masters and delivers 7× more near-term value.</p>
+  <p><b>If asked "are these numbers audited?":</b> They are modelled estimates anchored to FY26 filings (full method in A5); testing them on Hindalco's own records is the Week 6 CFO gate.</p>
+</aside>
+<script>
+(function () {
+  var AG = window.HINDALCO_AGENTS, RES = window.HINDALCO_RESEARCH || {}, V = window.HINDALCO_VALUE;
+  var DEC = (V && V.decisions) || {};
+  /* [ease, whatItDoes, filedPool, approver, extraNote] */
+  var S = {
+    7: [7.1, "Compares hundreds of pages of project bids with a bottom-up fair cost and live steel and cement prices — catching hidden scope gaps before award.", "₹22,000 cr addressable capex (of ₹31,619 cr FY26 capex); open commitments +123% to ₹13,210 cr.", "Capex Committee & CPO", "Includes ₹176 cr Capex avoidance"],
+    8: [8.0, "Finds the same spare part stocked under different codes across 48 plants and 17 mines, benchmarks OEM alternates, and rebalances surplus before a new PO is raised.", "₹5,059 cr/yr stores & spares + ₹3,956 cr spares stock (~9 months).", "Plant Head & CPO", "+ ₹119 cr one-off Cash (outside total)"],
+    12: [9.1, "Checks contractor bills, copper and scrap settlements, freight and demurrage invoices, OEM warranties, EPC variations and fuel/coal grade claims against contracts and lab evidence, with exact maths.", "₹54,214 cr Cu ore; ₹40,000 cr 3P scrap; ₹8,400 cr EPC; ₹6,217 cr freight; ₹4,500 cr corporate/tolling; ₹4,000 cr site/mine bills (40,765 workers).", "Engineer-in-Charge & Copper Commercial Head", "Includes ₹25 cr Capex avoidance"],
+    1: [8.2, "Works out the delivered cost of each auction coal lot per unit of heat, adjusted for each mine's past grade shortfall and rail freight — and when to stock up before the monsoon.", "₹1,765 cr India e-auction coal (30.7% of ₹5,750 cr) + ₹4,207 cr bulk carbon & chemicals.", "Coal Head", ""],
+    2: [4.0, "Recommends the best mix of scrap and new metal for each furnace, and ranks copper ore cargoes by the net smelter return they really yield.", "₹1,15,990 cr aluminium metal & scrap + ₹54,214 cr copper ore.", "Metal procurement heads", ""],
+    10: [3.9, "Predicts port and rail delays 7–14 days early so planners re-route or re-stock before a plant runs short, cutting demurrage and freight waste.", "₹6,217 cr freight & forwarding; ₹15,022 cr in-transit stock (+107% YoY).", "Chief Logistics Officer & Plant Heads", "+ ₹160–265 cr one-off Cash (outside total)"],
+    4: [5.7, "Models how tariffs and local metal premiums change margin by route, and recommends ingot origin swaps and contract pass-through.", "₹10,270 cr Novelis local metal premium (+144% to $895/t); 50% US tariff exposure.", "Novelis Chief Commercial Officer", ""],
+    6: [4.5, "Watches mines, ports and suppliers around the clock and prepares pre-qualified alternate-source plans before a disruption hits smelters.", "26,881 suppliers; 45% of India spend via 27 traders; 44% of audited sites high ESG risk.", "CPO & Risk Committee", ""],
+    3: [5.0, "Links live ship arrival dates to the treasury's hedge book and flags quotational-period (QP) breaks the same day, with a roll fix drafted.", "₹54,214 cr provisionally priced copper book; ₹2,088 cr FY26 derivative FV swing.", "Group Treasury & CFO", ""],
+    5: [6.0, "Collects and verifies suppliers' installation-level emission certificates so EU carbon-border filings use real data, not penalty defaults. EU CBAM ramps slowly in 2027 — kept as a mandatory Strategic compliance track while #8 delivers 7× more near-term value on Hindalco's own item masters.", "10 Novelis EU plants + India EU exports; 24.9 MtCO₂e supplier emissions; EU CBAM ≈ €80/t.", "Sustainability Head", "Strategic compliance track (EU CBAM)"],
+    9: [6.8, "Runs quotes and bounded negotiations for indirect services and thousands of small purchases buyers have no time for. Sequenced as Phase 2 Fast Follower once core category & spares masters are clean.", "₹6,000 cr addressable indirect/tail slice (of ₹10,897 cr tolling + misc; 13,783 small India suppliers).", "Strategic Category Manager", "Fast follower (Phase 2)"],
+    11: [8.2, "Recommends the cheapest mix of 90–225 day usance letters of credit, cash and supplier financing for each shipment.", "₹4,791 cr usance LCs + ₹11,808 cr ($1.26B) supplier financing.", "Group Treasurer", "₹5–12 cr/yr Cash spread (outside total)"]
+  };
+
+  function portInfo(k) {
+    var bp = V && V.estate && V.estate.byPortfolio[String(k)];
+    var baseCr = bp ? V.cr(bp.total) : 0;
+    var lowCr = bp ? V.cr(bp.low) : 0;
+    var roleIds = bp ? bp.roles.slice() : [];
+    var decSet = {};
+    Object.keys(RES).forEach(function (rid) {
+      (RES[rid].agents || []).forEach(function (ag) {
+        if (String(ag.portfolio) === String(k)) decSet[ag.decision || RES[rid].primaryDecision || "D6"] = true;
+      });
+    });
+    var decs = Object.keys(decSet).sort();
+    var imp = Math.min(10, Math.max(5.5, 4.9 + 2.15 * Math.log10(baseCr + 1)));
+    return { baseCr: baseCr, lowCr: lowCr, roles: roleIds, decs: decs, impact: imp };
+  }
+
+  var svg = document.getElementById("m22"), NS = "http://www.w3.org/2000/svg";
+  var L = 70, R2 = 740, T = 20, B = 395, ex0 = 3, ex1 = 10.4, iy0 = 5, iy1 = 10.6;
+  var X = function (e) { return L + (e - ex0) / (ex1 - ex0) * (R2 - L); }, Y = function (i) { return B - (i - iy0) / (iy1 - iy0) * (B - T); };
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  function tx(x, y, s, a) { var t = el("text", a || {}); t.setAttribute("x", x); t.setAttribute("y", y); t.textContent = s; return t; }
+  var xm = X(6.5), ym = Y(7);
+  el("rect", { x: xm, y: T, width: R2 - xm, height: ym - T, fill: "var(--g-green)", "fill-opacity": .07, rx: 8 });
+  el("rect", { x: L, y: T, width: xm - L, height: ym - T, fill: "var(--g-blue)", "fill-opacity": .045, rx: 8 });
+  el("line", { x1: xm, x2: xm, y1: T, y2: B, stroke: "var(--border-strong)", "stroke-dasharray": "4 5" });
+  el("line", { x1: L, x2: R2, y1: ym, y2: ym, stroke: "var(--border-strong)", "stroke-dasharray": "4 5" });
+  el("line", { x1: L, x2: R2, y1: B, y2: B, stroke: "var(--border-strong)" }); el("line", { x1: L, x2: L, y1: T, y2: B, stroke: "var(--border-strong)" });
+  tx(R2 - 12, T + 22, "QUICK WINS · FIRST 100 DAYS", { "text-anchor": "end", fill: "var(--green-ink)", style: "font:700 12.5px var(--font-mono);letter-spacing:1.2px" });
+  tx(L + 12, T + 22, "STRATEGIC BETS · MONTHS 4–12", { fill: "var(--blue-ink)", style: "font:700 12.5px var(--font-mono);letter-spacing:1.2px" });
+  tx(R2 - 12, B - 12, "FAST FOLLOWERS", { "text-anchor": "end", fill: "var(--text-muted)", style: "font:700 12px var(--font-mono);letter-spacing:1.2px" });
+  [4, 6, 8, 10].forEach(function (e) { tx(X(e), B + 20, e, { "text-anchor": "middle", fill: "var(--text-dim)", style: "font:500 12px var(--font-mono)" }); });
+  [6, 8, 10].forEach(function (i) { tx(L - 12, Y(i) + 4, i, { "text-anchor": "end", fill: "var(--text-dim)", style: "font:500 12px var(--font-mono)" }); });
+  tx((L + R2) / 2, B + 44, "← HARDER   ·   EASE OF IMPLEMENTATION   ·   EASIER →", { "text-anchor": "middle", fill: "var(--text)", style: "font:600 12px var(--font-mono);letter-spacing:1.2px" });
+  tx(18, (T + B) / 2, "MODELLED IMPACT (₹/YR) →", { "text-anchor": "middle", fill: "var(--text)", transform: "rotate(-90 18 " + (T + B) / 2 + ")", style: "font:600 12px var(--font-mono);letter-spacing:1.2px" });
+
+  var POS = { 7: "r", 8: "l", 12: "b", 1: "b", 2: "r", 10: "r", 4: "l", 6: "r", 3: "l", 5: "b", 9: "b", 11: "l" };
+  /* subtle visual nudges so labels never collide with dots, axes or borders; inspector shows exact scores */
+  var NUDGE = { 8: [0.0, 0.0], 12: [0.05, 0.15], 4: [0.15, 0], 6: [-0.08, -0.35], 3: [-0.35, 0.25], 5: [-0.55, 0], 9: [-0.45, 0], 1: [-0.35, 0], 11: [0.15, 0.25] };
+
+  Object.keys(S).forEach(function (k) {
+    var s = S[k], a = AG[k], info = portInfo(k);
+    var qw = a.wave === "Quick win", col = qw ? "#00AF57" : a.wave === "Strategic" ? "#3186FF" : "#80868B";
+    var nd = NUDGE[k] || [0, 0];
+    var px = X(s[0] + nd[1]), py = Y(info.impact + nd[0]);
+    var g = el("g", { "class": "pt", "data-k": k, transform: "translate(" + px.toFixed(1) + "," + py.toFixed(1) + ")" });
+    if (qw) { var h = document.createElementNS(NS, "circle"); h.setAttribute("r", 20); h.setAttribute("fill", "none"); h.setAttribute("stroke", col); h.setAttribute("stroke-dasharray", "3 3"); g.appendChild(h); }
+    var c = document.createElementNS(NS, "circle"); c.setAttribute("r", 13); c.setAttribute("fill", col); c.setAttribute("class", "dot"); g.appendChild(c);
+    var n = document.createElementNS(NS, "text"); n.setAttribute("text-anchor", "middle"); n.setAttribute("y", 4.5); n.setAttribute("fill", "#FFF"); n.setAttribute("style", "font:700 12px var(--font-mono)"); n.textContent = k; g.appendChild(n);
+    var lb = document.createElementNS(NS, "text"), p = POS[k];
+    lb.setAttribute("x", p === "r" ? 23 : p === "l" ? -23 : 0); lb.setAttribute("y", p === "b" ? 34 : p === "t" ? -24 : 5);
+    lb.setAttribute("text-anchor", p === "r" ? "start" : p === "l" ? "end" : "middle");
+    lb.setAttribute("fill", "var(--text)"); lb.setAttribute("style", "font:" + (qw ? 700 : 500) + " 13px var(--font-display)"); lb.textContent = a.n; g.appendChild(lb);
+    g.addEventListener("mouseenter", function () { show(k); }); g.addEventListener("click", function () { show(k); });
+  });
+
+  function show(k) {
+    svg.querySelectorAll(".pt").forEach(function (p) { p.classList.toggle("on", p.dataset.k === k); });
+    var s = S[k], a = AG[k], info = portInfo(k);
+    var col = a.wave === "Quick win" ? "var(--green-ink)" : a.wave === "Strategic" ? "var(--blue-ink)" : "var(--text-muted)";
+    var decLabels = info.decs.map(function (d) { return d + " · " + ((DEC[d] && DEC[d].short) || d); }).join("  |  ");
+    var baseTxt = info.baseCr >= 1 ? "\u20B9" + Math.round(info.baseCr).toLocaleString("en-IN") + " cr/yr" : "\u20B9" + info.baseCr.toFixed(1) + " cr/yr";
+    var lowTxt = info.lowCr >= 1 ? "\u20B9" + Math.round(info.lowCr).toLocaleString("en-IN") + " cr" : "\u20B9" + info.lowCr.toFixed(1) + " cr";
+    var roleLinks = info.roles.slice(0, 6).map(function (rid) {
+      var title = (RES[rid] && (RES[rid].title || RES[rid].name)) || rid;
+      return '<a href="11a_role_profile.html?r=' + rid + '">' + title + '</a>';
+    }).join("") + (info.roles.length > 6 ? '<a href="11_persona_map.html">+' + (info.roles.length - 6) + ' more roles</a>' : "");
+
+    document.getElementById("insp").innerHTML =
+      '<div class="top"><span class="wave" style="color:' + col + '">' + a.wave.toUpperCase() + (a.wave === "Quick win" ? " · FIRST 100 DAYS" : (k === "5" ? " · EU COMPLIANCE TRACK" : "")) + '</span><span class="hx-lbl">' + decLabels + '</span></div>' +
+      '<h3>' + k + ' · ' + a.n + '</h3><div class="code">' + a.code + ' · Lever: ' + a.lever + '</div>' +
+      '<div class="valbox"><span class="vb-main">' + baseTxt + ' <small style="font:500 12px var(--font-body);color:var(--text-muted)">Base modelled</small></span><span class="vb-sub">Low: ' + lowTxt + '/yr' + (s[4] ? '<br>' + s[4] : '') + '</span></div>' +
+      '<div class="sc"><div><div class="row"><span>IMPACT (LIVE ₹/YR)</span><span>' + info.impact.toFixed(1) + ' / 10</span></div><div class="tr"><i style="width:' + (info.impact * 10) + '%;background:#00AF57"></i></div></div>' +
+      '<div><div class="row"><span>EASE</span><span>' + Math.round(s[0]) + ' / 10</span></div><div class="tr"><i style="width:' + (s[0] * 10) + '%;background:#3186FF"></i></div></div></div>' +
+      '<div><span class="lbl2">WHAT IT DOES</span><p>' + s[1] + '</p></div>' +
+      '<div class="pool"><span class="lbl2">HINDALCO FILED POOL</span><p>' + s[2] + '</p></div>' +
+      '<div><span class="lbl2">EXACT ROLES IT HELPS</span><div class="who">' + roleLinks + '</div></div>' +
+      '<div class="ft"><span>Decides: <b>' + s[3] + '</b></span><span>Demo on page 09 ' + ([1, 7, 12].indexOf(+k) > -1 ? "✓" : "—") + '</span></div>';
+  }
+  show("7");
+})();
+</script>
+</body>
+</html>

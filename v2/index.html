@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing map | Hindalco × Google Cloud — Agentic transformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/aurora.css">
+<link rel="stylesheet" href="assets/build.css">
+<link rel="stylesheet" href="assets/deck.css">
+<script>try{if(localStorage.getItem("deck-theme")==="dark")document.documentElement.classList.add("theme-dark");}catch(e){}</script>
+<script src="assets/deck.js"></script>
+<style>
+  .bx { padding-top: 40px; }
+  .mp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+  .mp-top img { height: 30px; }
+  .mp-top .hx-hin { margin-left: 10px; }
+  .mp-h1 { font: 600 clamp(30px, 2.8vw, 42px)/1.12 var(--font-display); letter-spacing: -0.8px; margin: 10px 0 8px; color: var(--text); }
+  .mp-acts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+  .mp-act { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px 16px 12px; }
+  .mp-act h3 { margin: 0 0 10px; font: 700 12px var(--font-mono); letter-spacing: 1.3px; color: var(--blue-ink); text-transform: uppercase; }
+  .mp-act a { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border-subtle); text-decoration: none; color: var(--text); font: 500 14px/1.35 var(--font-display); }
+  .mp-act a span { font: 700 12px var(--font-mono); color: var(--text-dim); min-width: 22px; padding-top: 2px; }
+  .mp-act a:hover { color: var(--blue-ink); }
+  .mp-foot { margin-top: 22px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .mp-start { display: inline-flex; gap: 8px; align-items: center; background: var(--g-blue); color: #FFF; text-decoration: none; font: 600 15px var(--font-display); padding: 11px 20px; border-radius: 999px; }
+  .mp-appx a { font: 500 13px var(--font-mono); color: var(--text-muted); margin-right: 14px; text-decoration: none; }
+  .mp-appx a:hover { color: var(--blue-ink); }
+  .hx-top, .hx-dock { display: none; } /* launcher has its own top */
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="mp-top">
+    <div style="display:flex;align-items:center;gap:10px"><img src="assets/media/wip/image25.png" alt="Google Cloud"><span class="hx-x">×</span><span class="hx-hin"><i></i>HINDALCO</span></div>
+    <span class="bx-chip">BRIEFING MAP · THIS PAGE IS INTERNAL</span>
+  </div>
+  <div class="bx-kick"><i></i>HOW THE STORY FLOWS · SIX ACTS</div>
+  <h1 class="mp-h1">Agentic transformation at Hindalco — starting where the money moves</h1>
+  <p class="bx-sub">Procurement is the way in. The story moves from Hindalco's money, to where value leaks, to one working agent, to the fifteen roles whose week changes, to how it is built and governed — and ends with a 100-day proof.</p>
+  <div class="mp-acts" id="mp-acts"></div>
+  <div class="mp-foot">
+    <a class="mp-start" href="pages/01_cover.html">Start the briefing →</a>
+    <div class="mp-appx" id="mp-appx"></div>
+    <a class="bx-chip" href="data_tables.html" target="_blank" rel="noopener" style="text-decoration:none">Audited data tables ↗</a>
+  </div>
+</div></section>
+<script>
+(function(){
+  var D = window.HINDALCO_DECK, acts = {}, order = [];
+  D.main.forEach(function(p, i){ if(!acts[p.act]){acts[p.act]=[];order.push(p.act);} acts[p.act].push({n:i+1,p:p}); });
+  var titles = {
+    "I · WHY PROCUREMENT":"Act I · Why procurement", "II · WHERE VALUE LEAKS":"Act II · Where value leaks",
+    "III · WHAT AN AGENT IS":"Act III · What an agent is", "IV · THE WORKFORCE":"Act IV · The workforce",
+    "V · BUILD & GOVERN":"Act V · Build & govern", "VI · THE ASK":"Act VI · The ask" };
+  var cap = function(s){ return (s.charAt(0) + s.slice(1).toLowerCase()).replace(/\bai\b/, "AI").replace("google cloud", "Google Cloud"); };
+  document.getElementById("mp-acts").innerHTML = order.map(function(a){
+    return '<div class="mp-act"><h3>' + titles[a] + '</h3>' + acts[a].map(function(x){
+      var n = (x.n<10?"0":"") + x.n;
+      var extra = x.p.f === "11_persona_map.html" ? '<a href="pages/11a_role_profile.html"><span>↳</span>Role profile (drill-down)</a>' : '';
+      return '<a href="pages/' + x.p.f + '"><span>' + n + '</span>' + cap(x.p.t) + '</a>' + extra;
+    }).join("") + '</div>';
+  }).join("");
+  document.getElementById("mp-appx").innerHTML = D.appendix.map(function(p){
+    return '<a href="pages/' + p.f + '">' + p.t + '</a>'; }).join("");
+})();
+</script>
+</body>
+</html>

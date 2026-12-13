@@ -1,0 +1,71 @@
+/* deck.css — chrome for the merged Hindalco deck (header bar, floating dock,
+   speaker notes, scaffold markers). Loaded after styles.css → aurora.css → build.css.
+   Follows the O&G Aurora header/dock pattern, but as classes instead of inline styles. */
+
+body { margin: 0; background: var(--canvas); }
+.bx { padding-top: 86px; }
+
+/* Header bar */
+.hx-top { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; gap: 14px;
+  padding: 12px max(24px, 4vw); backdrop-filter: blur(20px);
+  background: color-mix(in srgb, var(--canvas) 86%, transparent); border-bottom: 1px solid var(--border-subtle); }
+.hx-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.hx-brand img { height: 26px; width: auto; display: block; }
+.html-dark .hx-brand img { filter: none; }
+.hx-x { font: 500 14px var(--font-display); color: var(--text-dim); }
+.hx-hin { display: inline-flex; align-items: center; gap: 7px; font: 700 14px var(--font-display); letter-spacing: 1.6px; color: var(--text); }
+.hx-hin i { width: 9px; height: 9px; border-radius: 2px; background: #DC2626; display: inline-block; }
+.hx-div { width: 1px; height: 20px; background: var(--border-strong); }
+.hx-stage { font: 700 12px var(--font-mono); letter-spacing: 1.5px; color: var(--text); white-space: nowrap; }
+.hx-act { font: 500 11.5px var(--font-mono); letter-spacing: 1.3px; color: var(--text-dim); white-space: nowrap; }
+.hx-nav { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.hx-nav button, .hx-nav a { font: 600 13px var(--font-display); color: var(--text-muted); background: var(--surface-sunk);
+  border: 1px solid var(--border-subtle); border-radius: 8px; padding: 5px 11px; text-decoration: none; cursor: pointer; }
+.hx-nav a.hx-next { color: var(--blue-ink); background: color-mix(in srgb, var(--g-blue) 10%, transparent); border-color: transparent; }
+.hx-nav a.hx-all { color: var(--surface); background: var(--text); border-color: var(--text); border-radius: 999px; padding: 5px 14px; }
+.hx-count { font: 700 13px var(--font-mono); color: var(--blue-ink); min-width: 64px; text-align: center; }
+
+/* Floating dock */
+.hx-dock { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 1000; display: flex; align-items: center;
+  gap: 12px; padding: 8px 10px 8px 8px; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(18,19,23,.14); }
+.hx-dprev { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--surface-sunk); color: var(--text-muted); text-decoration: none; font-size: 13px; }
+.hx-dstage { font: 700 12.5px var(--font-mono); letter-spacing: 1px; color: var(--text-muted); white-space: nowrap; }
+.hx-dnext { display: flex; gap: 6px; align-items: center; background: var(--g-blue); color: #FFF; text-decoration: none;
+  padding: 7px 16px; border-radius: 999px; font: 700 13.5px var(--font-display); }
+
+/* Speaker notes: hidden until N */
+.notes { display: none; }
+body.show-notes .notes { display: block; position: fixed; right: 24px; bottom: 84px; width: min(460px, 40vw); max-height: 52vh; overflow: auto;
+  z-index: 1100; background: var(--surface); border: 1px solid var(--border-subtle); border-left: 3px solid var(--g-purple);
+  border-radius: 12px; padding: 14px 16px; box-shadow: 0 14px 40px rgba(18,19,23,.18); font: 400 14px/1.5 var(--font-body); color: var(--text); }
+.notes h4 { margin: 0 0 6px; font: 700 11.5px var(--font-mono); letter-spacing: 1.2px; color: var(--purple-ink); text-transform: uppercase; }
+.notes p, .notes li { margin: 0 0 6px; }
+
+/* Source line under a main visual */
+.src-line { margin-top: 14px; font: 400 12.5px/1.5 var(--font-mono); color: var(--text-muted); }
+.src-line a { color: var(--blue-ink); }
+
+/* Scaffold-only markers (removed as each page is built) */
+.scaffold { margin-top: 22px; border: 1px dashed var(--border-strong); border-radius: 14px; padding: 18px 22px; background: var(--surface); }
+.scaffold .bx-lbl { display: block; margin-bottom: 8px; color: var(--purple-ink); }
+.scaffold ul { margin: 0; padding-left: 18px; font: 400 14.5px/1.6 var(--font-body); color: var(--text-muted); }
+.scaffold ul b { color: var(--text); font-weight: 600; }
+.scaffold .st { display: inline-block; margin-top: 10px; font: 600 12px var(--font-mono); color: var(--amber-ink); }
+
+/* ── Shared page typography (O&G track-page scale) ───────────────────────── */
+.bx h1.hx-h1, .hx-h1 { font: 700 clamp(30px, 2.9vw, 44px)/1.12 var(--font-display); letter-spacing: -1.1px; color: var(--text); margin: 12px 0 10px; }
+.hx-lede { font: 400 clamp(16px, 1.2vw, 19px)/1.5 var(--font-body); color: var(--text-muted); margin: 0 0 22px; max-width: 1180px; }
+.hx-lede b { color: var(--text); font-weight: 600; }
+.hx-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; box-shadow: var(--shadow-sm); }
+.hx-stat { font: 700 clamp(30px, 2.6vw, 40px)/1 var(--font-display); letter-spacing: -1px; }
+.hx-lbl { font: 600 12px var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; color: var(--text-muted); }
+.hx-body { font: 400 15px/1.55 var(--font-body); color: var(--text-muted); }
+.hx-body b { color: var(--text); font-weight: 600; }
+.hx-seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 4px; gap: 2px; box-shadow: var(--shadow-sm); }
+.hx-seg button { font: 600 13.5px var(--font-display); color: var(--text-muted); background: none; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.hx-seg button[aria-pressed="true"] { background: var(--g-blue); color: #FFF; }
+/* SVG text that must follow the theme */
+.t-ink { fill: var(--text); } .t-mut { fill: var(--text-muted); } .t-dim { fill: var(--text-dim); }
+.s-grid { stroke: var(--border-subtle); } .s-axis { stroke: var(--border-strong); }

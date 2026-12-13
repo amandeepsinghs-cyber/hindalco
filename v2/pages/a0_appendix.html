@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appendix | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .ap { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr); gap: 64px; margin-top: 18px; align-items: start; }
+  .ap-read h3 { margin: 0 0 14px; font: 600 12px var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; color: var(--text-muted); }
+  .ap-tag { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-subtle); align-items: baseline; }
+  .ap-tag:last-of-type { border-bottom: 1px solid var(--border-subtle); }
+  .ap-tag b { font: 600 13px var(--font-mono); letter-spacing: .6px; }
+  .ap-tag span { font: 400 15px/1.45 var(--font-body); color: var(--text-muted); }
+  .ap-dt { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font: 600 15px var(--font-display); color: var(--blue-ink); text-decoration: none;
+    padding: 10px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--g-blue) 35%, transparent); background: color-mix(in srgb, var(--g-blue) 6%, var(--surface)); }
+  .ap-dt:hover { background: color-mix(in srgb, var(--g-blue) 12%, var(--surface)); }
+  .ap-list { display: flex; flex-direction: column; }
+  .ap-row { display: grid; grid-template-columns: 56px 1fr 24px; gap: 14px; align-items: center; padding: 13px 4px; border-top: 1px solid var(--border-subtle);
+    text-decoration: none; color: inherit; transition: background .15s ease, padding .15s ease; border-radius: 0; }
+  .ap-row:last-child { border-bottom: 1px solid var(--border-subtle); }
+  .ap-row:hover { background: var(--surface-sunk); padding-left: 12px; }
+  .ap-row .n { font: 700 18px var(--font-mono); background: linear-gradient(90deg, var(--g-blue), var(--g-purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ap-row .t { font: 600 18px/1.25 var(--font-display); color: var(--text); }
+  .ap-row .d { display: block; font: 400 14px/1.4 var(--font-body); color: var(--text-muted); margin-top: 2px; }
+  .ap-row .ar { font: 600 16px var(--font-mono); color: var(--text-muted); }
+  .ap-row:hover .ar { color: var(--blue-ink); }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>APPENDIX // EVIDENCE AND BACK-UP</div>
+  <h1 class="hx-h1">Appendix — <span class="au-display-grad">the evidence behind every number</span></h1>
+  <p class="hx-lede">Everything on the main pages traces back to a public filing or a named source. These eight pages hold the detail, so the story pages can stay short.</p>
+
+  <div class="ap">
+    <div class="ap-read">
+      <h3>How to read the sources</h3>
+      <div class="ap-tag"><b style="color:var(--green-ink)">FILING</b><span>Read directly from Hindalco's FY26 annual report, Novelis's 10-K or an earnings presentation, with the page or note number.</span></div>
+      <div class="ap-tag"><b style="color:var(--blue-ink)">DERIVED</b><span>Simple arithmetic on filed numbers (for example 1% of spend). The sum is shown so anyone can check it.</span></div>
+      <div class="ap-tag"><b style="color:var(--purple-ink)">BENCHMARK</b><span>An industry figure from a named study or company filing — not a Hindalco number.</span></div>
+      <div class="ap-tag"><b style="color:var(--cyan-ink)">JUDGEMENT</b><span>Our scoring or estimate. Labelled as such and to be tested in the proof phase.</span></div>
+      <div class="ap-tag"><b style="color:var(--red-ink)">UNVERIFIED</b><span>A figure we could not tie to a primary source. Kept only where useful and marked.</span></div>
+      <a class="ap-dt" href="../data_tables.html" target="_blank" rel="noopener">Open the full data tables ↗</a>
+    </div>
+    <div class="ap-list" id="ap-list"></div>
+  </div>
+</div></section>
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> We will not walk through these pages in the meeting. They are here so that any number we used can be checked — the filing, the page, the sum.</p>
+  <p><b>If asked "where does a number come from?":</b> Jump to A2 for Hindalco and Novelis figures, A5 for how the totals and the 1% sum are built, A6 for the full list of twelve agents.</p>
+  <p><b>If asked about the value per agent:</b> We deliberately do not show it yet. It gets calculated on your own records in the proof phase (A5 explains why).</p>
+</aside>
+<script>
+(function () {
+  var desc = {
+    "a1_industry_sources.html": ["Industry sources", "Copper supply, ore grades, carbon rules and procurement benchmarks — each with its source."],
+    "a2_hindalco_reference.html": ["Hindalco and Novelis reference", "Revenue, spend, segments, scrap, copper and capex figures with links to the filings."],
+    "a3_six_domain_evidence.html": ["Six buying decisions — the evidence", "What the filings say about each of the six decisions."],
+    "a4_macro.html": ["Copper and aluminium market", "The copper ore shortfall, ten years of metal prices and the demand drivers."],
+    "a5_how_numbers_built.html": ["How the numbers are built", "The money-flow totals, the 1% sum, the value rule and how agents were scored."],
+    "a6_agent_catalogue.html": ["All twelve agents", "What each one reads, what it prepares, who approves it and its value lever."],
+    "a7_plant_floor.html": ["Next horizon: plant floor to purchasing", "How a plant equipment alert can turn into an approved spare-part order."]
+  };
+  var list = (window.HINDALCO_DECK && window.HINDALCO_DECK.appendix) || [];
+  var host = document.getElementById("ap-list"), html = "";
+  list.forEach(function (p) {
+    if (p.f === "a0_appendix.html") return;
+    var m = /^(A\d+)/.exec(p.t || ""); var code = m ? m[1] : "";
+    var d = desc[p.f] || [p.t, ""];
+    html += '<a class="ap-row" href="' + p.f + '"><span class="n">' + code + '</span><span><span class="t">' + d[0] + '</span><span class="d">' + d[1] + '</span></span><span class="ar">→</span></a>';
+  });
+  host.innerHTML = html;
+})();
+</script>
+</body>
+</html>
