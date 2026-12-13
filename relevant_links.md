@@ -1,6 +1,6 @@
 # Hindalco Procurement Narrative v1 — Relevant Links
 
-> **Live GitHub Pages (public):** Deployed from `amandeepsinghs-cyber/hindalco` (`main` branch, commit: *hindalco procurement narrative v1*).
+> **Live GitHub Pages (public):** Deployed from `amandeepsinghs-cyber/hindalco` (`main` branch, latest commit: *hindalco procurement narrative v1.1*).
 > **Keys inside deck:** `←` `→` navigate · `N` speaker notes · `T` dark/light theme · top-left Google Cloud logo = Cover.
 
 ---
@@ -10,16 +10,16 @@
 | What | Live Link |
 |---|---|
 | **Start the briefing (Cover · Slide 01)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/01_cover.html |
-| **Briefing map (All 22 slides + 8 appendix pages)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/ |
+| **Briefing map (all 21 slides + appendix A1–A11)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/ |
 | **Where the money moves (Sankey · Slide 03)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/03_money_flow.html |
 | **Six buying decisions (Slide 06)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/06_six_decisions.html |
 | **Interactive agent demo (Slide 09)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/09_demo.html |
 | **Workforce & Workflows — Build Priority (Slide 11)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/11_persona_map.html |
 | **Workforce & Workflows — Value Map · ₹1,079 Cr (Slide 11)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/11_persona_map.html?view=value |
 | **Role Profile Drill-Down (15 roles · 97 multi-lever agents)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/11a_role_profile.html |
-| **Twelve agents ranked · 2×2 Priorities (Slide 20)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/18b_priorities.html |
-| **100-Day PoV & Transformation Roadmap (Slide 21)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/19b_engagement_v2.html |
-| **Three Decisions Today · The Ask (Slide 22)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/20b_ask_v2.html |
+| **Which agents first — prioritised by value and ease (Slide 19)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/18c_priorities_v2.html |
+| **100-Day PoV & Transformation Roadmap (Slide 20)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/19b_engagement_v2.html |
+| **Three Decisions Today · The Ask (Slide 21)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/20b_ask_v2.html |
 
 ---
 
@@ -30,6 +30,10 @@
 | **Appendix Index (A0)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/a0_appendix.html |
 | **A5 · How the Numbers Are Built (Reconciliation to 1% = ₹2,352 cr)** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/a5_how_numbers_built.html |
 | **A6 · Full 12-Agent Catalogue** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/a6_agent_catalogue.html |
+| **A8 · Twelve agents ranked — detail** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/18b_priorities.html |
+| **A9 · Find · Build · Prove** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/11b_value_proof.html |
+| **A10 · 100 days to proof — detail** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/19_100_days.html |
+| **A11 · The ask — detail** | https://amandeepsinghs-cyber.github.io/hindalco/v2/pages/20_ask.html |
 | **Audited FY26 Data Tables** | https://amandeepsinghs-cyber.github.io/hindalco/v2/data_tables.html |
 
 ---
