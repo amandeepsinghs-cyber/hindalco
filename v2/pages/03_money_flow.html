@@ -48,8 +48,8 @@
 <body>
 <section class="bx"><div class="bx-in">
   <div class="bx-kick"><i></i>ACT I · WHY PROCUREMENT // WHERE EVERY RUPEE GOES · FY26</div>
-  <h1 class="hx-h1">85.5% of Hindalco's revenue goes to <span class="au-display-grad">what it buys from others</span></h1>
-  <p class="hx-lede" style="max-width:none">Hindalco spends <b style="color:var(--sk-buy)">₹2,35,198 cr</b> a year on metal, ore, coal, services and power from suppliers — so every <b>1% better buying is worth ₹2,352 cr</b>, or <b>+6.2% EBITDA</b>.</p>
+  <h1 class="hx-h1">85.5% of Hindalco's revenue flows to suppliers &amp; energy — <span class="au-display-grad">1% better execution = +6.2% EBITDA</span></h1>
+  <p class="hx-lede" style="max-width:none">Hindalco spends <b style="color:var(--sk-buy)">₹2,35,198 cr</b> a year on metal, ore, coal, services and power from suppliers — <b>1% of that is ₹2,352 cr</b>.</p>
 
   <div class="hx-card sk-card">
     <svg class="sankey" id="sankey" viewBox="0 0 1472 470" role="img" aria-label="FY26 money-flow diagram: where Hindalco's money comes from and where it goes">
@@ -128,7 +128,7 @@
   }
 
   /* Layout (v1 columns) */
-  var H = 396, k = H / TOT;
+  var H = 356, k = H / TOT;
   var LX = 280, SX = 497, SW = 26, OX = 756, MX = 1022;
   var gL = [20, 20, 16, 12], gR = [44, 16, 15, 15, 18], gM = [18, 18];
   var hL = IN.map(function (d) { return d.v * k; }), hR = OUT.map(function (d) { return d.v * k; }), hM = MAT.map(function (d) { return d.v * k; });
@@ -210,23 +210,8 @@
     txt(mlx, cy + 20, "sb mut", "start", d.s);
   });
 
-  /* The strategic callout from v1 (restored at the user's request): the procurement base and the 1% → +6.2% EBITDA message. */
-  var BX = 1182, BY = Math.max(mlast + 60, 330), BW = 286, BH = 150;
-  var box = el("rect", { x: BX, y: BY, width: BW, height: BH, rx: 10, "stroke-width": 1.5 });
-  box.setAttribute("style", "fill: color-mix(in srgb, var(--sk-al) 9%, transparent); stroke: var(--sk-al)");
-  txt(BX + 18, BY + 25, "k c-buy", "start", "PROCUREMENT & BOUGHT-IN BASE");
-  var bv = txt(BX + 18, BY + 50, "ink", "start", [["₹2,35,198 cr "], ["(85.5%)", "c-buy"]]);
-  bv.setAttribute("style", "font: 600 22px var(--font-display, 'Google Sans')");
-  bv.lastChild.setAttribute("style", "font-size:13px");
-  var ln = el("line", { x1: BX + 18, y1: BY + 64, x2: BX + BW - 18, y2: BY + 64 });
-  ln.setAttribute("style", "stroke: var(--border-subtle, #E2E6F0)");
-  var bk = txt(BX + 18, BY + 92, "c-al", "start", "1% → +6.2% EBITDA");
-  bk.setAttribute("style", "font: 600 25px var(--font-display, 'Google Sans')");
-  txt(BX + 18, BY + 115, "sb mut", "start", "Every 1% better execution (~₹2,352 cr)");
-  txt(BX + 18, BY + 134, "sb mut", "start", "expands Hindalco EBITDA by +6.2%.");
-
   /* Fit the viewBox to the drawing */
-  var bottom = Math.max(L0 + EL, R0 + ER, BY + BH) + 16;
+  var bottom = Math.max(L0 + EL, R0 + ER, mlast + 30) + 16;
   svg.setAttribute("viewBox", "0 0 1472 " + Math.ceil(bottom));
 })();
 </script>
