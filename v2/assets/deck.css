@@ -3,7 +3,8 @@
    Follows the O&G Aurora header/dock pattern, but as classes instead of inline styles. */
 
 body { margin: 0; background: var(--canvas); }
-.bx { padding-top: 86px; }
+.bx { padding-top: 86px; display: flex; flex-direction: column; justify-content: center; }
+.bx > .bx-in { width: 100%; }
 
 /* Header bar */
 .hx-top { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; gap: 14px;
