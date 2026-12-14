@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/deck.css">
 <script src="../assets/deck.js"></script>
 <style>
-  .ap { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr); gap: 64px; margin-top: 18px; align-items: start; }
+  .ap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.5fr); gap: 48px; margin-top: 18px; align-items: start; }
   .ap-read h3 { margin: 0 0 14px; font: 600 12px var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; color: var(--text-muted); }
   .ap-tag { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-subtle); align-items: baseline; }
   .ap-tag:last-of-type { border-bottom: 1px solid var(--border-subtle); }
@@ -21,14 +21,15 @@
   .ap-dt { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font: 600 15px var(--font-display); color: var(--blue-ink); text-decoration: none;
     padding: 10px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--g-blue) 35%, transparent); background: color-mix(in srgb, var(--g-blue) 6%, var(--surface)); }
   .ap-dt:hover { background: color-mix(in srgb, var(--g-blue) 12%, var(--surface)); }
-  .ap-list { display: flex; flex-direction: column; }
-  .ap-row { display: grid; grid-template-columns: 56px 1fr 24px; gap: 14px; align-items: center; padding: 7px 4px; border-top: 1px solid var(--border-subtle);
+  .ap-list { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 26px; align-content: start; }
+  .ap-row { display: grid; grid-template-columns: 48px 1fr 18px; gap: 14px; align-items: center; padding: 7px 4px; border-top: 1px solid var(--border-subtle);
     text-decoration: none; color: inherit; transition: background .15s ease, padding .15s ease; border-radius: 0; }
   .ap-row:last-child { border-bottom: 1px solid var(--border-subtle); }
   .ap-row:hover { background: var(--surface-sunk); padding-left: 12px; }
   .ap-row .n { font: 700 16px var(--font-mono); background: linear-gradient(90deg, var(--g-blue), var(--g-purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .ap-row .t { font: 600 16px/1.25 var(--font-display); color: var(--text); }
-  .ap-row .d { display: block; font: 400 13px/1.35 var(--font-body); color: var(--text-muted); margin-top: 2px; }
+  .ap-row .d { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 400 13px/1.35 var(--font-body); color: var(--text-muted); margin-top: 2px; }
+  .ap-row > span:nth-child(2) { min-width: 0; overflow: hidden; }
   .ap-row .ar { font: 600 16px var(--font-mono); color: var(--text-muted); }
   .ap-row:hover .ar { color: var(--blue-ink); }
 </style>
@@ -70,7 +71,15 @@
     "18b_priorities.html": ["Twelve agents ranked — detail", "Impact and ease scores for every agent, with filed pools and approvers."],
     "11b_value_proof.html": ["Find · Build · Prove", "How each agent's modelled value is confirmed, built and measured."],
     "19_100_days.html": ["100 days to proof — detail", "Week-by-week gates, quick-win agents and their approvers."],
-    "20_ask.html": ["The ask — detail", "Sponsor, data and CFO gate, with what each side brings."]
+    "20_ask.html": ["The ask — detail", "Sponsor, data and CFO gate, with what each side brings."],
+    "07_seams.html": ["Gaps between systems", "Why money leaks when small errors line up across systems."],
+    "08_what_an_agent_does.html": ["What an agent does", "Capture, think, reason, act — and a named person decides."],
+    "15_models.html": ["Model orchestration", "Match each step to the smallest model that clears its quality bar."],
+    "16_govern.html": ["Governance", "Identity, registry, guardrails, human approval and audit on every agent."],
+    "17_surface.html": ["Where people meet the agent", "Gemini Enterprise, custom apps and inside the ERP."],
+    "17b_resilience.html": ["Structural resilience", "Agents brace the gaps in workflows and workforce."],
+    "18_why_google.html": ["Why Google Cloud", "The six-layer AI stack behind the agents."],
+    "18c_priorities_v2.html": ["Which agents first", "Prioritised by value and ease — four agents to start with."]
   };
   var list = (window.HINDALCO_DECK && window.HINDALCO_DECK.appendix) || [];
   var host = document.getElementById("ap-list"), html = "";

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/deck.css">
 <script src="../assets/deck.js"></script>
 <style>
-  .ld-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, .84fr); gap: 18px; align-items: stretch; }
+  .ld-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
   /* left: the official six-layer animation on a flat dark panel (same in both themes) */
   .ld-stack { position: relative; background: var(--g-grey-1200, #121317); border-radius: 22px; padding: 18px 22px 14px; color: #E3E3E3; overflow: hidden; }
   .ld-stack .k, .ld-mq .k, .ld-hz .k { font: 600 12px var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
@@ -51,6 +51,12 @@
   .hz-i span { display: block; font: 400 14px/1.45 var(--font-body); color: var(--text-muted); }
   .ld-disc { margin-top: 12px; font-size: 12px; line-height: 1.4; color: var(--text-dim); }
   html.theme-dark .ld-stack { border: 1px solid var(--border-subtle); background: #0B0C0F; }
+  .hz-bar { margin-top: 12px; display: flex; justify-content: flex-start; }
+  .hz-btn { font: 600 14px var(--font-display); color: var(--blue-ink); background: color-mix(in srgb, var(--g-blue) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--g-blue) 30%, transparent); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .hz-btn span { display: inline-block; transition: transform .2s; }
+  .hz-btn[aria-expanded="true"] span { transform: rotate(90deg); }
+  .hz-pop { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); width: min(560px, 92vw); z-index: 1200; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; box-shadow: 0 18px 50px rgba(18,19,23,.22); padding: 6px 18px 4px; }
+  .hz-pop[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -79,6 +85,10 @@
       <div class="ld-cite">Gartner, Magic Quadrant for Enterprise AI Assistants, Max Goss, Jason Wong, Olga Martí, Justin Tung, Cory Decker, 2 September 2026.</div>
     </div>
 
+  </div>
+
+  <div class="hz-bar"><button type="button" class="hz-btn" id="hzBtn" aria-expanded="false">What this means for Hindalco <span>▸</span></button></div>
+  <div class="hz-pop" id="hzPop" hidden>
     <div class="ld-hz">
       <div class="k"><i></i>What this means for Hindalco</div>
       <div class="hz-i" style="color:var(--g-blue)">
@@ -131,10 +141,19 @@
 })();
 </script>
 
+<script>(function(){var b=document.getElementById("hzBtn"),p=document.getElementById("hzPop");b.addEventListener("click",function(e){e.stopPropagation();var o=p.hidden;p.hidden=!o;b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",function(e){if(!p.hidden&&!p.contains(e.target)){p.hidden=true;b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){p.hidden=true;b.setAttribute("aria-expanded","false");}});if(location.hash==="#hindalco"){p.hidden=false;b.setAttribute("aria-expanded","true");}})();</script>
+
 <aside class="notes"><h4>Speaker notes</h4>
   <p><b>Say:</b> To move AI into production across a business like Hindalco, you need to remove the friction of joining many tools together. Google Cloud is the only provider with a complete, first-party AI stack — researched, engineered and run in-house — from the chips up to the agents your buyers use. Every layer is designed to work as one system.</p>
   <p><b>Then:</b> And independent analysts agree — Gartner named Google a Leader in the 2026 Magic Quadrant for Enterprise AI Assistants. (Point to the Leaders quadrant; do not paraphrase beyond the citation.)</p>
   <p><b>Bring it home:</b> For Hindalco this means four things — the agents sit on top of your ERP, nothing is ripped out; data can stay in India in our Mumbai and Delhi regions; every recommendation and approval is logged; and the whole thing is one stack from one partner.</p>
+  <p><b>What this means for Hindalco (also behind the button at the bottom of the slide):</b></p>
+  <ul>
+    <li><b>Agents sit above your ERP</b> — no rip-and-replace. Your ERP stays the system of record; agents read from it and hand back approved results.</li>
+    <li><b>Your data stays in India</b> — Google Cloud runs regions in Mumbai and Delhi, so records and models can be kept in the country.</li>
+    <li><b>Every decision is logged</b> — what the agent read, what it proposed and who approved it, kept for audit.</li>
+    <li><b>One stack, one partner</b> — Gemini, Vertex AI, ADK, BigQuery and Gemini Enterprise are built to work together.</li>
+  </ul>
   <p><b>If asked for customer results:</b> we will share named, public case studies separately; we are not quoting unnamed figures here. The proof that matters is the Week 6 test on Hindalco's own records.</p>
   <p><b>Note:</b> the Gartner disclaimer must stay on the page whenever the graphic is shown.</p>
 </aside>
