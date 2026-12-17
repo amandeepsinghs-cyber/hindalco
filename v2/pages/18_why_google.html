@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/deck.css">
 <script src="../assets/deck.js"></script>
 <style>
-  .ld-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  .ld-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; align-items: stretch; }
   /* left: the official six-layer animation on a flat dark panel (same in both themes) */
   .ld-stack { position: relative; background: var(--g-grey-1200, #121317); border-radius: 22px; padding: 18px 22px 14px; color: #E3E3E3; overflow: hidden; }
   .ld-stack .k, .ld-mq .k, .ld-hz .k { font: 600 12px var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
@@ -36,8 +36,8 @@
   .ld-mq .k { color: var(--text-dim); }
   .ld-mq .k img { height: 17px; width: auto; margin-left: auto; }
   html.theme-dark .ld-mq .k img { background: #fff; border-radius: 5px; padding: 3px 6px; height: 22px; }
-  .ld-mq figure { margin: 8px 0 0; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
-  .ld-mq figure img { max-height: 392px; max-width: 100%; width: auto; display: block; border-radius: 6px; }
+  .ld-mq figure { margin: 4px 0 0; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .ld-mq figure img { max-height: 500px; max-width: 100%; width: auto; display: block; border-radius: 6px; }
   .ld-cite { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--text-muted); }
   /* right: what it means for Hindalco */
   .ld-hz { display: flex; flex-direction: column; padding: 18px 4px 6px 6px; }
@@ -57,13 +57,14 @@
   .hz-btn[aria-expanded="true"] span { transform: rotate(90deg); }
   .hz-pop { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); width: min(560px, 92vw); z-index: 1200; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 18px; box-shadow: 0 18px 50px rgba(18,19,23,.22); padding: 6px 18px 4px; }
   .hz-pop[hidden] { display: none; }
+  @media (max-height: 960px) { .ld-mq figure img { max-height: 400px; } }
 </style>
 </head>
 <body>
 <section class="bx"><div class="bx-in">
   <div class="bx-kick"><i></i>ACT V · BUILD &amp; GOVERN // WHY GOOGLE CLOUD</div>
-  <h1 class="hx-h1">Why Google Cloud — <span class="au-display-grad">the full AI stack, built in-house</span></h1>
-  <p class="hx-lede">Google Cloud is the only provider to offer first-party solutions across the entire AI stack. And independent analysts agree: <b>Google is a Leader in the 2026 Gartner® Magic Quadrant™ for Enterprise AI Assistants.</b></p>
+  <h1 class="hx-h1">Google Cloud is the only provider with the <span class="au-display-grad">full AI stack, <span style="white-space:nowrap">built in&#8209;house</span></span></h1>
+  <p class="hx-lede">Independent analysts agree: <b>Google is a Leader in the 2026 Gartner® Magic Quadrant™ for Enterprise AI Assistants.</b></p>
 
   <div class="ld-grid">
     <div class="ld-stack">

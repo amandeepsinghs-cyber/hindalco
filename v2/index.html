@@ -52,7 +52,7 @@
   var D = window.HINDALCO_DECK, acts = {}, order = [];
   D.main.forEach(function(p, i){ if(!acts[p.act]){acts[p.act]=[];order.push(p.act);} acts[p.act].push({n:i+1,p:p}); });
   var titles = {
-    "I · WHY PROCUREMENT":"Act I · Why procurement", "II · WHERE VALUE LEAKS":"Act II · Where value leaks",
+    "I · WHY THE SUPPLY CHAIN":"Act I · Why the supply chain", "II · WHERE VALUE LEAKS":"Act II · Where value leaks",
     "III · WHAT AN AGENT IS":"Act III · What an agent is", "IV · THE WORKFORCE":"Act IV · The workforce",
     "V · BUILD & GOVERN":"Act V · Build & govern", "VI · THE ASK":"Act VI · The ask" };
   var cap = function(s){ return (s.charAt(0) + s.slice(1).toLowerCase()).replace(/\bai\b/, "AI").replace("google cloud", "Google Cloud"); };

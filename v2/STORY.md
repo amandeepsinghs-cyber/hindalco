@@ -19,7 +19,7 @@ Hindalco spends 85.5% of its revenue buying things, and that share keeps rising.
 | 05 | Each business buys different things, in different ways | Novelis buys scrap well; India Copper settles imported ore; India Aluminium leaks in coal, contractors and projects. | "So where exactly does value sit?" |
 | **ACT II · WHERE VALUE LEAKS** | | | |
 | 06 ★ | Six buying decisions hold the value — five happen before any invoice | Procurement is deciding when, at what price, from whom, how to hedge and how material moves, and only then checking the bill. | "Why don't today's systems catch these?" |
-| 07 ★ | Money leaks when small errors line up — each harmless on its own | One image (Swiss cheese). People stitch facts from many systems by hand; one slip is harmless, several lined up lose money. McKinsey 1–3% and the examples are in the speaker notes. | "So what exactly is an agent?" |
+| 07 ★ (moved to appendix A18, 17 Dec 2026) | Money leaks when small errors line up — each harmless on its own | One image (Swiss cheese). People stitch facts from many systems by hand; one slip is harmless, several lined up lose money. McKinsey 1–3% and the examples are in the speaker notes. | "So what exactly is an agent?" |
 | **ACT III · WHAT AN AGENT IS** | | | |
 | 08 ★ | An agent prepares the decision — a named person makes it | Five plain verbs; the ERP stays; the agent never approves, never posts before approval, never guesses a number. | "Let me show you one." |
 | 09 ★ | Coal bid advisor: how much should we bid? | Seven questions with sources attached → a bid ceiling → the Coal Head decides → audit record. Tabs: capex bid checker, bill & settlement checker. Labelled simulation. | "That was one agent." |

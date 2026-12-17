@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Where the money leaks — plan, source, make, deliver | Hindalco × Google Cloud</title>
+<title>Savings in every area of the supply chain — the five SCOR areas | Hindalco × Google Cloud</title>
+<meta name="description" content="Hindalco's supply chain on the SCOR model: money can be saved at each step — Plan, Source, Make, Deliver and Return — using agentic transformation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../assets/styles.css">
@@ -12,185 +13,268 @@
 <link rel="stylesheet" href="../assets/deck.css">
 <script src="../assets/deck.js"></script>
 <style>
-  /* The supply chain as one pipe. Money enters on the left (what Hindalco buys),
-     flows through Plan → Source → Make → Deliver, and drips out at every stage.
-     Palette: the deck's Gemini blue→violet for the flow, its coral (#EE4D5D) for leaks. */
-  .vc { --p1:#217BFE; --p2:#078EFB; --p3:#7C8CF2; --p4:#AC87EB; --leak:#EE4D5D; }
-  html.theme-dark .vc { --p3:#8D9BFF; }
+  /* A living supply chain: money flows along one river through the five SCOR areas,
+     and a little of it peels away (coral) at every area. One area is in focus at a time. */
+  .fl { --b1:#217BFE; --b2:#078EFB; --v1:#7C8CF2; --v2:#AC87EB; --leak:#EE4D5D;
+        --glass: rgba(255,255,255,.72); --glass-line: rgba(255,255,255,.9); --ink-soft: rgba(18,19,23,.06); }
+  html.theme-dark .fl { --glass: rgba(26,28,34,.66); --glass-line: rgba(255,255,255,.08); --ink-soft: rgba(255,255,255,.05); }
 
-  /* ── hero: the pipe ───────────────────────────────────────────── */
-  .vc-hero { position: relative; height: 150px; margin-top: 0; }
-  .vc-pipe { position: absolute; left: 0; right: 0; top: 70px; height: 16px; border-radius: 999px;
-    background: linear-gradient(90deg, var(--p1), var(--p2) 38%, var(--p3) 64%, var(--p4));
-    box-shadow: 0 8px 28px color-mix(in srgb, var(--p2) 28%, transparent); overflow: hidden; }
-  .vc-pipe::after { content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(90deg, transparent 0 70px, rgba(255,255,255,.0) 70px, rgba(255,255,255,.45) 84px, rgba(255,255,255,0) 98px, transparent 98px 120px);
-    animation: vc-flow 3s linear infinite; }
-  @keyframes vc-flow { to { background-position: 120px 0; } }
-  .vc-pipe::before { content: ""; position: absolute; right: -2px; top: 50%; width: 0; height: 0; }
+  .fl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .fl-head .hx-lede { margin-bottom: 0; max-width: 760px; }
 
-  .vc-cap { position: absolute; top: 8px; font: 600 11.5px var(--font-mono); letter-spacing: 1.4px; color: var(--text-dim); }
-  .vc-cap b { display: block; margin-top: 4px; font: 700 24px/1 var(--font-display); letter-spacing: -.6px; color: var(--text); }
-  .vc-cap.in { left: 0; }
-  .vc-cap.out { right: 0; text-align: right; }
-  .vc-cap.out b { font-size: 16px; letter-spacing: -.2px; color: var(--text-muted); font-weight: 600; margin-top: 8px; }
+  /* ── stage: aurora + river ─────────────────────────────── */
+  .fl-stage { position: relative; height: clamp(250px, 30vh, 330px); margin: 10px -40px 0; isolation: isolate; }
+  .fl-aura { position: absolute; inset: -10% 0 -20%; z-index: -1; pointer-events: none; filter: blur(60px); opacity: .55; }
+  .fl-aura i { position: absolute; border-radius: 50%; animation: fl-drift 18s ease-in-out infinite alternate; }
+  .fl-aura i:nth-child(1) { left: 6%;  top: 25%; width: 34%; height: 70%; background: radial-gradient(closest-side, rgba(33,123,254,.55), transparent); }
+  .fl-aura i:nth-child(2) { left: 36%; top: 5%;  width: 30%; height: 80%; background: radial-gradient(closest-side, rgba(7,142,251,.40), transparent); animation-delay: -6s; }
+  .fl-aura i:nth-child(3) { left: 62%; top: 20%; width: 34%; height: 75%; background: radial-gradient(closest-side, rgba(172,135,235,.50), transparent); animation-delay: -11s; }
+  html.theme-dark .fl-aura { opacity: .35; }
+  @keyframes fl-drift { to { transform: translate3d(4%, -6%, 0) scale(1.08); } }
 
-  .vc-nodes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 0 0 0 0; }
-  .vc-node { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-  .vc-node .lbl { height: 40px; display: flex; align-items: flex-start; font: 700 12.5px var(--font-mono); letter-spacing: 2px; color: var(--c); }
-  .vc-node .dot { position: relative; z-index: 2; width: 76px; height: 76px; margin-top: 0; border-radius: 50%;
-    background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--c);
-    box-shadow: 0 0 0 3px var(--c), 0 0 0 10px color-mix(in srgb, var(--c) 12%, transparent), 0 12px 30px color-mix(in srgb, var(--c) 30%, transparent);
-    transition: transform .25s, box-shadow .25s; }
-  .vc-node .dot svg { width: 32px; height: 32px; }
-  /* leak drops falling from under the pipe */
-  .vc-drops { position: absolute; top: 84px; left: calc(50% + 50px); width: 40px; height: 66px; pointer-events: none; }
-  .vc-drops i { position: absolute; top: 0; width: 9px; height: 12px; background: var(--leak);
-    border-radius: 50% 50% 50% 50% / 62% 62% 40% 40%; opacity: 0; animation: vc-drip 2.6s ease-in infinite; }
-  .vc-drops i:nth-child(1) { left: 2px;  animation-delay: 0s; }
-  .vc-drops i:nth-child(2) { left: 16px; animation-delay: .9s; }
-  .vc-drops i:nth-child(3) { left: 30px; animation-delay: 1.7s; }
-  @keyframes vc-drip { 0% { transform: translateY(0) scale(.5); opacity: 0; } 12% { opacity: .95; transform: translateY(2px) scale(1); }
-                       85% { opacity: .9; } 100% { transform: translateY(54px) scale(.9); opacity: 0; } }
+  .fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .fl-flow { stroke-dasharray: 2 26; animation: fl-dash 1.6s linear infinite; }
+  @keyframes fl-dash { to { stroke-dashoffset: -28; } }
 
-  /* ── stage cards ──────────────────────────────────────────────── */
-  .vc-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .vc-card { position: relative; padding: 18px 20px 16px; border-radius: 18px; background: var(--surface);
-    border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;
-    transition: opacity .25s, transform .25s, box-shadow .25s, border-color .25s; cursor: pointer; overflow: hidden; }
-  .vc-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c); }
-  .vc-card h3 { margin: 0; font: 700 26px/1 var(--font-display); letter-spacing: -.5px; color: var(--text); }
-  .vc-card .dec { margin-top: -4px; font: 500 15.5px/1.35 var(--font-body); color: var(--text-muted); }
-  .vc-card .dec b { color: var(--c); font-weight: 600; }
-  .vc-lk-h { display: flex; align-items: center; gap: 7px; font: 600 11.5px var(--font-mono); letter-spacing: 1.4px; color: var(--leak); }
-  .vc-lk-h svg { width: 12px; height: 14px; }
-  .vc-lk { list-style: none; margin: -4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-  .vc-lk li { position: relative; padding-left: 14px; font: 400 14.5px/1.4 var(--font-body); color: var(--text); }
-  .vc-lk li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--leak); }
-  .vc-ag { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; gap: 6px; }
-  .vc-ag span { font: 500 12.5px/1.2 var(--font-body); padding: 5px 10px; border-radius: 999px; color: var(--text);
-    background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
-  .vc-ag span.next { color: var(--text-muted); background: transparent; border-style: dashed; border-color: var(--border-subtle); }
 
-  /* focus: hover or click a stage, the rest step back */
-  .vc.has-focus .vc-card { opacity: .42; }
-  .vc.has-focus .vc-node { opacity: .5; }
-  .vc.has-focus .vc-card.on { opacity: 1; transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 45%, transparent);
-    box-shadow: 0 16px 40px color-mix(in srgb, var(--c) 22%, transparent); }
-  .vc.has-focus .vc-node.on { opacity: 1; }
-  .vc-node.on .dot { transform: scale(1.08); }
-  .vc-node.on .vc-drops i { animation-duration: 1.5s; }
+  /* glass pods sitting on the river */
+  .fl-pod { position: absolute; transform: translate(-50%, -50%); z-index: 2; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+  .fl-pod .core { display: flex; align-items: center; gap: 10px; padding: 10px 18px 10px 10px; border-radius: 999px;
+    background: var(--glass); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: inset 0 0 0 1px var(--glass-line), 0 10px 30px -10px rgba(18,19,23,.25);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+  .fl-pod .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--font-mono); color: #FFF; background: var(--c); }
+  .fl-pod .nm { font: 600 18px var(--font-display); letter-spacing: -.3px; color: var(--text); }
+  .fl-pod .ring { position: absolute; inset: -7px; border-radius: 999px; opacity: 0; transition: opacity .5s;
+    background: conic-gradient(from var(--a, 0deg), var(--b1), var(--v2), var(--leak), var(--b1)); z-index: -1;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 2px;
+    animation: fl-spin 4s linear infinite; }
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes fl-spin { to { --a: 360deg; } }
+  .fl-pod.on .core { transform: scale(1.12); box-shadow: inset 0 0 0 1px var(--glass-line), 0 18px 44px -12px color-mix(in srgb, var(--c) 60%, transparent); }
+  .fl-pod.on .ring { opacity: 1; }
+  .fl-pod:focus-visible { outline: none; } .fl-pod:focus-visible .core { box-shadow: 0 0 0 3px var(--b1); }
 
-  /* closing line */
-  .vc-close { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 14px;
-    font: 400 16px/1.45 var(--font-body); color: var(--text-muted); text-align: center; }
-  .vc-close b { color: var(--text); font-weight: 600; }
-  .vc-close .eq { font: 600 13px var(--font-mono); letter-spacing: 1px; padding: 6px 12px; border-radius: 999px; color: var(--text);
-    background: var(--surface); border: 1px solid var(--border-subtle); white-space: nowrap; }
-  .vc-close .eq em { font-style: normal; background: var(--gemini-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* ── focus panel ───────────────────────────────────────── */
+  .fl-panel { position: relative; margin-top: 4px; border-radius: 28px; padding: 30px 36px 28px;
+    background: var(--glass); backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: inset 0 0 0 1px var(--glass-line), 0 30px 80px -40px rgba(33,123,254,.35); overflow: hidden; }
+  .fl-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(600px 220px at var(--gx, 10%) 0%, color-mix(in srgb, var(--c, #217BFE) 14%, transparent), transparent 70%);
+    transition: background .8s; }
+  .fl-prog { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
+  .fl-prog button { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+  .fl-prog .bar { height: 4px; border-radius: 99px; background: var(--ink-soft); overflow: hidden; }
+  .fl-prog .bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--b1), var(--v2)); }
+  .fl-prog button.done .bar i { width: 100%; opacity: .45; }
+  .fl-prog button.on .bar i { width: var(--p, 0%); opacity: 1; }
+  .fl-prog .lb { font: 600 11px var(--font-mono); letter-spacing: 1.5px; color: var(--text-dim); text-transform: uppercase; transition: color .3s; }
+  .fl-prog button.on .lb { color: var(--text); }
 
-  @media (prefers-reduced-motion: reduce) { .vc-pipe::after, .vc-drops i { animation: none; } .vc-drops i { opacity: .8; } }
+  .fl-body { display: grid; grid-template-columns: 1fr 1.35fr 1.25fr; gap: 44px; align-items: start; }
+  .fl-body > * { transition: opacity .45s, transform .55s cubic-bezier(.2,.8,.2,1), filter .45s; }
+  .fl-body.swap > * { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  .fl-body.swap > :nth-child(2) { transition-delay: .04s; } .fl-body.swap > :nth-child(3) { transition-delay: .08s; }
+
+  .fl-title .k { font: 600 12px var(--font-mono); letter-spacing: 1.6px; color: var(--c); }
+  .fl-title h2 { margin: 6px 0 10px; font: 700 clamp(44px, 4.4vw, 64px)/0.95 var(--font-display); letter-spacing: -2.2px; color: var(--text); }
+  .fl-title p { margin: 0; font: 400 15.5px/1.5 var(--font-body); color: var(--text-muted); max-width: 340px; }
+
+  .fl-leaks { display: flex; flex-direction: column; gap: 16px; padding-top: 4px; }
+  #fl-l { display: flex; flex-direction: column; gap: 16px; }
+  .fl-leaks .h, .fl-agents .h { font: 600 11px var(--font-mono); letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-dim); }
+  .fl-leaks .h { color: var(--leak); }
+  .fl-leak { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .fl-leak .ix { margin-top: 9px; padding-top: 6px; border-top: 2px solid var(--leak); font: 600 11.5px var(--font-mono); letter-spacing: 1px; color: var(--leak); }
+  .fl-leak p { margin: 0; font: 500 clamp(19px, 1.55vw, 23px)/1.32 var(--font-display); letter-spacing: -.35px; color: var(--text); }
+
+  .fl-agents { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+  .fl-agents ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .fl-agents li { display: flex; align-items: center; gap: 10px; font: 500 15px var(--font-body); color: var(--text); }
+  .fl-agents li::before { content: ""; width: 8px; height: 8px; border-radius: 3px; background: var(--c); transform: rotate(45deg); flex: none; }
+  .fl-agents ul.many { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+  .fl-agents li.next { color: var(--text-muted); font-style: italic; }
+  .fl-agents li.next::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-dim); }
+
+  /* ── footer line: Enable + the equation ────────────────── */
+  .fl-foot { margin-top: 18px; display: flex; justify-content: center; }
+  .fl-enable { display: flex; align-items: center; gap: 14px; font: 400 15px/1.4 var(--font-body); color: var(--text-muted); }
+  .fl-enable .k { padding: 5px 10px; border-radius: 8px; font: 700 11.5px var(--font-mono); letter-spacing: 1.8px; color: var(--blue-ink); background: color-mix(in srgb, #217BFE 10%, transparent); }
+  .fl-enable b { color: var(--text); font-weight: 600; }
+
+  @media (max-width: 1100px) {
+    .fl-head { flex-direction: column; align-items: flex-start; }
+    .fl-body { grid-template-columns: 1fr; gap: 22px; } .fl-foot { grid-template-columns: 1fr; }
+    .fl-pod .nm { display: none; } .fl-pod .core { padding: 6px; }
+  }
+  @media (max-height: 940px) and (min-width: 1101px) {
+    .fl-stage { height: 220px; } .fl-panel { padding: 22px 30px 22px; } .fl-prog { margin-bottom: 16px; }
+    .fl-title h2 { font-size: 46px; } .fl-leak p { font-size: 18.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fl-aura i, .fl-flow, .fl-pod .ring { animation: none; }
+    .fl-body > * { transition: none; }
+  }
 </style>
 </head>
 <body>
-<section class="bx"><div class="bx-in vc">
-  <div class="bx-kick"><i></i>ACT II · WHERE VALUE LEAKS // ACROSS THE SUPPLY CHAIN</div>
-  <h1 class="hx-h1">Money leaks across the whole supply chain — <span class="au-display-grad">plan, source, make, deliver</span></h1>
-  <p class="hx-lede">Procurement sets the price. Planning, the plants and logistics decide how much is bought, when and in what mix. A slip at any stage shows up in the same bill.</p>
+<section class="bx"><div class="bx-in fl" id="fl">
+  <div class="fl-head">
+    <div>
+      <div class="bx-kick"><i></i>ACT II · WHERE VALUE LEAKS // THE SCOR SUPPLY-CHAIN MODEL</div>
+      <h1 class="hx-h1">Money can be saved at each step of the supply chain<br> using <span class="au-display-grad">Agentic Transformation</span></h1>
+    </div>
+  </div>
+  <p class="hx-lede">Procurement sets the price. Planning, the plants and logistics set how much is bought, when and in what mix. Agents working across all five areas can move both.</p>
 
-  <div class="vc-hero" aria-hidden="true">
-    <div class="vc-cap in">MONEY IN<b>₹2,35,198 cr</b></div>
-    <div class="vc-cap out">OUT<b>To customers</b></div>
-    <div class="vc-pipe"></div>
-    <div class="vc-nodes">
-      <div class="vc-node" data-s="1" style="--c:var(--p1)"><div class="lbl">01 · PLAN</div><div class="dot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></svg></div>
-        <div class="vc-drops"><i></i><i></i><i></i></div></div>
-      <div class="vc-node" data-s="2" style="--c:var(--p2)"><div class="lbl">02 · SOURCE</div><div class="dot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
-        <div class="vc-drops"><i></i><i></i><i></i></div></div>
-      <div class="vc-node" data-s="3" style="--c:var(--p3)"><div class="lbl">03 · MAKE</div><div class="dot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V5h4v16z"/><path d="M3 21h18"/></svg></div>
-        <div class="vc-drops"><i></i><i></i><i></i></div></div>
-      <div class="vc-node" data-s="4" style="--c:var(--p4)"><div class="lbl">04 · DELIVER</div><div class="dot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
-        <div class="vc-drops"><i></i><i></i><i></i></div></div>
+  <div class="fl-stage" id="fl-stage">
+    <div class="fl-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg class="fl-svg" id="fl-svg" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="fl-g" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#217BFE"/><stop offset=".35" stop-color="#078EFB"/>
+          <stop offset=".7" stop-color="#7C8CF2"/><stop offset="1" stop-color="#AC87EB"/>
+        </linearGradient>
+        <filter id="fl-blur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <path d="M 120 170 C 300 60, 470 60, 560 140 S 760 250, 880 160 S 1080 50, 1190 120 S 1400 230, 1500 150" fill="none" stroke="url(#fl-g)" stroke-width="30" stroke-linecap="round" opacity=".22" filter="url(#fl-blur)"/>
+      <path id="fl-path" d="M 120 170 C 300 60, 470 60, 560 140 S 760 250, 880 160 S 1080 50, 1190 120 S 1400 230, 1500 150" fill="none" stroke="url(#fl-g)" stroke-width="9" stroke-linecap="round"/>
+      <path class="fl-flow" d="M 120 170 C 300 60, 470 60, 560 140 S 760 250, 880 160 S 1080 50, 1190 120 S 1400 230, 1500 150" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <g id="fl-dots"></g>
+    </svg>
+    <div id="fl-pods"></div>
+  </div>
+
+  <div class="fl-panel" id="fl-panel">
+    <div class="fl-prog" id="fl-prog" role="tablist"></div>
+    <div class="fl-body" id="fl-body">
+      <div class="fl-title"><div class="k" id="fl-k"></div><h2 id="fl-h"></h2><p id="fl-d"></p></div>
+      <div class="fl-leaks"><div class="h">Where money is lost today</div><div id="fl-l"></div></div>
+      <div class="fl-agents"><div class="h">Agents in this deck</div><ul id="fl-a"></ul></div>
     </div>
   </div>
 
-  <div class="vc-cards">
-    <div class="vc-card" data-s="1" style="--c:var(--p1)">
-      <h3>Plan</h3>
-      <div class="dec">Decides <b>how much, when, what mix</b></div>
-      <div class="vc-lk-h"><svg viewBox="0 0 12 14"><path d="M6 0C6 0 0 6.6 0 9.6A6 6 0 0 0 12 9.6C12 6.6 6 0 6 0z" fill="currentColor"/></svg>WHERE MONEY LEAKS</div>
-      <ul class="vc-lk">
-        <li>Coal stock runs low before the monsoon — distress e-auction buys at a premium</li>
-        <li>Wrong scrap and ore mix raises the metal bill</li>
-        <li>Over-stocked spares and metal lock up cash</li>
-      </ul>
-      <div class="vc-ag"><span>Coal bid advisor</span><span>Scrap &amp; ore mix advisor</span><span>Spares de-duplicator</span></div>
-    </div>
-    <div class="vc-card" data-s="2" style="--c:var(--p2)">
-      <h3>Source</h3>
-      <div class="dec">Decides <b>price, supplier, terms, hedges</b></div>
-      <div class="vc-lk-h"><svg viewBox="0 0 12 14"><path d="M6 0C6 0 0 6.6 0 9.6A6 6 0 0 0 12 9.6C12 6.6 6 0 6 0z" fill="currentColor"/></svg>WHERE MONEY LEAKS</div>
-      <ul class="vc-lk">
-        <li>Paying above should-cost on bids and tail spend</li>
-        <li>Weak terms and unhedged price exposure</li>
-        <li>Bills paid that don't match the contract</li>
-      </ul>
-      <div class="vc-ag"><span>Capex bid checker</span><span>Tail-spend negotiator</span><span>Hedge-match watcher</span><span>Tariff &amp; premium shield</span></div>
-    </div>
-    <div class="vc-card" data-s="3" style="--c:var(--p3)">
-      <h3>Make</h3>
-      <div class="dec">Decides <b>how much is used per tonne</b></div>
-      <div class="vc-lk-h"><svg viewBox="0 0 12 14"><path d="M6 0C6 0 0 6.6 0 9.6A6 6 0 0 0 12 9.6C12 6.6 6 0 6 0z" fill="currentColor"/></svg>WHERE MONEY LEAKS</div>
-      <ul class="vc-lk">
-        <li>More power, coal and alumina used per tonne of metal</li>
-        <li>Low scrap recovery — more primary metal bought</li>
-        <li>A line stops waiting for a spare</li>
-      </ul>
-      <div class="vc-ag"><span>Spares de-duplicator</span><span class="next">Plant-floor agents · next horizon</span></div>
-    </div>
-    <div class="vc-card" data-s="4" style="--c:var(--p4)">
-      <h3>Deliver</h3>
-      <div class="dec">Decides <b>how material arrives</b></div>
-      <div class="vc-lk-h"><svg viewBox="0 0 12 14"><path d="M6 0C6 0 0 6.6 0 9.6A6 6 0 0 0 12 9.6C12 6.6 6 0 6 0z" fill="currentColor"/></svg>WHERE MONEY LEAKS</div>
-      <ul class="vc-lk">
-        <li>Demurrage at ports and idle rakes</li>
-        <li>Expedited freight to cover a late plan</li>
-        <li>Stock-outs at the plant gate</li>
-      </ul>
-      <div class="vc-ag"><span>Port-to-plant control tower</span><span>Bill &amp; settlement checker · freight</span></div>
-    </div>
+  <div class="fl-foot">
+    <div class="fl-enable"><span class="k">ENABLE</span><span><b>Data, business rules and governance</b> run under all five — that is where agents connect them.</span></div>
   </div>
-
-  <div class="vc-close"><span class="eq">SPEND = <em>PRICE</em> × <em>QUANTITY</em></span><span><b>One cost base, shaped by all four stages.</b> Better buying moves the price; better plans, plants and logistics move the quantity.</span></div>
-  <div class="src-line">₹2,35,198 cr = materials, services, power &amp; fuel, 85.5% of revenue · Hindalco FY26 IAR, consolidated P&amp;L (p. 546). Stages follow the standard plan · source · make · deliver supply-chain model.</div>
+  <div class="src-line">Areas and definitions: SCOR (Supply Chain Operations Reference) model, ASCM — Plan, Source, Make, Deliver, Return, with Enable as the foundation.</div>
 </div></section>
 
 <script>
 (function () {
-  var root = document.querySelector(".vc"), pinned = null;
-  var els = root.querySelectorAll("[data-s]");
-  function show(s) {
-    root.classList.toggle("has-focus", !!s);
-    els.forEach(function (e) { e.classList.toggle("on", e.getAttribute("data-s") === s); });
-  }
-  els.forEach(function (e) {
-    var s = e.getAttribute("data-s");
-    e.addEventListener("mouseenter", function () { if (!pinned) show(s); });
-    e.addEventListener("mouseleave", function () { if (!pinned) show(null); });
-    e.addEventListener("click", function () { pinned = pinned === s ? null : s; show(pinned || s); if (!pinned) show(null); });
+  var A = [
+    { n: "Plan", c: "#217BFE", d: "Demand forecasting, S&OP, capacity planning and inventory policy — balancing supply, demand and cash.",
+      l: ["Coal cover runs short before the monsoon — topped up in distress e-auctions at a premium", "Spares and metal over-stocked — working capital locked up"],
+      a: ["Spares de-duplicator", "Hedge-match watcher"] },
+    { n: "Source", c: "#078EFB", d: "Strategic sourcing, supplier management, contracts and receiving materials or services.",
+      l: ["Paying above should-cost on bids and tail spend", "Bills and assay settlements that don't match the contract"],
+      a: ["Coal bid advisor", "Scrap & ore mix advisor", "Capex bid checker", "Tail-spend negotiator", "Supplier-risk radar", "Tariff & premium shield", "Bill & settlement checker", "Letter-of-credit timing advisor"] },
+    { n: "Make", c: "#5C8DF6", d: "Production scheduling, material to the line, and quality and compliance release — the supply chain around the plant.",
+      l: ["Late schedule changes — rush buys, extra changeovers, idle capacity", "A line stops waiting for a spare"],
+      a: [], next: "Scheduling & quality-release agents · next horizon" },
+    { n: "Deliver", c: "#7C8CF2", d: "Order management, warehousing, transport and freight execution, and invoicing.",
+      l: ["Demurrage at ports and idle rakes", "Expedited freight to rescue a late order"],
+      a: ["Port-to-plant control tower", "Carbon-proof collector"] },
+    { n: "Return", c: "#AC87EB", d: "Claims triage, reverse logistics and scrap recovery loops.",
+      l: ["Quality claims and credit notes on rejected metal", "Customer scrap not brought back — more primary metal bought"],
+      a: [], next: "Claims & closed-loop scrap agents · next horizon" }
+  ];
+  var FR = [0.07, 0.29, 0.51, 0.73, 0.965];           // where each area sits along the river
+  var root = document.getElementById("fl"), svg = document.getElementById("fl-svg"), path = document.getElementById("fl-path");
+  var podsEl = document.getElementById("fl-pods"), prog = document.getElementById("fl-prog"), body = document.getElementById("fl-body");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var L = path.getTotalLength(), cur = -1, t0 = 0, DWELL = 7000, auto = true;
+
+  // pods + progress tabs
+  A.forEach(function (x, i) {
+    var b = document.createElement("button"); b.className = "fl-pod"; b.style.setProperty("--c", x.c);
+    b.innerHTML = '<span class="ring"></span><span class="core"><span class="num">0' + (i + 1) + '</span><span class="nm">' + x.n + '</span></span>';
+    b.setAttribute("aria-label", x.n); b.onclick = function () { auto = false; go(i); };
+    b.onmouseenter = function () { if (cur !== i) { auto = false; go(i); } };
+    podsEl.appendChild(b);
+    var t = document.createElement("button"); t.setAttribute("role", "tab");
+    t.innerHTML = '<span class="bar"><i></i></span><span class="lb">0' + (i + 1) + ' · ' + x.n + '</span>';
+    t.onclick = function () { auto = false; go(i); }; prog.appendChild(t);
   });
+  var pods = podsEl.children, tabs = prog.children;
+
+  function place() {                                   // pin pods to the curve (svg is stretched, so map via its box)
+    var r = svg.getBoundingClientRect(), sr = document.getElementById("fl-stage").getBoundingClientRect();
+    FR.forEach(function (f, i) {
+      var p = path.getPointAtLength(L * f);
+      pods[i].style.left = (r.left - sr.left + p.x / 1600 * r.width) + "px";
+      pods[i].style.top  = (r.top - sr.top + p.y / 300 * r.height) + "px";
+    });
+  }
+
+  function go(i) {
+    if (i === cur) return;
+    var first = cur < 0; cur = i; t0 = performance.now();
+    var x = A[i];
+    for (var k = 0; k < 5; k++) { pods[k].classList.toggle("on", k === i); tabs[k].classList.toggle("on", k === i); tabs[k].classList.toggle("done", k < i); tabs[k].style.removeProperty("--p"); }
+    root.style.setProperty("--c", x.c);
+    document.getElementById("fl-panel").style.setProperty("--gx", (8 + i * 21) + "%");
+    var fill = function () {
+      document.getElementById("fl-k").textContent = "SCOR · 0" + (i + 1) + " / 05";
+      document.getElementById("fl-h").textContent = x.n;
+      document.getElementById("fl-d").textContent = x.d;
+      document.getElementById("fl-l").innerHTML = x.l.map(function (s, n) { return '<div class="fl-leak"><span class="ix">0' + (n + 1) + '</span><p>' + s + '</p></div>'; }).join("");
+      document.getElementById("fl-a").className = x.a.length > 4 ? "many" : "";
+      document.getElementById("fl-a").innerHTML = x.a.map(function (s) { return "<li>" + s.replace(/&/g, "&amp;") + "</li>"; }).join("") + (x.next ? '<li class="next">' + x.next + "</li>" : "");
+    };
+    if (first || reduce) { fill(); return; }
+    body.classList.add("swap");
+    setTimeout(function () { fill(); body.classList.remove("swap"); }, 280);
+  }
+
+  // particles: money flowing along the river; a few peel off as coral leaks near each area
+  var NS = "http://www.w3.org/2000/svg", dots = document.getElementById("fl-dots"), P = [], leaks = [];
+  function dot(r, fill, op) { var c = document.createElementNS(NS, "circle"); c.setAttribute("r", r); c.setAttribute("fill", fill); c.setAttribute("opacity", op); dots.appendChild(c); return c; }
+  for (var j = 0; j < 46; j++) P.push({ s: j / 46, v: 0.00005 + Math.random() * 0.00004, el: dot(2.2 + Math.random() * 1.8, "#FFFFFF", 0.9), j: (Math.random() - .5) * 6 });
+  var lastLeak = 0;
+  function tick(now) {
+    var dt = Math.min(48, now - (tick.t || now)); tick.t = now;
+    P.forEach(function (p) {
+      p.s = (p.s + p.v * dt) % 1;
+      var pt = path.getPointAtLength(p.s * L);
+      p.el.setAttribute("cx", pt.x); p.el.setAttribute("cy", pt.y + p.j * .4);
+      p.el.setAttribute("opacity", Math.min(1, Math.min(p.s, 1 - p.s) * 12) * .9);
+    });
+    if (now - lastLeak > 900) {                        // a soft ring widens and fades at an area: value slipping away
+      lastLeak = now;
+      var k = Math.random() < .6 && cur >= 0 ? cur : Math.floor(Math.random() * 5);
+      var pt = path.getPointAtLength(L * FR[k] + 46);
+      var c = dot(4, "none", 0); c.setAttribute("stroke", "#EE4D5D"); c.setAttribute("stroke-width", "1.5");
+      leaks.push({ x: pt.x, y: pt.y, life: 0, el: c });
+    }
+    leaks = leaks.filter(function (q) {
+      q.life += dt; var k2 = q.life / 1800;
+      q.el.setAttribute("cx", q.x); q.el.setAttribute("cy", q.y);
+      q.el.setAttribute("r", 4 + k2 * 26); q.el.setAttribute("opacity", Math.max(0, (1 - k2)) * .6);
+      if (k2 >= 1) { q.el.remove(); return false; } return true;
+    });
+    if (auto && cur >= 0) {                            // gentle auto-tour until the presenter takes over
+      var f = (now - t0) / DWELL; tabs[cur].style.setProperty("--p", Math.min(100, f * 100) + "%");
+      if (f >= 1) go((cur + 1) % 5);
+    } else if (cur >= 0) tabs[cur].style.setProperty("--p", "100%");
+    requestAnimationFrame(tick);
+  }
+
+  document.addEventListener("keydown", function (e) { var n = parseInt(e.key, 10); if (n >= 1 && n <= 5) { auto = false; go(n - 1); } });
+  addEventListener("resize", place);
+  place(); go(0);
+  if (!reduce) { requestAnimationFrame(tick); } else { auto = false; P.forEach(function (p) { p.el.remove(); }); }
 })();
 </script>
 
 <aside class="notes"><h4>Speaker notes</h4>
-  <p><b>Say:</b> The 85.5% isn't only a procurement number. Spend is price times quantity. Procurement sets the price. Planning, the plants and logistics decide how much is bought, when and in what mix. Get the plan wrong and you buy coal in a distress auction, however good the buyer is.</p>
-  <p><b>Walk the pipe:</b> money comes in on the left — ₹2,35,198 cr bought from others — and drips out at every stage. Plan: how much, when, what mix. Source: price, supplier, terms, hedges. Make: how much is used per tonne. Deliver: how material arrives. Hover or click a stage to focus it.</p>
-  <p><b>Make, honestly:</b> plant-floor agents are the next horizon (appendix, plant floor). We start where the data is ready — contracts, POs, invoices, stock and logistics — and extend into the plants once value is proven.</p>
-  <p><b>Then:</b> why do these leaks survive good systems? Because small errors line up — next page.</p>
+  <p><b>Say:</b> The 85.5% of revenue Hindalco spends with others — ₹2,35,198 cr (FY26 IAR, consolidated P&amp;L, p. 546) — isn't only a procurement number. Spend is price times quantity. Procurement sets the price; planning, the plants and logistics set how much is bought, when and in what mix. So the savings sit in every area — and agents that work across all five can capture them.</p>
+  <p><b>The frame:</b> the five areas of the SCOR model — the industry-standard supply-chain reference from ASCM — Plan, Source, Make, Deliver and Return, with Enable (data, rules, governance) underneath. The soft coral rings mark where money is lost today — the savings agents go after. The page tours the five on its own; click an area, or press 1–5, to take over.</p>
+  <p><b>Make is the supply chain around the plant</b> — scheduling, material to the line, quality release — not the metallurgy. Capacity planning sits in Plan, as SCOR has it.</p>
+  <p><b>Be honest about coverage:</b> the twelve agents in this deck sit mostly in Source and Plan, with two in Deliver. Make and Return are the next horizon. That is deliberate — we start where the data is ready (contracts, POs, invoices, stock, logistics) and extend once value is proven.</p>
+  <p><b>If asked:</b> the port-to-plant tower manages inbound rakes and demurrage; SCOR files inbound receipt under Source, but we show all transport under Deliver. The carbon-proof collector assembles CBAM evidence that travels with EU-bound shipments. On quality claims: Hindalco logged 759 customer complaints in FY26, down from 1,015 in FY25 (FY26 IAR, pp. 286–287).</p>
+  <p><b>Then:</b> here is what those agents look like in practice — next page, agent examples.</p>
+  <p><b>If asked "we already have SAP — why agents?":</b> the money is lost between systems, not inside them; people join facts from several systems by hand. Detail in appendix A18.</p>
 </aside>
 </body>
 </html>

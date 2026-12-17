@@ -4,3 +4,6 @@ USER_BRIEF_VERBATIM.md
 .DS_Store
 USER_FEEDBACK_LOG.md
 sankey_preview.html
+
+# Third-party / confidential reference material: local only, never push
+reference/

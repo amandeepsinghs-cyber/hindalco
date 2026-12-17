@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three businesses | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  .bu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .bu { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .bu-top { padding: 16px 24px 14px; border-top: 4px solid var(--c); }
+  .bu-top .hx-lbl { color: var(--ci); }
+  .bu-top h2 { margin: 6px 0 6px; font: 700 28px var(--font-display); letter-spacing: -.6px; color: var(--text); }
+  .bu-top p { margin: 0 0 12px; font: 400 15px/1.5 var(--font-body); color: var(--text-muted); }
+  .bu-bars { display: grid; grid-template-columns: 62px 1fr 46px; gap: 7px 10px; align-items: center; font: 600 12.5px var(--font-mono); color: var(--text-muted); }
+  .bu-bars .tr { height: 8px; border-radius: 4px; background: var(--surface-sunk); overflow: hidden; }
+  .bu-bars .tr i { display: block; height: 100%; border-radius: 4px; }
+  .bu-bars b { text-align: right; color: var(--text); }
+  .bu-row { padding: 13px 24px; border-top: 1px solid var(--border-subtle); }
+  .bu-row .hx-lbl { font-size: 11.5px; }
+  .bu-row .big { font: 700 24px var(--font-display); color: var(--ci); margin: 4px 0 2px; }
+  .bu-row .big span { font: 600 15px var(--font-display); color: var(--text); }
+  .bu-row p { margin: 4px 0 0; font: 400 14.5px/1.5 var(--font-body); color: var(--text-muted); }
+  .bu-row.leak { background: color-mix(in srgb, var(--g-red) 4%, transparent); flex: 1; }
+  .bu-row.leak .hx-lbl { color: var(--red-ink); }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in">
+  <div class="bx-kick"><i></i>APPENDIX · A17 // THREE BUSINESSES — WHAT AND HOW EACH BUYS</div>
+  <h1 class="hx-h1">Three businesses, three spend profiles —<br><span class="au-display-grad">no single model fits all</span></h1>
+  <p class="hx-lede" style="max-width:none">Margin differs by segment: scrap spreads at Novelis, concentrate pricing &amp; assay settlements in India Copper, and fuel, services &amp; capex in India Aluminium.</p>
+
+  <div class="bu-grid">
+    <div class="hx-card bu" style="--c:#3186FF;--ci:var(--blue-ink)">
+      <div class="bu-top">
+        <span class="hx-lbl">01 · Rolled aluminium sheet</span>
+        <h2>Novelis</h2>
+        <p>Rolls aluminium sheet — about 61% made from recycled scrap — for <b style="color:var(--text)">drinks-can makers, carmakers and aerospace</b>, and earns a margin for converting it.</p>
+        <div class="bu-bars"><span>REVENUE</span><span class="tr"><i style="width:58.1%;background:#3186FF"></i></span><b>58.1%</b><span>EBITDA</span><span class="tr"><i style="width:39%;background:#12B5CB"></i></span><b>39%</b></div>
+      </div>
+      <div class="bu-row"><span class="hx-lbl">What it buys each year</span><div class="big">₹1,15,990 cr <span>aluminium metal &amp; scrap</span></div><p>2,155 kt of scrap plus 1,298 kt of primary metal, from 12,998 key suppliers.</p></div>
+      <div class="bu-row"><span class="hx-lbl">How it buys</span><p>Metal prices pass through to customers. Profit depends on <b style="color:var(--text)">buying scrap cheaper than new metal</b> and on the local premium paid on top of the world price.</p></div>
+    </div>
+
+    <div class="hx-card bu" style="--c:#E8710A;--ci:#B45309">
+      <div class="bu-top">
+        <span class="hx-lbl" style="color:#B45309">02 · Copper smelting</span>
+        <h2>India Copper</h2>
+        <p>Smelts imported copper ore into cathode and rod for <b style="color:var(--text)">power-grid, cable and electric-vehicle makers</b>, earning a processing margin plus gold, silver and acid.</p>
+        <div class="bu-bars"><span>REVENUE</span><span class="tr"><i style="width:25.4%;background:#E8710A"></i></span><b>25.4%</b><span>EBITDA</span><span class="tr"><i style="width:8%;background:#12B5CB"></i></span><b>8%</b></div>
+      </div>
+      <div class="bu-row"><span class="hx-lbl">What it buys each year</span><div class="big" style="color:#B45309">₹54,214 cr <span>imported copper ore</span></div><p>No copper mines of its own; 45% of ore comes through 27 global traders, paid 100–225 days later.</p></div>
+      <div class="bu-row"><span class="hx-lbl">How it buys</span><p>Each cargo is priced on the world copper price over an agreed period, then <b style="color:var(--text)">adjusted by lab tests</b> of what the ore actually contains.</p></div>
+    </div>
+
+    <div class="hx-card bu" style="--c:#00AF57;--ci:var(--green-ink)">
+      <div class="bu-top">
+        <span class="hx-lbl">03 · Mines, refineries &amp; smelters</span>
+        <h2>India Aluminium</h2>
+        <p>Mines its own bauxite and smelts aluminium for <b style="color:var(--text)">power, construction, auto and packaging buyers</b>. Owning the ore earns margins above 50%.</p>
+        <div class="bu-bars"><span>REVENUE</span><span class="tr"><i style="width:16.5%;background:#00AF57"></i></span><b>16.5%</b><span>EBITDA</span><span class="tr"><i style="width:51%;background:#12B5CB"></i></span><b>51%</b></div>
+      </div>
+      <div class="bu-row"><span class="hx-lbl">What it buys each year</span><div class="big">Coal, services &amp; spares</div><p>About 31% of its coal comes from volatile auctions; 40,765 contract workers; spares and repairs across 17 mines and its plants.</p></div>
+      <div class="bu-row"><span class="hx-lbl">How it buys</span><p>Auction bids for coal, rate contracts for services, and large project contracts for its <b style="color:var(--text)">~₹52,000 cr multi-year expansion</b> (separate from yearly spend).</p></div>
+    </div>
+  </div>
+  <div class="src-line">Source: Hindalco FY26 Integrated Annual Report (segments; note 19; pp. 266–275); Q4 FY26 presentation; Novelis FY26 10-K (pp. 9–11, 38–39). India Aluminium revenue net of inter-segment sales; EBITDA shares of segment total.</div>
+</div></section>
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> Three businesses, three ways of buying. Novelis is a metal converter — its profit is in buying scrap well. India Copper buys all its ore abroad — its profit is in getting every cargo's price and lab result right. India Aluminium owns its ore — its money leaks in coal, contractors and big projects.</p>
+  <p><b>Context page:</b> the full version of main-deck page 05, with what each business buys each year and how it buys. Use it if someone asks for the detail.</p>
+  <p><b>Why this matters:</b> One generic "procurement tool" will not fit all three. That is why we will talk about six specific buying decisions next.</p>
+  <p><b>If asked "what is the smelting fee?":</b> Normally a copper miner pays the smelter a fee to process its ore. Because the world is short of ore, that fee dropped to zero in 2026 — so the smelter's margin now depends on getting the details of each cargo right.</p>
+</aside>
+</body>
+</html>

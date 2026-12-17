@@ -4,13 +4,12 @@
    and handles keyboard (←/→, T theme, N notes). Reorder the deck here only. */
 (function () {
   var DECK = [
-    { f: "01_cover.html",          t: "COVER",                    act: "I · WHY PROCUREMENT" },
-    { f: "02_value_levers.html",   t: "HOW AI CREATES VALUE",     act: "I · WHY PROCUREMENT" },
-    { f: "03_money_flow.html",     t: "WHERE THE MONEY GOES",     act: "I · WHY PROCUREMENT" },
-    { f: "04_growth_cost.html",    t: "GROWTH VS INPUT COST",     act: "I · WHY PROCUREMENT" },
-    { f: "05_three_businesses.html", t: "THREE BUSINESSES",       act: "I · WHY PROCUREMENT" },
-    { f: "05b_value_chain.html",   t: "WHERE THE MONEY LEAKS",    act: "II · WHERE VALUE LEAKS" },
-    { f: "07_seams.html",          t: "WHEN SMALL ERRORS LINE UP", act: "II · WHERE VALUE LEAKS" },
+    { f: "01_cover.html",          t: "COVER",                    act: "I · WHY THE SUPPLY CHAIN" },
+    { f: "02_value_levers.html",   t: "HOW AI CREATES VALUE",     act: "I · WHY THE SUPPLY CHAIN" },
+    { f: "03_money_flow.html",     t: "WHERE THE MONEY GOES",     act: "I · WHY THE SUPPLY CHAIN" },
+    { f: "04_growth_cost.html",    t: "GROWTH VS INPUT COST",     act: "I · WHY THE SUPPLY CHAIN" },
+    { f: "05_three_businesses.html", t: "THREE BUSINESSES",       act: "I · WHY THE SUPPLY CHAIN" },
+    { f: "05b_value_chain.html",   t: "SAVINGS IN EVERY AREA",    act: "II · WHERE VALUE LEAKS" },
     { f: "06_six_decisions.html",  t: "AGENT EXAMPLES",           act: "II · WHERE VALUE LEAKS" },
     { f: "09_demo.html",           t: "ONE AGENT, ONE DECISION",  act: "III · WHAT AN AGENT IS" },
     { f: "10_one_to_many.html",    t: "ONE AGENT TO MANY",        act: "IV · THE WORKFORCE" },
@@ -39,7 +38,9 @@
     { f: "18b_priorities.html",    t: "A13 · TWELVE AGENTS RANKED (DETAIL)" },
     { f: "11b_value_proof.html",   t: "A14 · FIND · BUILD · PROVE" },
     { f: "19_100_days.html",       t: "A15 · 100 DAYS TO PROOF (DETAIL)" },
-    { f: "20_ask.html",            t: "A16 · THE ASK (DETAIL)" }
+    { f: "20_ask.html",            t: "A16 · THE ASK (DETAIL)" },
+    { f: "a8_three_businesses_detail.html", t: "A17 · THREE BUSINESSES (DETAIL)" },
+    { f: "07_seams.html",          t: "A18 · GAPS BETWEEN SYSTEMS" }
   ];
   var ARCH = [];
   /* Drill-downs: not in the Prev/Next chain, but get the chrome. */
