@@ -9,6 +9,8 @@
     { f: "03_money_flow.html",     t: "WHERE THE MONEY GOES",     act: "I · WHY PROCUREMENT" },
     { f: "04_growth_cost.html",    t: "GROWTH VS INPUT COST",     act: "I · WHY PROCUREMENT" },
     { f: "05_three_businesses.html", t: "THREE BUSINESSES",       act: "I · WHY PROCUREMENT" },
+    { f: "05b_value_chain.html",   t: "WHERE THE MONEY LEAKS",    act: "II · WHERE VALUE LEAKS" },
+    { f: "07_seams.html",          t: "WHEN SMALL ERRORS LINE UP", act: "II · WHERE VALUE LEAKS" },
     { f: "06_six_decisions.html",  t: "AGENT EXAMPLES",           act: "II · WHERE VALUE LEAKS" },
     { f: "09_demo.html",           t: "ONE AGENT, ONE DECISION",  act: "III · WHAT AN AGENT IS" },
     { f: "10_one_to_many.html",    t: "ONE AGENT TO MANY",        act: "IV · THE WORKFORCE" },
@@ -22,23 +24,22 @@
   ];
   var APPX = [
     { f: "a0_appendix.html",       t: "APPENDIX" },
-    { f: "07_seams.html",          t: "A1 · GAPS BETWEEN SYSTEMS" },
-    { f: "08_what_an_agent_does.html", t: "A2 · WHAT AN AGENT DOES" },
-    { f: "15_models.html",         t: "A3 · MODEL ORCHESTRATION" },
-    { f: "16_govern.html",         t: "A4 · GOVERNANCE" },
-    { f: "17_surface.html",        t: "A5 · WHERE PEOPLE MEET THE AGENT" },
-    { f: "18c_priorities_v2.html", t: "A6 · WHICH AGENTS FIRST" },
-    { f: "a1_industry_sources.html", t: "A7 · INDUSTRY SOURCES" },
-    { f: "a2_hindalco_reference.html", t: "A8 · HINDALCO REFERENCE" },
-    { f: "a3_six_domain_evidence.html", t: "A9 · SIX-DOMAIN EVIDENCE" },
-    { f: "a4_macro.html",          t: "A10 · MACRO" },
-    { f: "a5_how_numbers_built.html", t: "A11 · HOW THE NUMBERS ARE BUILT" },
-    { f: "a6_agent_catalogue.html", t: "A12 · AGENT CATALOGUE" },
-    { f: "a7_plant_floor.html",    t: "A13 · PLANT FLOOR NEXT" },
-    { f: "18b_priorities.html",    t: "A14 · TWELVE AGENTS RANKED (DETAIL)" },
-    { f: "11b_value_proof.html",   t: "A15 · FIND · BUILD · PROVE" },
-    { f: "19_100_days.html",       t: "A16 · 100 DAYS TO PROOF (DETAIL)" },
-    { f: "20_ask.html",            t: "A17 · THE ASK (DETAIL)" }
+    { f: "08_what_an_agent_does.html", t: "A1 · WHAT AN AGENT DOES" },
+    { f: "15_models.html",         t: "A2 · MODEL ORCHESTRATION" },
+    { f: "16_govern.html",         t: "A3 · GOVERNANCE" },
+    { f: "17_surface.html",        t: "A4 · WHERE PEOPLE MEET THE AGENT" },
+    { f: "18c_priorities_v2.html", t: "A5 · WHICH AGENTS FIRST" },
+    { f: "a1_industry_sources.html", t: "A6 · INDUSTRY SOURCES" },
+    { f: "a2_hindalco_reference.html", t: "A7 · HINDALCO REFERENCE" },
+    { f: "a3_six_domain_evidence.html", t: "A8 · SIX-DOMAIN EVIDENCE" },
+    { f: "a4_macro.html",          t: "A9 · MACRO" },
+    { f: "a5_how_numbers_built.html", t: "A10 · HOW THE NUMBERS ARE BUILT" },
+    { f: "a6_agent_catalogue.html", t: "A11 · AGENT CATALOGUE" },
+    { f: "a7_plant_floor.html",    t: "A12 · PLANT FLOOR NEXT" },
+    { f: "18b_priorities.html",    t: "A13 · TWELVE AGENTS RANKED (DETAIL)" },
+    { f: "11b_value_proof.html",   t: "A14 · FIND · BUILD · PROVE" },
+    { f: "19_100_days.html",       t: "A15 · 100 DAYS TO PROOF (DETAIL)" },
+    { f: "20_ask.html",            t: "A16 · THE ASK (DETAIL)" }
   ];
   var ARCH = [];
   /* Drill-downs: not in the Prev/Next chain, but get the chrome. */

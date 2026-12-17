@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where the money leaks — plan, source, make, deliver | Hindalco × Google Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/aurora.css">
+<link rel="stylesheet" href="../assets/build.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<script src="../assets/deck.js"></script>
+<style>
+  /* The supply chain as one pipe. Money enters on the left (what Hindalco buys),
+     flows through Plan → Source → Make → Deliver, and drips out at every stage.
+     Palette: the deck's Gemini blue→violet for the flow, its coral (#EE4D5D) for leaks. */
+  .vc { --p1:#217BFE; --p2:#078EFB; --p3:#7C8CF2; --p4:#AC87EB; --leak:#EE4D5D; }
+  html.theme-dark .vc { --p3:#8D9BFF; }
+
+  /* ── hero: the pipe ───────────────────────────────────────────── */
+  .vc-hero { position: relative; height: 150px; margin-top: 0; }
+  .vc-pipe { position: absolute; left: 0; right: 0; top: 70px; height: 16px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--p1), var(--p2) 38%, var(--p3) 64%, var(--p4));
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--p2) 28%, transparent); overflow: hidden; }
+  .vc-pipe::after { content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 70px, rgba(255,255,255,.0) 70px, rgba(255,255,255,.45) 84px, rgba(255,255,255,0) 98px, transparent 98px 120px);
+    animation: vc-flow 3s linear infinite; }
+  @keyframes vc-flow { to { background-position: 120px 0; } }
+  .vc-pipe::before { content: ""; position: absolute; right: -2px; top: 50%; width: 0; height: 0; }
+
+  .vc-cap { position: absolute; top: 8px; font: 600 11.5px var(--font-mono); letter-spacing: 1.4px; color: var(--text-dim); }
+  .vc-cap b { display: block; margin-top: 4px; font: 700 24px/1 var(--font-display); letter-spacing: -.6px; color: var(--text); }
+  .vc-cap.in { left: 0; }
+  .vc-cap.out { right: 0; text-align: right; }
+  .vc-cap.out b { font-size: 16px; letter-spacing: -.2px; color: var(--text-muted); font-weight: 600; margin-top: 8px; }
+
+  .vc-nodes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 0 0 0 0; }
+  .vc-node { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+  .vc-node .lbl { height: 40px; display: flex; align-items: flex-start; font: 700 12.5px var(--font-mono); letter-spacing: 2px; color: var(--c); }
+  .vc-node .dot { position: relative; z-index: 2; width: 76px; height: 76px; margin-top: 0; border-radius: 50%;
+    background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--c);
+    box-shadow: 0 0 0 3px var(--c), 0 0 0 10px color-mix(in srgb, var(--c) 12%, transparent), 0 12px 30px color-mix(in srgb, var(--c) 30%, transparent);
+    transition: transform .25s, box-shadow .25s; }
+  .vc-node .dot svg { width: 32px; height: 32px; }
+  /* leak drops falling from under the pipe */
+  .vc-drops { position: absolute; top: 84px; left: calc(50% + 50px); width: 40px; height: 66px; pointer-events: none; }
+  .vc-drops i { position: absolute; top: 0; width: 9px; height: 12px; background: var(--leak);
+    border-radius: 50% 50% 50% 50% / 62% 62% 40% 40%; opacity: 0; animation: vc-drip 2.6s ease-in infinite; }
+  .vc-drops i:nth-child(1) { left: 2px;  animation-delay: 0s; }
+  .vc-drops i:nth-child(2) { left: 16px; animation-delay: .9s; }
+  .vc-drops i:nth-child(3) { left: 30px; animation-delay: 1.7s; }
+  @keyframes vc-drip { 0% { transform: translateY(0) scale(.5); opacity: 0; } 12% { opacity: .95; transform: translateY(2px) scale(1); }
+                       85% { opacity: .9; } 100% { transform: translateY(54px) scale(.9); opacity: 0; } }
+
+  /* ── stage cards ──────────────────────────────────────────────── */
+  .vc-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .vc-card { position: relative; padding: 18px 20px 16px; border-radius: 18px; background: var(--surface);
+    border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;
+    transition: opacity .25s, transform .25s, box-shadow .25s, border-color .25s; cursor: pointer; overflow: hidden; }
+  .vc-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c); }
+  .vc-card h3 { margin: 0; font: 700 26px/1 var(--font-display); letter-spacing: -.5px; color: var(--text); }
+  .vc-card .dec { margin-top: -4px; font: 500 15.5px/1.35 var(--font-body); color: var(--text-muted); }
+  .vc-card .dec b { color: var(--c); font-weight: 600; }
+  .vc-lk-h { display: flex; align-items: center; gap: 7px; font: 600 11.5px var(--font-mono); letter-spacing: 1.4px; color: var(--leak); }
+  .vc-lk-h svg { width: 12px; height: 14px; }
+  .vc-lk { list-style: none; margin: -4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .vc-lk li { position: relative; padding-left: 14px; font: 400 14.5px/1.4 var(--font-body); color: var(--text); }
+  .vc-lk li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--leak); }
+  .vc-ag { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; gap: 6px; }
+  .vc-ag span { font: 500 12.5px/1.2 var(--font-body); padding: 5px 10px; border-radius: 999px; color: var(--text);
+    background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
+  .vc-ag span.next { color: var(--text-muted); background: transparent; border-style: dashed; border-color: var(--border-subtle); }
+
+  /* focus: hover or click a stage, the rest step back */
+  .vc.has-focus .vc-card { opacity: .42; }
+  .vc.has-focus .vc-node { opacity: .5; }
+  .vc.has-focus .vc-card.on { opacity: 1; transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 45%, transparent);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--c) 22%, transparent); }
+  .vc.has-focus .vc-node.on { opacity: 1; }
+  .vc-node.on .dot { transform: scale(1.08); }
+  .vc-node.on .vc-drops i { animation-duration: 1.5s; }
+
+  /* closing line */
+  .vc-close { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 14px;
+    font: 400 16px/1.45 var(--font-body); color: var(--text-muted); text-align: center; }
+  .vc-close b { color: var(--text); font-weight: 600; }
+  .vc-close .eq { font: 600 13px var(--font-mono); letter-spacing: 1px; padding: 6px 12px; border-radius: 999px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border-subtle); white-space: nowrap; }
+  .vc-close .eq em { font-style: normal; background: var(--gemini-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  @media (prefers-reduced-motion: reduce) { .vc-pipe::after, .vc-drops i { animation: none; } .vc-drops i { opacity: .8; } }
+</style>
+</head>
+<body>
+<section class="bx"><div class="bx-in vc">
+  <div class="bx-kick"><i></i>ACT II · WHERE VALUE LEAKS // ACROSS THE SUPPLY CHAIN</div>
+  <h1 class="hx-h1">Money leaks across the whole supply chain — <span class="au-display-grad">plan, source, make, deliver</span></h1>
+  <p class="hx-lede">Procurement sets the price. Planning, the plants and logistics decide how much is bought, when and in what mix. A slip at any stage shows up in the same bill.</p>
+
+  <div class="vc-hero" aria-hidden="true">
+    <div class="vc-cap in">MONEY IN<b>₹2,35,198 cr</b></div>
+    <div class="vc-cap out">OUT<b>To customers</b></div>
+    <div class="vc-pipe"></div>
+    <div class="vc-nodes">
+      <div class="vc-node" data-s="1" style="--c:var(--p1)"><div class="lbl">01 · PLAN</div><div class="dot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></svg></div>
+        <div class="vc-drops"><i></i><i></i><i></i></div></div>
+      <div class="vc-node" data-s="2" style="--c:var(--p2)"><div class="lbl">02 · SOURCE</div><div class="dot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+        <div class="vc-drops"><i></i><i></i><i></i></div></div>
+      <div class="vc-node" data-s="3" style="--c:var(--p3)"><div class="lbl">03 · MAKE</div><div class="dot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V5h4v16z"/><path d="M3 21h18"/></svg></div>
+        <div class="vc-drops"><i></i><i></i><i></i></div></div>
+      <div class="vc-node" data-s="4" style="--c:var(--p4)"><div class="lbl">04 · DELIVER</div><div class="dot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <div class="vc-drops"><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+
+  <div class="vc-cards">
+    <div class="vc-card" data-s="1" style="--c:var(--p1)">
+      <h3>Plan</h3>
+      <div class="dec">Decides <b>how much, when, what mix</b></div>
+      <div class="vc-lk-h"><svg viewBox="0 0 12 14"><path d="M6 0C6 0 0 6.6 0 9.6A6 6 0 0 0 12 9.6C12 6.6 6 0 6 0z" fill="currentColor"/></svg>WHERE MONEY LEAKS</div>
+      <ul class="vc-lk">
+        <li>Coal stock runs low before the monsoon — distress e-auction buys at a premium</li>
+        <li>Wrong scrap and ore mix raises the metal bill</li>
+        <li>Over-stocked spares and metal lock up cash</li>
+      </ul>
+      <div class="vc-ag"><span>Coal bid advisor</span><span>Scrap &amp; ore mix advisor</span><span>Spares de-duplicator</span></div>
+    </div>
+    <div class="vc-card" data-s="2" style="--c:var(--p2)">
+      <h3>Source</h3>
+      <div class="dec">Decides <b>price, supplier, terms, hedges</b></div>
+      <div class="vc-lk-h"><svg viewBox="0 0 12 14"><path d="M6 0C6 0 0 6.6 0 9.6A6 6 0 0 0 12 9.6C12 6.6 6 0 6 0z" fill="currentColor"/></svg>WHERE MONEY LEAKS</div>
+      <ul class="vc-lk">
+        <li>Paying above should-cost on bids and tail spend</li>
+        <li>Weak terms and unhedged price exposure</li>
+        <li>Bills paid that don't match the contract</li>
+      </ul>
+      <div class="vc-ag"><span>Capex bid checker</span><span>Tail-spend negotiator</span><span>Hedge-match watcher</span><span>Tariff &amp; premium shield</span></div>
+    </div>
+    <div class="vc-card" data-s="3" style="--c:var(--p3)">
+      <h3>Make</h3>
+      <div class="dec">Decides <b>how much is used per tonne</b></div>
+      <div class="vc-lk-h"><svg viewBox="0 0 12 14"><path d="M6 0C6 0 0 6.6 0 9.6A6 6 0 0 0 12 9.6C12 6.6 6 0 6 0z" fill="currentColor"/></svg>WHERE MONEY LEAKS</div>
+      <ul class="vc-lk">
+        <li>More power, coal and alumina used per tonne of metal</li>
+        <li>Low scrap recovery — more primary metal bought</li>
+        <li>A line stops waiting for a spare</li>
+      </ul>
+      <div class="vc-ag"><span>Spares de-duplicator</span><span class="next">Plant-floor agents · next horizon</span></div>
+    </div>
+    <div class="vc-card" data-s="4" style="--c:var(--p4)">
+      <h3>Deliver</h3>
+      <div class="dec">Decides <b>how material arrives</b></div>
+      <div class="vc-lk-h"><svg viewBox="0 0 12 14"><path d="M6 0C6 0 0 6.6 0 9.6A6 6 0 0 0 12 9.6C12 6.6 6 0 6 0z" fill="currentColor"/></svg>WHERE MONEY LEAKS</div>
+      <ul class="vc-lk">
+        <li>Demurrage at ports and idle rakes</li>
+        <li>Expedited freight to cover a late plan</li>
+        <li>Stock-outs at the plant gate</li>
+      </ul>
+      <div class="vc-ag"><span>Port-to-plant control tower</span><span>Bill &amp; settlement checker · freight</span></div>
+    </div>
+  </div>
+
+  <div class="vc-close"><span class="eq">SPEND = <em>PRICE</em> × <em>QUANTITY</em></span><span><b>One cost base, shaped by all four stages.</b> Better buying moves the price; better plans, plants and logistics move the quantity.</span></div>
+  <div class="src-line">₹2,35,198 cr = materials, services, power &amp; fuel, 85.5% of revenue · Hindalco FY26 IAR, consolidated P&amp;L (p. 546). Stages follow the standard plan · source · make · deliver supply-chain model.</div>
+</div></section>
+
+<script>
+(function () {
+  var root = document.querySelector(".vc"), pinned = null;
+  var els = root.querySelectorAll("[data-s]");
+  function show(s) {
+    root.classList.toggle("has-focus", !!s);
+    els.forEach(function (e) { e.classList.toggle("on", e.getAttribute("data-s") === s); });
+  }
+  els.forEach(function (e) {
+    var s = e.getAttribute("data-s");
+    e.addEventListener("mouseenter", function () { if (!pinned) show(s); });
+    e.addEventListener("mouseleave", function () { if (!pinned) show(null); });
+    e.addEventListener("click", function () { pinned = pinned === s ? null : s; show(pinned || s); if (!pinned) show(null); });
+  });
+})();
+</script>
+
+<aside class="notes"><h4>Speaker notes</h4>
+  <p><b>Say:</b> The 85.5% isn't only a procurement number. Spend is price times quantity. Procurement sets the price. Planning, the plants and logistics decide how much is bought, when and in what mix. Get the plan wrong and you buy coal in a distress auction, however good the buyer is.</p>
+  <p><b>Walk the pipe:</b> money comes in on the left — ₹2,35,198 cr bought from others — and drips out at every stage. Plan: how much, when, what mix. Source: price, supplier, terms, hedges. Make: how much is used per tonne. Deliver: how material arrives. Hover or click a stage to focus it.</p>
+  <p><b>Make, honestly:</b> plant-floor agents are the next horizon (appendix, plant floor). We start where the data is ready — contracts, POs, invoices, stock and logistics — and extend into the plants once value is proven.</p>
+  <p><b>Then:</b> why do these leaks survive good systems? Because small errors line up — next page.</p>
+</aside>
+</body>
+</html>

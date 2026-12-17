@@ -1640,7 +1640,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     /* Track-aware deck navigation: the map sits at Stage 07 of each track. */
-    var NAV = { prev: "10_one_to_many.html", next: "13_build.html", count: "09 / 15" };
+    var NAV = { prev: "10_one_to_many.html", next: "13_build.html", count: "11 / 17" };
     var pv = document.getElementById("navPrev"), nx = document.getElementById("navNext"),
         ct = document.getElementById("navCount"), mk = document.getElementById("mastKicker");
     if (pv) pv.href = NAV.prev;
@@ -1705,10 +1705,10 @@
     /* The four levers, in the order that is the argument: cost, then risk,
        then growth. Modelled estimate (base case), to be validated in discovery. */
     ["Annual value",   crs(totalCr), "is-money", ""],
-    ["Productivity",   crs(human) + " · " + pctOf(human), "", "lv-prod"],
-    ["Uptime",         crs(asset) + " · " + pctOf(asset), "", "lv-up"],
-    ["Integrity",      crs(risk)  + " · " + pctOf(risk),  "", "lv-integ"],
-    ["Recovery",       crs(recov) + " · " + pctOf(recov), "", "lv-recov"],
+    ["Process efficiency", crs(human) + " · " + pctOf(human), "", "lv-prod"],
+    ["Supply assurance", crs(asset) + " · " + pctOf(asset), "", "lv-up"],
+    ["Leakage & compliance", crs(risk)  + " · " + pctOf(risk),  "", "lv-integ"],
+    ["Cost reduction", crs(recov) + " · " + pctOf(recov), "", "lv-recov"],
     ["Agents",         String(agents), "", ""],
     ["Agent prepares", String(ow0.agentic) + " of " + cellTotal + " workflows", "", ""]
   ].map(function (c) {
@@ -2326,10 +2326,10 @@
      value model has not loaded -- a drawer with no captions is worse than a
      drawer with slightly stale ones. */
   var LEVERS = [
-    { k: "human", vk: "productivity", label: "Productivity", sub: "expert hours redeployed" },
-    { k: "asset", vk: "uptime",       label: "Uptime",       sub: "production and throughput held" },
-    { k: "risk",  vk: "integrity",    label: "Integrity",    sub: "expected loss avoided" },
-    { k: "recov", vk: "recovery",     label: "Recovery",     sub: "barrels found and recovered" }
+    { k: "human", vk: "productivity", label: "Process efficiency", sub: "expert hours redeployed" },
+    { k: "asset", vk: "uptime",       label: "Supply assurance", sub: "production and throughput held" },
+    { k: "risk",  vk: "integrity",    label: "Leakage & compliance", sub: "expected loss avoided" },
+    { k: "recov", vk: "recovery",     label: "Cost reduction", sub: "barrels found and recovered" }
   ].map(function (L) {
     var src = window.VALUE_LEVERS && window.VALUE_LEVERS[L.vk];
     if (src) {

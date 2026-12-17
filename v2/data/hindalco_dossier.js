@@ -250,10 +250,10 @@
   /* Same lever wording as data/hindalco_matrix.js (the persona map). */
   window.VALUE_LEVERS = {
     order: ["productivity", "uptime", "integrity", "recovery"],
-    productivity: { label: "Productivity", counts: "Buyer, engineer and analyst hours freed for work only they can do", metric: "Cost to serve" },
-    uptime: { label: "Uptime", counts: "Smelters and mills never wait for a critical spare, ore or a decision", metric: "Plant hours on the critical path" },
-    integrity: { label: "Integrity", counts: "Loss avoided before it is paid: overbilling, wrong settlements, scope gaps", metric: "Leakage and audit findings" },
-    recovery: { label: "Recovery", counts: "Metal and margin captured that would otherwise be left on the table", metric: "Margin per tonne bought" }
+    productivity: { label: "Process efficiency", counts: "Shorter source-to-pay cycle times and fewer manual touches, so buyers spend their time on judgement", metric: "Cost to serve" },
+    uptime: { label: "Supply assurance", counts: "Coal, ore, scrap and critical spares arrive on time and in full, so smelters, mills and mines never stop for supply", metric: "Plant hours on the critical path" },
+    integrity: { label: "Leakage & compliance", counts: "Pay exactly what the contract says: overbilling, wrong settlements, scope gaps and carbon penalties caught before money leaves", metric: "Leakage and audit findings" },
+    recovery: { label: "Cost reduction", counts: "Lower total cost of ownership: better timing, mix, should-cost and landed cost on metal, ore, coal and freight", metric: "Margin per tonne bought" }
   };
   /* Live-agents hook: none built for Hindalco yet. Add entries here when one is. */
   window.LIVE_AGENTS = window.LIVE_AGENTS || [];
